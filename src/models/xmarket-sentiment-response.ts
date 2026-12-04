@@ -1,12 +1,19 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore8InternalSchema, buzzScore8Schema, type BuzzScore8 } from "./unions/buzz-score8.js";
 import {
-  sentimentScore10InternalSchema,
-  sentimentScore10Schema,
-  type SentimentScore10,
-} from "./unions/sentiment-score10.js";
-import { trend11Schema, type Trend11 } from "./unions/trend11.js";
+  buzzScoreXMarketSentimentResponseInternalSchema,
+  buzzScoreXMarketSentimentResponseSchema,
+  type BuzzScoreXMarketSentimentResponse,
+} from "./unions/buzz-score-xmarket-sentiment-response.js";
+import {
+  sentimentScoreXMarketSentimentResponseInternalSchema,
+  sentimentScoreXMarketSentimentResponseSchema,
+  type SentimentScoreXMarketSentimentResponse,
+} from "./unions/sentiment-score-xmarket-sentiment-response.js";
+import {
+  trendXStockDetailResponseSchema,
+  type TrendXStockDetailResponse,
+} from "./unions/trend-xstock-detail-response.js";
 import {
   xMarketSentimentDriverInternalSchema,
   xMarketSentimentDriverSchema,
@@ -19,13 +26,13 @@ export type XMarketSentimentResponse = {
    * Service-wide X/Twitter heat score relative to the service's trailing 90-day baseline. Around 50
    * = normal activity, higher values = hotter-than-usual X activity.
    */
-  buzzScore: BuzzScore8;
+  buzzScore: BuzzScoreXMarketSentimentResponse;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, likes and
    * author breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend?: Trend11;
+  trend?: TrendXStockDetailResponse;
   /** Tweet mentions across the selected period */
   mentions: number;
   /** Exact distinct tweet count across the selected UTC period */
@@ -37,7 +44,7 @@ export type XMarketSentimentResponse = {
   /** Number of tickers with X activity in the selected period */
   activeTickers: number;
   /** Service-wide average tweet sentiment score */
-  sentimentScore?: SentimentScore10;
+  sentimentScore?: SentimentScoreXMarketSentimentResponse;
   /**
    * Deprecated. Prefer bullish_pct with mentions for public analysis; retained for v1
    * compatibility.
@@ -79,14 +86,14 @@ export type XMarketSentimentResponse = {
 };
 
 const xMarketSentimentResponseProperties: s.Shape<XMarketSentimentResponse> = {
-  buzzScore: buzzScore8InternalSchema,
-  trend: s.optional(s.lazy(() => trend11Schema)),
+  buzzScore: buzzScoreXMarketSentimentResponseInternalSchema,
+  trend: s.optional(s.lazy(() => trendXStockDetailResponseSchema)),
   mentions: s.int(),
   uniqueTweets: s.int(),
   uniqueAuthors: s.int(),
   totalUpvotes: s.int(),
   activeTickers: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore10InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXMarketSentimentResponseInternalSchema)),
   positiveCount: s.int(),
   negativeCount: s.int(),
   neutralCount: s.int(),
@@ -117,13 +124,13 @@ export const xMarketSentimentResponseSchema: Schema<XMarketSentimentResponse> = 
   s.object<XMarketSentimentResponse>(
     {
       ...xMarketSentimentResponseProperties,
-      buzzScore: buzzScore8Schema,
+      buzzScore: buzzScoreXMarketSentimentResponseSchema,
       mentions: s.int().check(s.gte(0)),
       uniqueTweets: s.int().check(s.gte(0)),
       uniqueAuthors: s.int().check(s.gte(0)),
       totalUpvotes: s.int().check(s.gte(0)),
       activeTickers: s.int().check(s.gte(0)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore10Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXMarketSentimentResponseSchema)),
       positiveCount: s.int().check(s.gte(0)),
       negativeCount: s.int().check(s.gte(0)),
       neutralCount: s.int().check(s.gte(0)),

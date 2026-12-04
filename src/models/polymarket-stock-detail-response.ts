@@ -3,7 +3,10 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { bearishPctInternalSchema, bearishPctSchema, type BearishPct } from "./unions/bearish-pct.js";
 import { bullishPctInternalSchema, bullishPctSchema, type BullishPct } from "./unions/bullish-pct.js";
 import { buzzScoreInternalSchema, buzzScoreSchema, type BuzzScore } from "./unions/buzz-score.js";
-import { companyName1Schema, type CompanyName1 } from "./unions/company-name1.js";
+import {
+  companyNamePolymarketStockDetailResponseSchema,
+  type CompanyNamePolymarketStockDetailResponse,
+} from "./unions/company-name-polymarket-stock-detail-response.js";
 import {
   currentMarketCountInternalSchema,
   currentMarketCountSchema,
@@ -37,10 +40,10 @@ import {
 } from "./unions/positive-count-adanos-market-sentiment-api-documentation-polymarket-stocks.js";
 import { pulseInternalSchema, pulseSchema, type Pulse } from "./unions/pulse.js";
 import {
-  sentimentScore1InternalSchema,
-  sentimentScore1Schema,
-  type SentimentScore1,
-} from "./unions/sentiment-score1.js";
+  sentimentScorePolymarketStockDetailResponseInternalSchema,
+  sentimentScorePolymarketStockDetailResponseSchema,
+  type SentimentScorePolymarketStockDetailResponse,
+} from "./unions/sentiment-score-polymarket-stock-detail-response.js";
 import {
   topMentionsAdanosMarketSentimentApiDocumentationPolymarketStocksInternalSchema,
   topMentionsAdanosMarketSentimentApiDocumentationPolymarketStocksSchema,
@@ -52,7 +55,10 @@ import {
   type TotalLiquidity,
 } from "./unions/total-liquidity.js";
 import { tradeCountInternalSchema, tradeCountSchema, type TradeCount } from "./unions/trade-count.js";
-import { trend11Schema, type Trend11 } from "./unions/trend11.js";
+import {
+  trendPolymarketStockDetailResponseSchema,
+  type TrendPolymarketStockDetailResponse,
+} from "./unions/trend-polymarket-stock-detail-response.js";
 import {
   uniqueTradersInternalSchema,
   uniqueTradersSchema,
@@ -66,7 +72,7 @@ export type PolymarketStockDetailResponse = {
    */
   ticker: string;
   /** Instrument Graph company name; the product name for an ETF */
-  companyName?: CompanyName1;
+  companyName?: CompanyNamePolymarketStockDetailResponse;
   /**
    * Legacy v1 data-availability flag. `true` means this service has qualifying data for this
    * asset/window. `false` means the asset is supported, but this service has no qualifying data for
@@ -82,7 +88,7 @@ export type PolymarketStockDetailResponse = {
    * breadth and liquidity; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend?: Trend11;
+  trend?: TrendPolymarketStockDetailResponse;
   /** Analysis period in days */
   periodDays?: PeriodDaysAdanosMarketSentimentApiDocumentationPolymarketStocks;
   /** Trade count in period */
@@ -107,7 +113,7 @@ export type PolymarketStockDetailResponse = {
    * Orderbook-aware implied sentiment; null when no directional sentiment evidence exists in the
    * selected period
    */
-  sentimentScore?: SentimentScore1;
+  sentimentScore?: SentimentScorePolymarketStockDetailResponse;
   /**
    * Deprecated. Outcome-aware bullish market count retained for v1 compatibility; prefer
    * bullish_pct with trade_count and market_count for public analysis.
@@ -164,10 +170,10 @@ export type PolymarketStockDetailResponse = {
 
 const polymarketStockDetailResponseProperties: s.Shape<PolymarketStockDetailResponse> = {
   ticker: s.string(),
-  companyName: s.optional(s.lazy(() => companyName1Schema)),
+  companyName: s.optional(s.lazy(() => companyNamePolymarketStockDetailResponseSchema)),
   found: s.boolean(),
   buzzScore: s.optional(s.lazy(() => buzzScoreInternalSchema)),
-  trend: s.optional(s.lazy(() => trend11Schema)),
+  trend: s.optional(s.lazy(() => trendPolymarketStockDetailResponseSchema)),
   periodDays: s.optional(
     s.lazy(() => periodDaysAdanosMarketSentimentApiDocumentationPolymarketStocksInternalSchema),
   ),
@@ -175,7 +181,7 @@ const polymarketStockDetailResponseProperties: s.Shape<PolymarketStockDetailResp
   marketCount: s.optional(s.lazy(() => marketCountInternalSchema)),
   currentMarketCount: s.optional(s.lazy(() => currentMarketCountInternalSchema)),
   uniqueTraders: s.optional(s.lazy(() => uniqueTradersInternalSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore1InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketStockDetailResponseInternalSchema)),
   positiveCount: s.optional(
     s.lazy(() => positiveCountAdanosMarketSentimentApiDocumentationPolymarketStocksInternalSchema),
   ),
@@ -232,7 +238,7 @@ export const polymarketStockDetailResponseSchema: Schema<PolymarketStockDetailRe
       marketCount: s.optional(s.lazy(() => marketCountSchema)),
       currentMarketCount: s.optional(s.lazy(() => currentMarketCountSchema)),
       uniqueTraders: s.optional(s.lazy(() => uniqueTradersSchema)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore1Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketStockDetailResponseSchema)),
       positiveCount: s.optional(
         s.lazy(() => positiveCountAdanosMarketSentimentApiDocumentationPolymarketStocksSchema),
       ),

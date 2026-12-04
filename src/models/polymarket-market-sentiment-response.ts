@@ -5,18 +5,25 @@ import {
   polymarketMarketSentimentDriverSchema,
   type PolymarketMarketSentimentDriver,
 } from "./polymarket-market-sentiment-driver.js";
-import { buzzScore8InternalSchema, buzzScore8Schema, type BuzzScore8 } from "./unions/buzz-score8.js";
 import {
-  sentimentScore8InternalSchema,
-  sentimentScore8Schema,
-  type SentimentScore8,
-} from "./unions/sentiment-score8.js";
-import { trend5Schema, type Trend5 } from "./unions/trend5.js";
+  buzzScorePolymarketMarketSentimentResponseInternalSchema,
+  buzzScorePolymarketMarketSentimentResponseSchema,
+  type BuzzScorePolymarketMarketSentimentResponse,
+} from "./unions/buzz-score-polymarket-market-sentiment-response.js";
 import {
-  uniqueTraders4InternalSchema,
-  uniqueTraders4Schema,
-  type UniqueTraders4,
-} from "./unions/unique-traders4.js";
+  sentimentScorePolymarketMarketSentimentResponseInternalSchema,
+  sentimentScorePolymarketMarketSentimentResponseSchema,
+  type SentimentScorePolymarketMarketSentimentResponse,
+} from "./unions/sentiment-score-polymarket-market-sentiment-response.js";
+import {
+  trendPolymarketMarketSentimentResponseSchema,
+  type TrendPolymarketMarketSentimentResponse,
+} from "./unions/trend-polymarket-market-sentiment-response.js";
+import {
+  uniqueTradersPolymarketMarketSentimentResponseInternalSchema,
+  uniqueTradersPolymarketMarketSentimentResponseSchema,
+  type UniqueTradersPolymarketMarketSentimentResponse,
+} from "./unions/unique-traders-polymarket-market-sentiment-response.js";
 
 /** Service-level Polymarket market sentiment across all tracked stocks. */
 export type PolymarketMarketSentimentResponse = {
@@ -24,13 +31,13 @@ export type PolymarketMarketSentimentResponse = {
    * Service-wide Polymarket heat score relative to the service's trailing 90-day baseline. Around
    * 50 = normal activity, higher values = hotter-than-usual Polymarket activity.
    */
-  buzzScore: BuzzScore8;
+  buzzScore: BuzzScorePolymarketMarketSentimentResponse;
   /**
    * Flow momentum over the current 3 UTC days vs previous 3 UTC days using trades, volume, market
    * breadth and liquidity; not price movement. Null when the selected window has no measurable
    * Polymarket heat. For `from`/`to`, anchors at `to` (or now when `to` is today).
    */
-  trend?: Trend5;
+  trend?: TrendPolymarketMarketSentimentResponse;
   /** Service-wide trade count in the selected period */
   tradeCount: number;
   /**
@@ -47,13 +54,13 @@ export type PolymarketMarketSentimentResponse = {
    * Exact service-wide observed participant/proxy-wallet union in the selected period; null when
    * retained wallet-level trades do not fully cover the requested window
    */
-  uniqueTraders?: UniqueTraders4;
+  uniqueTraders?: UniqueTradersPolymarketMarketSentimentResponse;
   /** Windowed aggregated liquidity signal in USD over the selected period */
   totalLiquidity: number;
   /** Number of tickers with market activity in the selected period */
   activeTickers: number;
   /** Service-wide weighted orderbook-aware implied sentiment score */
-  sentimentScore?: SentimentScore8;
+  sentimentScore?: SentimentScorePolymarketMarketSentimentResponse;
   /**
    * Deprecated. Outcome-aware bullish market count retained for v1 compatibility; prefer
    * bullish_pct with trade_count and market_count for public analysis.
@@ -95,15 +102,15 @@ export type PolymarketMarketSentimentResponse = {
 };
 
 const polymarketMarketSentimentResponseProperties: s.Shape<PolymarketMarketSentimentResponse> = {
-  buzzScore: buzzScore8InternalSchema,
-  trend: s.optional(s.lazy(() => trend5Schema)),
+  buzzScore: buzzScorePolymarketMarketSentimentResponseInternalSchema,
+  trend: s.optional(s.lazy(() => trendPolymarketMarketSentimentResponseSchema)),
   tradeCount: s.int(),
   marketCount: s.int(),
   currentMarketCount: s.int(),
-  uniqueTraders: s.optional(s.lazy(() => uniqueTraders4InternalSchema)),
+  uniqueTraders: s.optional(s.lazy(() => uniqueTradersPolymarketMarketSentimentResponseInternalSchema)),
   totalLiquidity: s.float64(),
   activeTickers: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore8InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketMarketSentimentResponseInternalSchema)),
   positiveCount: s.int(),
   negativeCount: s.int(),
   neutralCount: s.int(),
@@ -139,14 +146,14 @@ export const polymarketMarketSentimentResponseSchema: Schema<PolymarketMarketSen
     s.object<PolymarketMarketSentimentResponse>(
       {
         ...polymarketMarketSentimentResponseProperties,
-        buzzScore: buzzScore8Schema,
+        buzzScore: buzzScorePolymarketMarketSentimentResponseSchema,
         tradeCount: s.int().check(s.gte(0)),
         marketCount: s.int().check(s.gte(0)),
         currentMarketCount: s.int().check(s.gte(0)),
-        uniqueTraders: s.optional(s.lazy(() => uniqueTraders4Schema)),
+        uniqueTraders: s.optional(s.lazy(() => uniqueTradersPolymarketMarketSentimentResponseSchema)),
         totalLiquidity: s.float64().check(s.gte(0)),
         activeTickers: s.int().check(s.gte(0)),
-        sentimentScore: s.optional(s.lazy(() => sentimentScore8Schema)),
+        sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketMarketSentimentResponseSchema)),
         positiveCount: s.int().check(s.gte(0)),
         negativeCount: s.int().check(s.gte(0)),
         neutralCount: s.int().check(s.gte(0)),

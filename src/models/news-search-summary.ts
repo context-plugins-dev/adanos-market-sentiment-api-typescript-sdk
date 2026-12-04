@@ -7,9 +7,9 @@ import {
   type SentimentScore,
 } from "./unions/sentiment-score.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 
 /** Compact last-7-days summary attached to news search results. */
 export type NewsSearchSummary = {
@@ -22,7 +22,7 @@ export type NewsSearchSummary = {
    * and source breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /** Average sentiment score over the last 7 UTC calendar days */
   sentimentScore?: SentimentScore;
   /** Properties the service sent or accepts beyond those declared. */
@@ -32,7 +32,7 @@ export type NewsSearchSummary = {
 const newsSearchSummaryProperties: s.Shape<NewsSearchSummary> = {
   mentions: s.int(),
   buzzScore: buzzScoreInternalSchema,
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
   sentimentScore: s.optional(s.lazy(() => sentimentScoreInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",

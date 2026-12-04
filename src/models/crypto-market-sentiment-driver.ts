@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore4InternalSchema, buzzScore4Schema, type BuzzScore4 } from "./unions/buzz-score4.js";
 import {
-  sentimentScore6InternalSchema,
-  sentimentScore6Schema,
-  type SentimentScore6,
-} from "./unions/sentiment-score6.js";
+  buzzScoreCryptoMarketSentimentDriverInternalSchema,
+  buzzScoreCryptoMarketSentimentDriverSchema,
+  type BuzzScoreCryptoMarketSentimentDriver,
+} from "./unions/buzz-score-crypto-market-sentiment-driver.js";
+import {
+  sentimentScoreCryptoMarketSentimentDriverInternalSchema,
+  sentimentScoreCryptoMarketSentimentDriverSchema,
+  type SentimentScoreCryptoMarketSentimentDriver,
+} from "./unions/sentiment-score-crypto-market-sentiment-driver.js";
 
 /** Top asset contributing to the service-level Reddit Crypto market sentiment. */
 export type CryptoMarketSentimentDriver = {
@@ -16,9 +20,9 @@ export type CryptoMarketSentimentDriver = {
    */
   mentions: number;
   /** Asset buzz score in the selected period */
-  buzzScore: BuzzScore4;
+  buzzScore: BuzzScoreCryptoMarketSentimentDriver;
   /** Average sentiment score for this asset */
-  sentimentScore?: SentimentScore6;
+  sentimentScore?: SentimentScoreCryptoMarketSentimentDriver;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -26,8 +30,8 @@ export type CryptoMarketSentimentDriver = {
 const cryptoMarketSentimentDriverProperties: s.Shape<CryptoMarketSentimentDriver> = {
   symbol: s.string(),
   mentions: s.int(),
-  buzzScore: buzzScore4InternalSchema,
-  sentimentScore: s.optional(s.lazy(() => sentimentScore6InternalSchema)),
+  buzzScore: buzzScoreCryptoMarketSentimentDriverInternalSchema,
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoMarketSentimentDriverInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",
     sentimentScore: "sentiment_score",
@@ -44,8 +48,8 @@ export const cryptoMarketSentimentDriverSchema: Schema<CryptoMarketSentimentDriv
     {
       ...cryptoMarketSentimentDriverProperties,
       mentions: s.int().check(s.gte(0)),
-      buzzScore: buzzScore4Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore6Schema)),
+      buzzScore: buzzScoreCryptoMarketSentimentDriverSchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoMarketSentimentDriverSchema)),
     },
     { additionalProperties: s.json() },
   ),

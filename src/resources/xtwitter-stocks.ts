@@ -16,43 +16,46 @@ import {
 } from "../models/stock-explanation-response.js";
 import { fromSchema, type From } from "../models/unions/from.js";
 import {
-  response422Comparexstocks1Schema,
-  type Response422Comparexstocks1,
-} from "../models/unions/response422-comparexstocks1.js";
+  response422ComparexstocksCompareXStocksSchema,
+  type Response422ComparexstocksCompareXStocks,
+} from "../models/unions/response422-comparexstocks-compare-xstocks.js";
 import {
-  response422Getxmarketsentiment1Schema,
-  type Response422Getxmarketsentiment1,
-} from "../models/unions/response422-getxmarketsentiment1.js";
+  response422GetxmarketsentimentGetXMarketSentimentSchema,
+  type Response422GetxmarketsentimentGetXMarketSentiment,
+} from "../models/unions/response422-getxmarketsentiment-get-xmarket-sentiment.js";
 import {
-  response422Getxstockexplanation1Schema,
-  type Response422Getxstockexplanation1,
-} from "../models/unions/response422-getxstockexplanation1.js";
+  response422GetxstockexplanationGetXStockExplanationSchema,
+  type Response422GetxstockexplanationGetXStockExplanation,
+} from "../models/unions/response422-getxstockexplanation-get-xstock-explanation.js";
 import {
-  response422Getxstockrawmentions1Schema,
-  type Response422Getxstockrawmentions1,
-} from "../models/unions/response422-getxstockrawmentions1.js";
+  response422GetxstockrawmentionsGetXStockRawMentionsSchema,
+  type Response422GetxstockrawmentionsGetXStockRawMentions,
+} from "../models/unions/response422-getxstockrawmentions-get-xstock-raw-mentions.js";
 import {
-  response422Getxstocksentiment1Schema,
-  type Response422Getxstocksentiment1,
-} from "../models/unions/response422-getxstocksentiment1.js";
+  response422GetxstocksentimentGetXStockSentimentSchema,
+  type Response422GetxstocksentimentGetXStockSentiment,
+} from "../models/unions/response422-getxstocksentiment-get-xstock-sentiment.js";
 import {
-  response422Getxtrendingcountries1Schema,
-  type Response422Getxtrendingcountries1,
-} from "../models/unions/response422-getxtrendingcountries1.js";
+  response422GetxtrendingcountriesGetXTrendingCountriesSchema,
+  type Response422GetxtrendingcountriesGetXTrendingCountries,
+} from "../models/unions/response422-getxtrendingcountries-get-xtrending-countries.js";
 import {
-  response422Getxtrendingsectors1Schema,
-  type Response422Getxtrendingsectors1,
-} from "../models/unions/response422-getxtrendingsectors1.js";
+  response422GetxtrendingsectorsGetXTrendingSectorsSchema,
+  type Response422GetxtrendingsectorsGetXTrendingSectors,
+} from "../models/unions/response422-getxtrendingsectors-get-xtrending-sectors.js";
 import {
-  response422Getxtrendingstocks1Schema,
-  type Response422Getxtrendingstocks1,
-} from "../models/unions/response422-getxtrendingstocks1.js";
+  response422GetxtrendingstocksGetXTrendingStocksSchema,
+  type Response422GetxtrendingstocksGetXTrendingStocks,
+} from "../models/unions/response422-getxtrendingstocks-get-xtrending-stocks.js";
 import {
-  response422Searchxstocks1Schema,
-  type Response422Searchxstocks1,
-} from "../models/unions/response422-searchxstocks1.js";
+  response422SearchxstocksSearchXStocksSchema,
+  type Response422SearchxstocksSearchXStocks,
+} from "../models/unions/response422-searchxstocks-search-xstocks.js";
 import { toSchema, type To } from "../models/unions/to.js";
-import { type11Schema, type Type11 } from "../models/unions/type11.js";
+import {
+  typeGetXTrendingStocksSchema,
+  type TypeGetXTrendingStocks,
+} from "../models/unions/type-get-xtrending-stocks.js";
 import {
   unsupportedAssetErrorSchema,
   type UnsupportedAssetError,
@@ -552,7 +555,11 @@ export class XTwitterStocks {
           { name: "to", value: request.to, schema: s.optional(s.lazy(() => toSchema)) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
-          { name: "type", value: request.type, schema: s.optional(s.lazy(() => type11Schema)) },
+          {
+            name: "type",
+            value: request.type,
+            schema: s.optional(s.lazy(() => typeGetXTrendingStocksSchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -624,7 +631,7 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Comparexstocks1", Response422Comparexstocks1>
+      | Declared<"response422ComparexstocksCompareXStocks", Response422ComparexstocksCompareXStocks>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -636,8 +643,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Comparexstocks1",
-        decode: { kind: "json", schema: response422Comparexstocks1Schema },
+        kind: "response422ComparexstocksCompareXStocks",
+        decode: { kind: "json", schema: response422ComparexstocksCompareXStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -657,7 +664,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxmarketsentiment1", Response422Getxmarketsentiment1>
+      | Declared<
+          "response422GetxmarketsentimentGetXMarketSentiment",
+          Response422GetxmarketsentimentGetXMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -668,8 +678,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxmarketsentiment1",
-        decode: { kind: "json", schema: response422Getxmarketsentiment1Schema },
+        kind: "response422GetxmarketsentimentGetXMarketSentiment",
+        decode: { kind: "json", schema: response422GetxmarketsentimentGetXMarketSentimentSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -714,7 +724,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxstockexplanation1", Response422Getxstockexplanation1>
+      | Declared<
+          "response422GetxstockexplanationGetXStockExplanation",
+          Response422GetxstockexplanationGetXStockExplanation
+        >
       | Declared<"error503", unknown>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
@@ -726,8 +739,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxstockexplanation1",
-        decode: { kind: "json", schema: response422Getxstockexplanation1Schema },
+        kind: "response422GetxstockexplanationGetXStockExplanation",
+        decode: { kind: "json", schema: response422GetxstockexplanationGetXStockExplanationSchema },
       },
       { on: 503, kind: "error503", decode: { kind: "json", schema: s.unknown() } },
       { on: 504, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
@@ -769,7 +782,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxstockrawmentions1", Response422Getxstockrawmentions1>
+      | Declared<
+          "response422GetxstockrawmentionsGetXStockRawMentions",
+          Response422GetxstockrawmentionsGetXStockRawMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -780,8 +796,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxstockrawmentions1",
-        decode: { kind: "json", schema: response422Getxstockrawmentions1Schema },
+        kind: "response422GetxstockrawmentionsGetXStockRawMentions",
+        decode: { kind: "json", schema: response422GetxstockrawmentionsGetXStockRawMentionsSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -816,7 +832,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxstocksentiment1", Response422Getxstocksentiment1>
+      | Declared<
+          "response422GetxstocksentimentGetXStockSentiment",
+          Response422GetxstocksentimentGetXStockSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -828,8 +847,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxstocksentiment1",
-        decode: { kind: "json", schema: response422Getxstocksentiment1Schema },
+        kind: "response422GetxstocksentimentGetXStockSentiment",
+        decode: { kind: "json", schema: response422GetxstocksentimentGetXStockSentimentSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -866,7 +885,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxtrendingcountries1", Response422Getxtrendingcountries1>
+      | Declared<
+          "response422GetxtrendingcountriesGetXTrendingCountries",
+          Response422GetxtrendingcountriesGetXTrendingCountries
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -877,8 +899,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxtrendingcountries1",
-        decode: { kind: "json", schema: response422Getxtrendingcountries1Schema },
+        kind: "response422GetxtrendingcountriesGetXTrendingCountries",
+        decode: { kind: "json", schema: response422GetxtrendingcountriesGetXTrendingCountriesSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -910,7 +932,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxtrendingsectors1", Response422Getxtrendingsectors1>
+      | Declared<
+          "response422GetxtrendingsectorsGetXTrendingSectors",
+          Response422GetxtrendingsectorsGetXTrendingSectors
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -921,8 +946,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxtrendingsectors1",
-        decode: { kind: "json", schema: response422Getxtrendingsectors1Schema },
+        kind: "response422GetxtrendingsectorsGetXTrendingSectors",
+        decode: { kind: "json", schema: response422GetxtrendingsectorsGetXTrendingSectorsSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -939,7 +964,7 @@ export namespace XTwitterStocks {
     /** Number of items to skip for pagination @default 0 */
     offset?: number;
     /** Filter by asset type. Omit or use 'all' for all assets. */
-    type?: Type11;
+    type?: TypeGetXTrendingStocks;
   };
 
   export const getXTrendingStocksRequestSchema: Schema<GetXTrendingStocksRequest> = s.lazySchema(() =>
@@ -948,7 +973,7 @@ export namespace XTwitterStocks {
       to: s.optional(s.lazy(() => toSchema)),
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       offset: s.defaulted(s.int().check(s.gte(0)), 0),
-      type: s.optional(s.lazy(() => type11Schema)),
+      type: s.optional(s.lazy(() => typeGetXTrendingStocksSchema)),
     }),
   );
 
@@ -957,7 +982,10 @@ export namespace XTwitterStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getxtrendingstocks1", Response422Getxtrendingstocks1>
+      | Declared<
+          "response422GetxtrendingstocksGetXTrendingStocks",
+          Response422GetxtrendingstocksGetXTrendingStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -968,8 +996,8 @@ export namespace XTwitterStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getxtrendingstocks1",
-        decode: { kind: "json", schema: response422Getxtrendingstocks1Schema },
+        kind: "response422GetxtrendingstocksGetXTrendingStocks",
+        decode: { kind: "json", schema: response422GetxtrendingstocksGetXTrendingStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -996,7 +1024,7 @@ export namespace XTwitterStocks {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchxstocks1", Response422Searchxstocks1>
+      | Declared<"response422SearchxstocksSearchXStocks", Response422SearchxstocksSearchXStocks>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchXStocksError> = [
@@ -1006,8 +1034,8 @@ export namespace XTwitterStocks {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchxstocks1",
-        decode: { kind: "json", schema: response422Searchxstocks1Schema },
+        kind: "response422SearchxstocksSearchXStocks",
+        decode: { kind: "json", schema: response422SearchxstocksSearchXStocksSchema },
       },
     ];
   }

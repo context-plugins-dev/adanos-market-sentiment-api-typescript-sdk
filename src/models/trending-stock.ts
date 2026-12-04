@@ -1,14 +1,17 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend4Schema, type Trend4 } from "./trend4.js";
-import { companyName1Schema, type CompanyName1 } from "./unions/company-name1.js";
+import { trendVariantHzabpcSchema, type TrendVariantHzabpc } from "./trend-variant-hzabpc.js";
+import {
+  companyNameTrendingStockSchema,
+  type CompanyNameTrendingStock,
+} from "./unions/company-name-trending-stock.js";
 
 /** Trending stock with buzz metrics from Reddit. */
 export type TrendingStock = {
   /** Stock ticker symbol */
   ticker: string;
   /** Company name (null if unknown) */
-  companyName?: CompanyName1;
+  companyName?: CompanyNameTrendingStock;
   /** Buzz Score (0-100). Asymptotic scaling above 50. */
   buzzScore: number;
   /**
@@ -16,7 +19,7 @@ export type TrendingStock = {
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend: Trend4;
+  trend: TrendVariantHzabpc;
   /** Total attributed mentions, including inherited thread-context mentions */
   mentions: number;
   /** Number of unique posts */
@@ -42,9 +45,9 @@ export type TrendingStock = {
 
 const trendingStockProperties: s.Shape<TrendingStock> = {
   ticker: s.string(),
-  companyName: s.optional(s.lazy(() => companyName1Schema)),
+  companyName: s.optional(s.lazy(() => companyNameTrendingStockSchema)),
   buzzScore: s.float64(),
-  trend: trend4Schema,
+  trend: trendVariantHzabpcSchema,
   mentions: s.int(),
   uniquePosts: s.int(),
   subredditCount: s.int(),

@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend4Schema, type Trend4 } from "./trend4.js";
+import { trendVariantHzabpcSchema, type TrendVariantHzabpc } from "./trend-variant-hzabpc.js";
 
 /** Trending country with aggregated buzz metrics from Reddit. */
 export type TrendingCountry = {
@@ -11,7 +11,7 @@ export type TrendingCountry = {
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend: Trend4;
+  trend: TrendVariantHzabpc;
   /** Total attributed mentions, including inherited thread-context mentions */
   mentions: number;
   /** Number of unique tickers mentioned */
@@ -43,7 +43,7 @@ export type TrendingCountry = {
 
 const trendingCountryProperties: s.Shape<TrendingCountry> = {
   buzzScore: s.float64(),
-  trend: trend4Schema,
+  trend: trendVariantHzabpcSchema,
   mentions: s.int(),
   uniqueTickers: s.int(),
   subredditCount: s.int(),

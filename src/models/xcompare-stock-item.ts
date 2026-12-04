@@ -10,9 +10,9 @@ import {
   type SentimentScore,
 } from "./unions/sentiment-score.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 
 /** Individual stock in X/Twitter comparison. */
 export type XCompareStockItem = {
@@ -26,7 +26,7 @@ export type XCompareStockItem = {
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days, not price movement. Null
    * when no qualifying X data exists.
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /** Total tweet mentions */
   mentions: number;
   /** Number of unique tweets mentioning this ticker (distinct tweet_id) */
@@ -53,7 +53,7 @@ const xCompareStockItemProperties: s.Shape<XCompareStockItem> = {
   ticker: s.string(),
   companyName: s.optional(s.lazy(() => companyNameSchema)),
   buzzScore: buzzScoreInternalSchema,
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
   mentions: s.int(),
   uniqueTweets: s.int(),
   sentimentScore: s.optional(s.lazy(() => sentimentScoreInternalSchema)),

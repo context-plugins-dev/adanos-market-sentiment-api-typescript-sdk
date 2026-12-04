@@ -1,15 +1,19 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore4InternalSchema, buzzScore4Schema, type BuzzScore4 } from "./unions/buzz-score4.js";
 import {
-  sentimentScore5InternalSchema,
-  sentimentScore5Schema,
-  type SentimentScore5,
-} from "./unions/sentiment-score5.js";
+  buzzScoreStockSearchSummaryInternalSchema,
+  buzzScoreStockSearchSummarySchema,
+  type BuzzScoreStockSearchSummary,
+} from "./unions/buzz-score-stock-search-summary.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  sentimentScoreStockSearchSummaryInternalSchema,
+  sentimentScoreStockSearchSummarySchema,
+  type SentimentScoreStockSearchSummary,
+} from "./unions/sentiment-score-stock-search-summary.js";
+import {
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 
 /** Compact last-7-days summary attached to stock search results. */
 export type StockSearchSummary = {
@@ -19,24 +23,24 @@ export type StockSearchSummary = {
    */
   mentions: number;
   /** Buzz score over the last 7 UTC calendar days */
-  buzzScore: BuzzScore4;
+  buzzScore: BuzzScoreStockSearchSummary;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /** Average sentiment score over the last 7 UTC calendar days */
-  sentimentScore?: SentimentScore5;
+  sentimentScore?: SentimentScoreStockSearchSummary;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const stockSearchSummaryProperties: s.Shape<StockSearchSummary> = {
   mentions: s.int(),
-  buzzScore: buzzScore4InternalSchema,
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore5InternalSchema)),
+  buzzScore: buzzScoreStockSearchSummaryInternalSchema,
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreStockSearchSummaryInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",
     sentimentScore: "sentiment_score",
@@ -53,8 +57,8 @@ export const stockSearchSummarySchema: Schema<StockSearchSummary> = s.lazySchema
     {
       ...stockSearchSummaryProperties,
       mentions: s.int().check(s.gte(0)),
-      buzzScore: buzzScore4Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore5Schema)),
+      buzzScore: buzzScoreStockSearchSummarySchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreStockSearchSummarySchema)),
     },
     { additionalProperties: s.json() },
   ),

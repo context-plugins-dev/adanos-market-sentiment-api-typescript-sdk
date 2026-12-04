@@ -1,16 +1,16 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { author1Schema, type Author1 } from "./unions/author1.js";
+import { authorXTopTweetSchema, type AuthorXTopTweet } from "./unions/author-xtop-tweet.js";
 import { createdAtSchema, type CreatedAt } from "./unions/created-at.js";
 import {
   sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema,
   type SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi,
 } from "./unions/sentiment-label-adanos-market-sentiment-api-documentation-news-stocks-api.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  sentimentScoreXRawMentionItemInternalSchema,
+  sentimentScoreXRawMentionItemSchema,
+  type SentimentScoreXRawMentionItem,
+} from "./unions/sentiment-score-xraw-mention-item.js";
 import { viewsInternalSchema, viewsSchema, type Views } from "./unions/views.js";
 
 /** Top tweet mention for a stock - highest engagement tweets. */
@@ -20,7 +20,7 @@ export type XTopTweet = {
    */
   textSnippet: string;
   /** Sentiment score (-1 to +1) */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScoreXRawMentionItem;
   /** Sentiment label (positive/negative/neutral) */
   sentimentLabel?: SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi;
   /** Number of likes */
@@ -30,7 +30,7 @@ export type XTopTweet = {
   /** Number of views */
   views?: Views;
   /** Author username */
-  author?: Author1;
+  author?: AuthorXTopTweet;
   /** Tweet creation time (ISO 8601) */
   createdAt?: CreatedAt;
   /** Properties the service sent or accepts beyond those declared. */
@@ -39,14 +39,14 @@ export type XTopTweet = {
 
 const xTopTweetProperties: s.Shape<XTopTweet> = {
   textSnippet: s.string(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXRawMentionItemInternalSchema)),
   sentimentLabel: s.optional(
     s.lazy(() => sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema),
   ),
   likes: s.int(),
   retweets: s.int(),
   views: s.optional(s.lazy(() => viewsInternalSchema)),
-  author: s.optional(s.lazy(() => author1Schema)),
+  author: s.optional(s.lazy(() => authorXTopTweetSchema)),
   createdAt: s.optional(s.lazy(() => createdAtSchema)),
   _keysMap: {
     textSnippet: "text_snippet",
@@ -65,7 +65,7 @@ export const xTopTweetSchema: Schema<XTopTweet> = s.lazySchema(() =>
     {
       ...xTopTweetProperties,
       textSnippet: s.string().check(s.maxLength(280)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXRawMentionItemSchema)),
       likes: s.int().check(s.gte(0)),
       retweets: s.int().check(s.gte(0)),
       views: s.optional(s.lazy(() => viewsSchema)),

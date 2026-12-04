@@ -1,13 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  invalidPeriodErrorDetail1Schema,
-  type InvalidPeriodErrorDetail1,
-} from "./invalid-period-error-detail1.js";
+  invalidPeriodErrorDetailVariantLnrlwcSchema,
+  type InvalidPeriodErrorDetailVariantLnrlwc,
+} from "./invalid-period-error-detail-variant-lnrlwc.js";
 
 export type Response422Getredditmarketsentiment = {
   /** Structured error details */
-  detail?: InvalidPeriodErrorDetail1;
+  detail?: InvalidPeriodErrorDetailVariantLnrlwc;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -15,7 +15,7 @@ export type Response422Getredditmarketsentiment = {
 export const response422GetredditmarketsentimentSchema: Schema<Response422Getredditmarketsentiment> =
   s.object<Response422Getredditmarketsentiment>(
     {
-      detail: s.optional(s.lazy(() => invalidPeriodErrorDetail1Schema)),
+      detail: s.optional(s.lazy(() => invalidPeriodErrorDetailVariantLnrlwcSchema)),
     },
     { additionalProperties: s.json() },
   );

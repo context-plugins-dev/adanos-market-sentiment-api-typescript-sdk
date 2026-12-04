@@ -1,15 +1,27 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { error2Schema, type Error2 } from "./unions/error2.js";
-import { scheduler2Schema, type Scheduler2 } from "./unions/scheduler2.js";
-import { service1Schema, type Service1 } from "./unions/service1.js";
-import { version1Schema, type Version1 } from "./unions/version1.js";
+import {
+  errorCryptoHealthResponseSchema,
+  type ErrorCryptoHealthResponse,
+} from "./unions/error-crypto-health-response.js";
+import {
+  schedulerCryptoHealthResponseSchema,
+  type SchedulerCryptoHealthResponse,
+} from "./unions/scheduler-crypto-health-response.js";
+import {
+  serviceCryptoHealthResponseSchema,
+  type ServiceCryptoHealthResponse,
+} from "./unions/service-crypto-health-response.js";
+import {
+  versionCryptoHealthResponseSchema,
+  type VersionCryptoHealthResponse,
+} from "./unions/version-crypto-health-response.js";
 
 /** Health response for Reddit Crypto service. */
 export type CryptoHealthResponse = {
   status: string;
-  service?: Service1;
-  version?: Version1;
+  service?: ServiceCryptoHealthResponse;
+  version?: VersionCryptoHealthResponse;
   /**
    * Mentions observed in the most recent scrape cycle; returns 0 when scrape telemetry is
    * unavailable.
@@ -24,8 +36,8 @@ export type CryptoHealthResponse = {
    * @default 0
    */
   tokensTracked?: number;
-  scheduler?: Scheduler2;
-  error?: Error2;
+  scheduler?: SchedulerCryptoHealthResponse;
+  error?: ErrorCryptoHealthResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -33,12 +45,12 @@ export type CryptoHealthResponse = {
 export const cryptoHealthResponseSchema: Schema<CryptoHealthResponse> = s.object<CryptoHealthResponse>(
   {
     status: s.string(),
-    service: s.optional(s.lazy(() => service1Schema)),
-    version: s.optional(s.lazy(() => version1Schema)),
+    service: s.optional(s.lazy(() => serviceCryptoHealthResponseSchema)),
+    version: s.optional(s.lazy(() => versionCryptoHealthResponseSchema)),
     totalMentions: s.defaulted(s.int(), 0),
     tokensTracked: s.defaulted(s.int(), 0),
-    scheduler: s.optional(s.lazy(() => scheduler2Schema)),
-    error: s.optional(s.lazy(() => error2Schema)),
+    scheduler: s.optional(s.lazy(() => schedulerCryptoHealthResponseSchema)),
+    error: s.optional(s.lazy(() => errorCryptoHealthResponseSchema)),
     _keysMap: {
       totalMentions: "total_mentions",
       tokensTracked: "tokens_tracked",

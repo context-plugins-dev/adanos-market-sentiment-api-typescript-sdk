@@ -37,29 +37,29 @@ import { historicalLimitErrorSchema, type HistoricalLimitError } from "../models
 import { rateLimitErrorSchema, type RateLimitError } from "../models/rate-limit-error.js";
 import { fromSchema, type From } from "../models/unions/from.js";
 import {
-  response422Compareredditcryptotokens1Schema,
-  type Response422Compareredditcryptotokens1,
-} from "../models/unions/response422-compareredditcryptotokens1.js";
+  response422CompareredditcryptotokensCompareRedditCryptoTokensSchema,
+  type Response422CompareredditcryptotokensCompareRedditCryptoTokens,
+} from "../models/unions/response422-compareredditcryptotokens-compare-reddit-crypto-tokens.js";
 import {
-  response422Getredditcryptomarketsentiment1Schema,
-  type Response422Getredditcryptomarketsentiment1,
-} from "../models/unions/response422-getredditcryptomarketsentiment1.js";
+  response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentimentSchema,
+  type Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment,
+} from "../models/unions/response422-getredditcryptomarketsentiment-get-reddit-crypto-market-sentiment.js";
 import {
-  response422Getredditcryptotoken1Schema,
-  type Response422Getredditcryptotoken1,
-} from "../models/unions/response422-getredditcryptotoken1.js";
+  response422GetredditcryptotokenGetRedditCryptoTokenSchema,
+  type Response422GetredditcryptotokenGetRedditCryptoToken,
+} from "../models/unions/response422-getredditcryptotoken-get-reddit-crypto-token.js";
 import {
-  response422Getredditcryptotokenmentions1Schema,
-  type Response422Getredditcryptotokenmentions1,
-} from "../models/unions/response422-getredditcryptotokenmentions1.js";
+  response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentionsSchema,
+  type Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions,
+} from "../models/unions/response422-getredditcryptotokenmentions-get-reddit-crypto-token-mentions.js";
 import {
-  response422Getredditcryptotrending1Schema,
-  type Response422Getredditcryptotrending1,
-} from "../models/unions/response422-getredditcryptotrending1.js";
+  response422GetredditcryptotrendingGetRedditCryptoTrendingSchema,
+  type Response422GetredditcryptotrendingGetRedditCryptoTrending,
+} from "../models/unions/response422-getredditcryptotrending-get-reddit-crypto-trending.js";
 import {
-  response422Searchredditcrypto1Schema,
-  type Response422Searchredditcrypto1,
-} from "../models/unions/response422-searchredditcrypto1.js";
+  response422SearchredditcryptoSearchRedditCryptoSchema,
+  type Response422SearchredditcryptoSearchRedditCrypto,
+} from "../models/unions/response422-searchredditcrypto-search-reddit-crypto.js";
 import { toSchema, type To } from "../models/unions/to.js";
 import {
   unsupportedAssetErrorSchema,
@@ -826,7 +826,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Compareredditcryptotokens1", Response422Compareredditcryptotokens1>
+      | Declared<
+          "response422CompareredditcryptotokensCompareRedditCryptoTokens",
+          Response422CompareredditcryptotokensCompareRedditCryptoTokens
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -838,8 +841,8 @@ export namespace RedditCrypto {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Compareredditcryptotokens1",
-        decode: { kind: "json", schema: response422Compareredditcryptotokens1Schema },
+        kind: "response422CompareredditcryptotokensCompareRedditCryptoTokens",
+        decode: { kind: "json", schema: response422CompareredditcryptotokensCompareRedditCryptoTokensSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -878,7 +881,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Compareredditcryptotokens1", Response422Compareredditcryptotokens1>
+      | Declared<
+          "response422CompareredditcryptotokensCompareRedditCryptoTokens",
+          Response422CompareredditcryptotokensCompareRedditCryptoTokens
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -895,8 +901,11 @@ export namespace RedditCrypto {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Compareredditcryptotokens1",
-          decode: { kind: "json", schema: response422Compareredditcryptotokens1Schema },
+          kind: "response422CompareredditcryptotokensCompareRedditCryptoTokens",
+          decode: {
+            kind: "json",
+            schema: response422CompareredditcryptotokensCompareRedditCryptoTokensSchema,
+          },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -916,7 +925,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptomarketsentiment1", Response422Getredditcryptomarketsentiment1>
+      | Declared<
+          "response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment",
+          Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -927,8 +939,11 @@ export namespace RedditCrypto {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getredditcryptomarketsentiment1",
-        decode: { kind: "json", schema: response422Getredditcryptomarketsentiment1Schema },
+        kind: "response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment",
+        decode: {
+          kind: "json",
+          schema: response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentimentSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -963,7 +978,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptomarketsentiment1", Response422Getredditcryptomarketsentiment1>
+      | Declared<
+          "response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment",
+          Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -979,8 +997,11 @@ export namespace RedditCrypto {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getredditcryptomarketsentiment1",
-          decode: { kind: "json", schema: response422Getredditcryptomarketsentiment1Schema },
+          kind: "response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment",
+          decode: {
+            kind: "json",
+            schema: response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentimentSchema,
+          },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1025,7 +1046,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptotoken1", Response422Getredditcryptotoken1>
+      | Declared<
+          "response422GetredditcryptotokenGetRedditCryptoToken",
+          Response422GetredditcryptotokenGetRedditCryptoToken
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -1037,8 +1061,8 @@ export namespace RedditCrypto {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getredditcryptotoken1",
-        decode: { kind: "json", schema: response422Getredditcryptotoken1Schema },
+        kind: "response422GetredditcryptotokenGetRedditCryptoToken",
+        decode: { kind: "json", schema: response422GetredditcryptotokenGetRedditCryptoTokenSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1086,7 +1110,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptotokenmentions1", Response422Getredditcryptotokenmentions1>
+      | Declared<
+          "response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions",
+          Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -1097,8 +1124,11 @@ export namespace RedditCrypto {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getredditcryptotokenmentions1",
-        decode: { kind: "json", schema: response422Getredditcryptotokenmentions1Schema },
+        kind: "response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions",
+        decode: {
+          kind: "json",
+          schema: response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentionsSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1149,7 +1179,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptotokenmentions1", Response422Getredditcryptotokenmentions1>
+      | Declared<
+          "response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions",
+          Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -1165,8 +1198,11 @@ export namespace RedditCrypto {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getredditcryptotokenmentions1",
-          decode: { kind: "json", schema: response422Getredditcryptotokenmentions1Schema },
+          kind: "response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions",
+          decode: {
+            kind: "json",
+            schema: response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentionsSchema,
+          },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1204,7 +1240,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptotoken1", Response422Getredditcryptotoken1>
+      | Declared<
+          "response422GetredditcryptotokenGetRedditCryptoToken",
+          Response422GetredditcryptotokenGetRedditCryptoToken
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -1221,8 +1260,8 @@ export namespace RedditCrypto {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getredditcryptotoken1",
-          decode: { kind: "json", schema: response422Getredditcryptotoken1Schema },
+          kind: "response422GetredditcryptotokenGetRedditCryptoToken",
+          decode: { kind: "json", schema: response422GetredditcryptotokenGetRedditCryptoTokenSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1260,7 +1299,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptotrending1", Response422Getredditcryptotrending1>
+      | Declared<
+          "response422GetredditcryptotrendingGetRedditCryptoTrending",
+          Response422GetredditcryptotrendingGetRedditCryptoTrending
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1272,8 +1314,8 @@ export namespace RedditCrypto {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getredditcryptotrending1",
-        decode: { kind: "json", schema: response422Getredditcryptotrending1Schema },
+        kind: "response422GetredditcryptotrendingGetRedditCryptoTrending",
+        decode: { kind: "json", schema: response422GetredditcryptotrendingGetRedditCryptoTrendingSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1315,7 +1357,10 @@ export namespace RedditCrypto {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditcryptotrending1", Response422Getredditcryptotrending1>
+      | Declared<
+          "response422GetredditcryptotrendingGetRedditCryptoTrending",
+          Response422GetredditcryptotrendingGetRedditCryptoTrending
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1332,8 +1377,8 @@ export namespace RedditCrypto {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getredditcryptotrending1",
-          decode: { kind: "json", schema: response422Getredditcryptotrending1Schema },
+          kind: "response422GetredditcryptotrendingGetRedditCryptoTrending",
+          decode: { kind: "json", schema: response422GetredditcryptotrendingGetRedditCryptoTrendingSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1361,7 +1406,10 @@ export namespace RedditCrypto {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchredditcrypto1", Response422Searchredditcrypto1>
+      | Declared<
+          "response422SearchredditcryptoSearchRedditCrypto",
+          Response422SearchredditcryptoSearchRedditCrypto
+        >
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchRedditCryptoError> = [
@@ -1371,8 +1419,8 @@ export namespace RedditCrypto {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchredditcrypto1",
-        decode: { kind: "json", schema: response422Searchredditcrypto1Schema },
+        kind: "response422SearchredditcryptoSearchRedditCrypto",
+        decode: { kind: "json", schema: response422SearchredditcryptoSearchRedditCryptoSchema },
       },
     ];
   }
@@ -1397,7 +1445,10 @@ export namespace RedditCrypto {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchredditcrypto1", Response422Searchredditcrypto1>
+      | Declared<
+          "response422SearchredditcryptoSearchRedditCrypto",
+          Response422SearchredditcryptoSearchRedditCrypto
+        >
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchRedditCrypto1Error> = [
@@ -1407,8 +1458,8 @@ export namespace RedditCrypto {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchredditcrypto1",
-        decode: { kind: "json", schema: response422Searchredditcrypto1Schema },
+        kind: "response422SearchredditcryptoSearchRedditCrypto",
+        decode: { kind: "json", schema: response422SearchredditcryptoSearchRedditCryptoSchema },
       },
     ];
   }

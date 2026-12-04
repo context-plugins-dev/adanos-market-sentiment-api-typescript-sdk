@@ -15,7 +15,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketCompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.ComparePolymarketStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Comparepolymarketstocks1"` [422] `Response422Comparepolymarketstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422ComparepolymarketstocksComparePolymarketStocks"` [422] `Response422ComparepolymarketstocksComparePolymarketStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.ComparePolymarketStocksRequest` (3):
 
@@ -33,7 +33,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Comparepolymarketstocks1` | `response422Comparepolymarketstocks1Schema` | `src/models/unions/response422-comparepolymarketstocks1.ts` |
+| `Response422ComparepolymarketstocksComparePolymarketStocks` | `response422ComparepolymarketstocksComparePolymarketStocksSchema` | `src/models/unions/response422-comparepolymarketstocks-compare-polymarket-stocks.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### getPolymarketMarketSentiment
@@ -45,7 +45,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.GetPolymarketMarketSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getpolymarketmarketsentiment1"` [422] `Response422Getpolymarketmarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment"` [422] `Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.GetPolymarketMarketSentimentRequest` (2):
 
@@ -62,7 +62,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getpolymarketmarketsentiment1` | `response422Getpolymarketmarketsentiment1Schema` | `src/models/unions/response422-getpolymarketmarketsentiment1.ts` |
+| `Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment` | `response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentSchema` | `src/models/unions/response422-getpolymarketmarketsentiment-get-polymarket-market-sentiment.ts` |
 
 ### getPolymarketStats
 
@@ -90,7 +90,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketStockDetailResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.GetPolymarketStockError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getpolymarketstock1"` [422] `Response422Getpolymarketstock1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetpolymarketstockGetPolymarketStock"` [422] `Response422GetpolymarketstockGetPolymarketStock` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.GetPolymarketStockRequest` (3):
 
@@ -108,7 +108,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getpolymarketstock1` | `response422Getpolymarketstock1Schema` | `src/models/unions/response422-getpolymarketstock1.ts` |
+| `Response422GetpolymarketstockGetPolymarketStock` | `response422GetpolymarketstockGetPolymarketStockSchema` | `src/models/unions/response422-getpolymarketstock-get-polymarket-stock.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getPolymarketStockRawMentions
@@ -120,7 +120,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.GetPolymarketStockRawMentionsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getpolymarketstockrawmentions1"` [422] `Response422Getpolymarketstockrawmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions"` [422] `Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.GetPolymarketStockRawMentionsRequest` (5):
 
@@ -140,7 +140,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getpolymarketstockrawmentions1` | `response422Getpolymarketstockrawmentions1Schema` | `src/models/unions/response422-getpolymarketstockrawmentions1.ts` |
+| `Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions` | `response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentionsSchema` | `src/models/unions/response422-getpolymarketstockrawmentions-get-polymarket-stock-raw-mentions.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getPolymarketTrendingCountries
@@ -152,7 +152,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketTrendingCountry[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.GetPolymarketTrendingCountriesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getpolymarkettrendingcountries1"` [422] `Response422Getpolymarkettrendingcountries1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries"` [422] `Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.GetPolymarketTrendingCountriesRequest` (4):
 
@@ -171,7 +171,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getpolymarkettrendingcountries1` | `response422Getpolymarkettrendingcountries1Schema` | `src/models/unions/response422-getpolymarkettrendingcountries1.ts` |
+| `Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries` | `response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountriesSchema` | `src/models/unions/response422-getpolymarkettrendingcountries-get-polymarket-trending-countries.ts` |
 
 ### getPolymarketTrendingSectors
 
@@ -182,7 +182,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketTrendingSector[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.GetPolymarketTrendingSectorsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getpolymarkettrendingsectors1"` [422] `Response422Getpolymarkettrendingsectors1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors"` [422] `Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.GetPolymarketTrendingSectorsRequest` (4):
 
@@ -201,7 +201,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getpolymarkettrendingsectors1` | `response422Getpolymarkettrendingsectors1Schema` | `src/models/unions/response422-getpolymarkettrendingsectors1.ts` |
+| `Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors` | `response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsSchema` | `src/models/unions/response422-getpolymarkettrendingsectors-get-polymarket-trending-sectors.ts` |
 
 ### getPolymarketTrendingStocks
 
@@ -212,7 +212,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketTrendingStock[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.GetPolymarketTrendingStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getpolymarkettrendingstocks1"` [422] `Response422Getpolymarkettrendingstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks"` [422] `Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.GetPolymarketTrendingStocksRequest` (5):
 
@@ -222,18 +222,18 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `to` | `query` | `To` | no | — |
 | `limit` | `query` | `number` | no | `20` |
 | `offset` | `query` | `number` | no | `0` |
-| `type` | `query` | `Type11` | no | — |
+| `type` | `query` | `TypeGetPolymarketTrendingStocks` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `From` | `fromSchema` | `src/models/unions/from.ts` |
 | `To` | `toSchema` | `src/models/unions/to.ts` |
-| `Type11` | `type11Schema` | `src/models/unions/type11.ts` |
+| `TypeGetPolymarketTrendingStocks` | `typeGetPolymarketTrendingStocksSchema` | `src/models/unions/type-get-polymarket-trending-stocks.ts` |
 | `PolymarketTrendingStock` | `polymarketTrendingStockSchema` | `src/models/polymarket-trending-stock.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getpolymarkettrendingstocks1` | `response422Getpolymarkettrendingstocks1Schema` | `src/models/unions/response422-getpolymarkettrendingstocks1.ts` |
+| `Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks` | `response422GetpolymarkettrendingstocksGetPolymarketTrendingStocksSchema` | `src/models/unions/response422-getpolymarkettrendingstocks-get-polymarket-trending-stocks.ts` |
 
 ### searchPolymarketStocks
 
@@ -244,7 +244,7 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `PolymarketSearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `PolymarketStocks.SearchPolymarketStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchpolymarketstocks1"` [422] `Response422Searchpolymarketstocks1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchpolymarketstocksSearchPolymarketStocks"` [422] `Response422SearchpolymarketstocksSearchPolymarketStocks` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `PolymarketStocks.SearchPolymarketStocksRequest` (2):
 
@@ -258,5 +258,5 @@ Accessor: `client.polymarketStocks` · Source: `src/resources/polymarket-stocks.
 | `PolymarketSearchResponse` | `polymarketSearchResponseSchema` | `src/models/polymarket-search-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchpolymarketstocks1` | `response422Searchpolymarketstocks1Schema` | `src/models/unions/response422-searchpolymarketstocks1.ts` |
+| `Response422SearchpolymarketstocksSearchPolymarketStocks` | `response422SearchpolymarketstocksSearchPolymarketStocksSchema` | `src/models/unions/response422-searchpolymarketstocks-search-polymarket-stocks.ts` |
 

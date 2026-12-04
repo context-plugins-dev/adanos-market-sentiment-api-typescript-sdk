@@ -3,8 +3,6 @@ export type { ClientOptions } from "./client-options.js";
 
 export type { SecretProvider } from "./core/auth/credentials.js";
 
-export { ServerEnvironment } from "./servers.js";
-
 export { FinanceSentiment } from "./resources/finance-sentiment.js";
 export { HealthCheck } from "./resources/health-check.js";
 export { NewsStocks } from "./resources/news-stocks.js";
@@ -15,38 +13,215 @@ export { XTwitterStocks } from "./resources/xtwitter-stocks.js";
 
 export { articleIdSchema, type ArticleId } from "./models/unions/article-id.js";
 export { authorSchema, type Author } from "./models/unions/author.js";
-export { author1Schema, type Author1 } from "./models/unions/author1.js";
+export { authorXTopTweetSchema, type AuthorXTopTweet } from "./models/unions/author-xtop-tweet.js";
 export { availableSinceSchema, type AvailableSince } from "./models/unions/available-since.js";
 export { avgSpreadSchema, type AvgSpread } from "./models/unions/avg-spread.js";
 export { bearishPctSchema, type BearishPct } from "./models/unions/bearish-pct.js";
-export { bearishPct1Schema, type BearishPct1 } from "./models/unions/bearish-pct1.js";
-export { bearishPct2Schema, type BearishPct2 } from "./models/unions/bearish-pct2.js";
+export {
+  bearishPctCompareStockItemSchema,
+  type BearishPctCompareStockItem,
+} from "./models/unions/bearish-pct-compare-stock-item.js";
+export {
+  bearishPctCryptoCompareTokenItemSchema,
+  type BearishPctCryptoCompareTokenItem,
+} from "./models/unions/bearish-pct-crypto-compare-token-item.js";
+export {
+  bearishPctCryptoDailyTrendItemSchema,
+  type BearishPctCryptoDailyTrendItem,
+} from "./models/unions/bearish-pct-crypto-daily-trend-item.js";
+export {
+  bearishPctNewsCompareStockItemSchema,
+  type BearishPctNewsCompareStockItem,
+} from "./models/unions/bearish-pct-news-compare-stock-item.js";
+export {
+  bearishPctPolymarketDailyTrendItemSchema,
+  type BearishPctPolymarketDailyTrendItem,
+} from "./models/unions/bearish-pct-polymarket-daily-trend-item.js";
+export {
+  bearishPctXDailyTrendItemSchema,
+  type BearishPctXDailyTrendItem,
+} from "./models/unions/bearish-pct-xdaily-trend-item.js";
+export {
+  bearishPctXTrendingSectorSchema,
+  type BearishPctXTrendingSector,
+} from "./models/unions/bearish-pct-xtrending-sector.js";
 export { bullishPctSchema, type BullishPct } from "./models/unions/bullish-pct.js";
-export { bullishPct1Schema, type BullishPct1 } from "./models/unions/bullish-pct1.js";
-export { bullishPct2Schema, type BullishPct2 } from "./models/unions/bullish-pct2.js";
+export {
+  bullishPctCompareStockItemSchema,
+  type BullishPctCompareStockItem,
+} from "./models/unions/bullish-pct-compare-stock-item.js";
+export {
+  bullishPctCryptoCompareTokenItemSchema,
+  type BullishPctCryptoCompareTokenItem,
+} from "./models/unions/bullish-pct-crypto-compare-token-item.js";
+export {
+  bullishPctCryptoDailyTrendItemSchema,
+  type BullishPctCryptoDailyTrendItem,
+} from "./models/unions/bullish-pct-crypto-daily-trend-item.js";
+export {
+  bullishPctNewsCompareStockItemSchema,
+  type BullishPctNewsCompareStockItem,
+} from "./models/unions/bullish-pct-news-compare-stock-item.js";
+export {
+  bullishPctPolymarketDailyTrendItemSchema,
+  type BullishPctPolymarketDailyTrendItem,
+} from "./models/unions/bullish-pct-polymarket-daily-trend-item.js";
+export {
+  bullishPctXDailyTrendItemSchema,
+  type BullishPctXDailyTrendItem,
+} from "./models/unions/bullish-pct-xdaily-trend-item.js";
+export {
+  bullishPctXTrendingSectorSchema,
+  type BullishPctXTrendingSector,
+} from "./models/unions/bullish-pct-xtrending-sector.js";
 export { buzzScoreSchema, type BuzzScore } from "./models/unions/buzz-score.js";
-export { buzzScore1Schema, type BuzzScore1 } from "./models/unions/buzz-score1.js";
-export { buzzScore2Schema, type BuzzScore2 } from "./models/unions/buzz-score2.js";
-export { buzzScore3Schema, type BuzzScore3 } from "./models/unions/buzz-score3.js";
-export { buzzScore4Schema, type BuzzScore4 } from "./models/unions/buzz-score4.js";
-export { buzzScore5Schema, type BuzzScore5 } from "./models/unions/buzz-score5.js";
-export { buzzScore6Schema, type BuzzScore6 } from "./models/unions/buzz-score6.js";
-export { buzzScore7Schema, type BuzzScore7 } from "./models/unions/buzz-score7.js";
-export { buzzScore8Schema, type BuzzScore8 } from "./models/unions/buzz-score8.js";
-export { buzzScore9Schema, type BuzzScore9 } from "./models/unions/buzz-score9.js";
+export {
+  buzzScoreCompareStockItemSchema,
+  type BuzzScoreCompareStockItem,
+} from "./models/unions/buzz-score-compare-stock-item.js";
+export {
+  buzzScoreCryptoCompareTokenItemSchema,
+  type BuzzScoreCryptoCompareTokenItem,
+} from "./models/unions/buzz-score-crypto-compare-token-item.js";
+export {
+  buzzScoreCryptoDailyTrendItemSchema,
+  type BuzzScoreCryptoDailyTrendItem,
+} from "./models/unions/buzz-score-crypto-daily-trend-item.js";
+export {
+  buzzScoreCryptoMarketSentimentDriverSchema,
+  type BuzzScoreCryptoMarketSentimentDriver,
+} from "./models/unions/buzz-score-crypto-market-sentiment-driver.js";
+export {
+  buzzScoreCryptoMarketSentimentResponseSchema,
+  type BuzzScoreCryptoMarketSentimentResponse,
+} from "./models/unions/buzz-score-crypto-market-sentiment-response.js";
+export {
+  buzzScoreCryptoSearchSummarySchema,
+  type BuzzScoreCryptoSearchSummary,
+} from "./models/unions/buzz-score-crypto-search-summary.js";
+export {
+  buzzScoreCryptoSubredditCountSchema,
+  type BuzzScoreCryptoSubredditCount,
+} from "./models/unions/buzz-score-crypto-subreddit-count.js";
+export {
+  buzzScoreDailyTrendItemSchema,
+  type BuzzScoreDailyTrendItem,
+} from "./models/unions/buzz-score-daily-trend-item.js";
+export {
+  buzzScoreNewsCompareStockItemSchema,
+  type BuzzScoreNewsCompareStockItem,
+} from "./models/unions/buzz-score-news-compare-stock-item.js";
+export {
+  buzzScoreNewsMarketSentimentDriverSchema,
+  type BuzzScoreNewsMarketSentimentDriver,
+} from "./models/unions/buzz-score-news-market-sentiment-driver.js";
+export {
+  buzzScoreNewsMarketSentimentResponseSchema,
+  type BuzzScoreNewsMarketSentimentResponse,
+} from "./models/unions/buzz-score-news-market-sentiment-response.js";
+export {
+  buzzScoreNewsSourceCountSchema,
+  type BuzzScoreNewsSourceCount,
+} from "./models/unions/buzz-score-news-source-count.js";
+export {
+  buzzScorePolymarketDailyTrendItemSchema,
+  type BuzzScorePolymarketDailyTrendItem,
+} from "./models/unions/buzz-score-polymarket-daily-trend-item.js";
+export {
+  buzzScorePolymarketMarketSentimentDriverSchema,
+  type BuzzScorePolymarketMarketSentimentDriver,
+} from "./models/unions/buzz-score-polymarket-market-sentiment-driver.js";
+export {
+  buzzScorePolymarketMarketSentimentResponseSchema,
+  type BuzzScorePolymarketMarketSentimentResponse,
+} from "./models/unions/buzz-score-polymarket-market-sentiment-response.js";
+export {
+  buzzScorePolymarketSearchSummarySchema,
+  type BuzzScorePolymarketSearchSummary,
+} from "./models/unions/buzz-score-polymarket-search-summary.js";
+export {
+  buzzScorePolymarketTopMentionSchema,
+  type BuzzScorePolymarketTopMention,
+} from "./models/unions/buzz-score-polymarket-top-mention.js";
+export {
+  buzzScorePolymarketTrendingCountrySchema,
+  type BuzzScorePolymarketTrendingCountry,
+} from "./models/unions/buzz-score-polymarket-trending-country.js";
+export {
+  buzzScorePolymarketTrendingStockSchema,
+  type BuzzScorePolymarketTrendingStock,
+} from "./models/unions/buzz-score-polymarket-trending-stock.js";
+export {
+  buzzScoreRedditMarketSentimentDriverSchema,
+  type BuzzScoreRedditMarketSentimentDriver,
+} from "./models/unions/buzz-score-reddit-market-sentiment-driver.js";
+export {
+  buzzScoreRedditMarketSentimentResponseSchema,
+  type BuzzScoreRedditMarketSentimentResponse,
+} from "./models/unions/buzz-score-reddit-market-sentiment-response.js";
+export {
+  buzzScoreStockSearchSummarySchema,
+  type BuzzScoreStockSearchSummary,
+} from "./models/unions/buzz-score-stock-search-summary.js";
+export {
+  buzzScoreSubredditCountSchema,
+  type BuzzScoreSubredditCount,
+} from "./models/unions/buzz-score-subreddit-count.js";
+export {
+  buzzScoreXDailyTrendItemSchema,
+  type BuzzScoreXDailyTrendItem,
+} from "./models/unions/buzz-score-xdaily-trend-item.js";
+export {
+  buzzScoreXMarketSentimentDriverSchema,
+  type BuzzScoreXMarketSentimentDriver,
+} from "./models/unions/buzz-score-xmarket-sentiment-driver.js";
+export {
+  buzzScoreXMarketSentimentResponseSchema,
+  type BuzzScoreXMarketSentimentResponse,
+} from "./models/unions/buzz-score-xmarket-sentiment-response.js";
+export {
+  buzzScoreXSearchSummarySchema,
+  type BuzzScoreXSearchSummary,
+} from "./models/unions/buzz-score-xsearch-summary.js";
+export {
+  buzzScoreXStockDetailResponseSchema,
+  type BuzzScoreXStockDetailResponse,
+} from "./models/unions/buzz-score-xstock-detail-response.js";
+export {
+  buzzScoreXTopAuthorSchema,
+  type BuzzScoreXTopAuthor,
+} from "./models/unions/buzz-score-xtop-author.js";
+export {
+  buzzScoreXTrendingStockSchema,
+  type BuzzScoreXTrendingStock,
+} from "./models/unions/buzz-score-xtrending-stock.js";
 export { commentIdSchema, type CommentId } from "./models/unions/comment-id.js";
 export { companyNameSchema, type CompanyName } from "./models/unions/company-name.js";
-export { companyName1Schema, type CompanyName1 } from "./models/unions/company-name1.js";
-export { companyName2Schema, type CompanyName2 } from "./models/unions/company-name2.js";
+export {
+  companyNameNewsStockSentimentSchema,
+  type CompanyNameNewsStockSentiment,
+} from "./models/unions/company-name-news-stock-sentiment.js";
+export {
+  companyNamePolymarketStockDetailResponseSchema,
+  type CompanyNamePolymarketStockDetailResponse,
+} from "./models/unions/company-name-polymarket-stock-detail-response.js";
+export {
+  companyNameStockExplanationResponseSchema,
+  type CompanyNameStockExplanationResponse,
+} from "./models/unions/company-name-stock-explanation-response.js";
+export {
+  companyNameTrendingStockSchema,
+  type CompanyNameTrendingStock,
+} from "./models/unions/company-name-trending-stock.js";
 export { compareLimitErrorSchema, type CompareLimitError } from "./models/compare-limit-error.js";
 export {
   compareLimitErrorDetailSchema,
   type CompareLimitErrorDetail,
 } from "./models/compare-limit-error-detail.js";
 export {
-  compareLimitErrorDetail1Schema,
-  type CompareLimitErrorDetail1,
-} from "./models/compare-limit-error-detail1.js";
+  compareLimitErrorDetailVariantDbnxteSchema,
+  type CompareLimitErrorDetailVariantDbnxte,
+} from "./models/compare-limit-error-detail-variant-dbnxte.js";
 export {
   compareLimitErrorErrorSchema,
   type CompareLimitErrorError,
@@ -81,7 +256,10 @@ export { cryptoSchedulerStatusSchema, type CryptoSchedulerStatus } from "./model
 export { cryptoSearchItemSchema, type CryptoSearchItem } from "./models/crypto-search-item.js";
 export { cryptoSearchResponseSchema, type CryptoSearchResponse } from "./models/crypto-search-response.js";
 export { cryptoSearchSummarySchema, type CryptoSearchSummary } from "./models/crypto-search-summary.js";
-export { cryptoSearchSummary2Schema, type CryptoSearchSummary2 } from "./models/crypto-search-summary2.js";
+export {
+  cryptoSearchSummaryCryptoSearchItemSchema,
+  type CryptoSearchSummaryCryptoSearchItem,
+} from "./models/crypto-search-summary-crypto-search-item.js";
 export { cryptoStatsResponseSchema, type CryptoStatsResponse } from "./models/crypto-stats-response.js";
 export { cryptoSubredditCountSchema, type CryptoSubredditCount } from "./models/crypto-subreddit-count.js";
 export { cryptoTokenSentimentSchema, type CryptoTokenSentiment } from "./models/crypto-token-sentiment.js";
@@ -107,15 +285,28 @@ export {
   detailAdanosMarketSentimentApiDocumentationNewsStocksApiSchema,
   type DetailAdanosMarketSentimentApiDocumentationNewsStocksApi,
 } from "./models/unions/detail-adanos-market-sentiment-api-documentation-news-stocks-api.js";
+export {
+  detailHttpValidationErrorSchema,
+  type DetailHttpValidationError,
+} from "./models/unions/detail-http-validation-error.js";
 export { directionalCoverageSchema, type DirectionalCoverage } from "./models/unions/directional-coverage.js";
 export { endDateSchema, type EndDate } from "./models/unions/end-date.js";
-export { endDate1Schema, type EndDate1 } from "./models/unions/end-date1.js";
+export {
+  endDatePolymarketTopMentionSchema,
+  type EndDatePolymarketTopMention,
+} from "./models/unions/end-date-polymarket-top-mention.js";
 export { enforcedQuantitySchema, type EnforcedQuantity } from "./models/unions/enforced-quantity.js";
 export { errorSchema, type Error } from "./models/unions/error.js";
-export { error1Schema, type Error1 } from "./models/unions/error1.js";
-export { error2Schema, type Error2 } from "./models/unions/error2.js";
 export { errorResponseSchema, type ErrorResponse } from "./models/error-response.js";
 export { errorResponseErrorSchema, type ErrorResponseError } from "./models/error-response-error.js";
+export {
+  errorCryptoHealthResponseSchema,
+  type ErrorCryptoHealthResponse,
+} from "./models/unions/error-crypto-health-response.js";
+export {
+  errorHealthResponseSchema,
+  type ErrorHealthResponse,
+} from "./models/unions/error-health-response.js";
 export { exchangeSchema, type Exchange } from "./models/unions/exchange.js";
 export { fieldSchema, type Field } from "./models/unions/field.js";
 export { fromSchema, type From } from "./models/unions/from.js";
@@ -131,9 +322,9 @@ export {
   type HistoricalLimitErrorDetail,
 } from "./models/historical-limit-error-detail.js";
 export {
-  historicalLimitErrorDetail2Schema,
-  type HistoricalLimitErrorDetail2,
-} from "./models/historical-limit-error-detail2.js";
+  historicalLimitErrorDetailVariantZalbkwSchema,
+  type HistoricalLimitErrorDetailVariantZalbkw,
+} from "./models/historical-limit-error-detail-variant-zalbkw.js";
 export {
   historicalLimitErrorErrorSchema,
   type HistoricalLimitErrorError,
@@ -144,9 +335,9 @@ export {
   type InvalidPeriodErrorDetail,
 } from "./models/invalid-period-error-detail.js";
 export {
-  invalidPeriodErrorDetail1Schema,
-  type InvalidPeriodErrorDetail1,
-} from "./models/invalid-period-error-detail1.js";
+  invalidPeriodErrorDetailVariantLnrlwcSchema,
+  type InvalidPeriodErrorDetailVariantLnrlwc,
+} from "./models/invalid-period-error-detail-variant-lnrlwc.js";
 export {
   invalidSearchParametersErrorSchema,
   type InvalidSearchParametersError,
@@ -156,9 +347,18 @@ export {
   type InvalidSearchParametersErrorDetail,
 } from "./models/invalid-search-parameters-error-detail.js";
 export { lastScrapeSchema, type LastScrape } from "./models/unions/last-scrape.js";
-export { lastScrape1Schema, type LastScrape1 } from "./models/unions/last-scrape1.js";
-export { lastScrape2Schema, type LastScrape2 } from "./models/unions/last-scrape2.js";
-export { lastScrape3Schema, type LastScrape3 } from "./models/unions/last-scrape3.js";
+export {
+  lastScrapeCryptoSchedulerStatusSchema,
+  type LastScrapeCryptoSchedulerStatus,
+} from "./models/unions/last-scrape-crypto-scheduler-status.js";
+export {
+  lastScrapeSchedulerStatusSchema,
+  type LastScrapeSchedulerStatus,
+} from "./models/unions/last-scrape-scheduler-status.js";
+export {
+  lastScrapeXSchedulerStatusSchema,
+  type LastScrapeXSchedulerStatus,
+} from "./models/unions/last-scrape-xscheduler-status.js";
 export { limitSchema, type Limit } from "./models/unions/limit.js";
 export { locSchema, type Loc } from "./models/unions/loc.js";
 export { marketCapRankSchema, type MarketCapRank } from "./models/unions/market-cap-rank.js";
@@ -166,13 +366,19 @@ export { marketCapUsdSchema, type MarketCapUsd } from "./models/unions/market-ca
 export { marketCountSchema, type MarketCount } from "./models/unions/market-count.js";
 export { marketSlugSchema, type MarketSlug } from "./models/unions/market-slug.js";
 export { MarketStatus, marketStatusSchema } from "./models/market-status.js";
-export { MarketStatus1, marketStatus1Schema } from "./models/market-status1.js";
+export {
+  MarketStatusPolymarketTopMention,
+  marketStatusPolymarketTopMentionSchema,
+} from "./models/market-status-polymarket-top-mention.js";
 export { maxDaysSchema, type MaxDays } from "./models/unions/max-days.js";
 export { mentionsSchema, type Mentions } from "./models/unions/mentions.js";
 export { modelSchema, type Model } from "./models/unions/model.js";
 export { Mood, moodSchema } from "./models/mood.js";
 export { nameSchema, type Name } from "./models/unions/name.js";
-export { name1Schema, type Name1 } from "./models/unions/name1.js";
+export {
+  nameCryptoCompareTokenItemSchema,
+  type NameCryptoCompareTokenItem,
+} from "./models/unions/name-crypto-compare-token-item.js";
 export { negativeCountSchema, type NegativeCount } from "./models/unions/negative-count.js";
 export {
   negativeCountAdanosMarketSentimentApiDocumentationPolymarketStocksSchema,
@@ -201,7 +407,10 @@ export {
 export { newsSearchResponseSchema, type NewsSearchResponse } from "./models/news-search-response.js";
 export { newsSearchResultItemSchema, type NewsSearchResultItem } from "./models/news-search-result-item.js";
 export { newsSearchSummarySchema, type NewsSearchSummary } from "./models/news-search-summary.js";
-export { newsSearchSummary1Schema, type NewsSearchSummary1 } from "./models/news-search-summary1.js";
+export {
+  newsSearchSummaryNewsSearchResultItemSchema,
+  type NewsSearchSummaryNewsSearchResultItem,
+} from "./models/news-search-summary-news-search-result-item.js";
 export { newsSourceCountSchema, type NewsSourceCount } from "./models/news-source-count.js";
 export { newsStatsResponseSchema, type NewsStatsResponse } from "./models/news-stats-response.js";
 export { newsStockSentimentSchema, type NewsStockSentiment } from "./models/news-stock-sentiment.js";
@@ -210,11 +419,23 @@ export { newsTrendingCountrySchema, type NewsTrendingCountry } from "./models/ne
 export { newsTrendingSectorSchema, type NewsTrendingSector } from "./models/news-trending-sector.js";
 export { newsTrendingStockSchema, type NewsTrendingStock } from "./models/news-trending-stock.js";
 export { noPriceSchema, type NoPrice } from "./models/unions/no-price.js";
-export { noPrice1Schema, type NoPrice1 } from "./models/unions/no-price1.js";
+export {
+  noPricePolymarketTopMentionSchema,
+  type NoPricePolymarketTopMention,
+} from "./models/unions/no-price-polymarket-top-mention.js";
 export { noteSchema, type Note } from "./models/unions/note.js";
-export { note1Schema, type Note1 } from "./models/unions/note1.js";
-export { note2Schema, type Note2 } from "./models/unions/note2.js";
-export { note3Schema, type Note3 } from "./models/unions/note3.js";
+export {
+  noteCryptoSchedulerStatusSchema,
+  type NoteCryptoSchedulerStatus,
+} from "./models/unions/note-crypto-scheduler-status.js";
+export {
+  noteSchedulerStatusSchema,
+  type NoteSchedulerStatus,
+} from "./models/unions/note-scheduler-status.js";
+export {
+  noteXSchedulerStatusSchema,
+  type NoteXSchedulerStatus,
+} from "./models/unions/note-xscheduler-status.js";
 export { parentTweetIdSchema, type ParentTweetId } from "./models/unions/parent-tweet-id.js";
 export { periodDaysSchema, type PeriodDays } from "./models/unions/period-days.js";
 export {
@@ -253,9 +474,9 @@ export {
   type PolymarketPulseEvidence,
 } from "./models/polymarket-pulse-evidence.js";
 export {
-  polymarketPulseEvidence2Schema,
-  type PolymarketPulseEvidence2,
-} from "./models/polymarket-pulse-evidence2.js";
+  polymarketPulseEvidencePolymarketTickerPulseSchema,
+  type PolymarketPulseEvidencePolymarketTickerPulse,
+} from "./models/polymarket-pulse-evidence-polymarket-ticker-pulse.js";
 export {
   polymarketRawMentionItemSchema,
   type PolymarketRawMentionItem,
@@ -281,9 +502,9 @@ export {
   type PolymarketSearchSummary,
 } from "./models/polymarket-search-summary.js";
 export {
-  polymarketSearchSummary1Schema,
-  type PolymarketSearchSummary1,
-} from "./models/polymarket-search-summary1.js";
+  polymarketSearchSummaryPolymarketSearchResultItemSchema,
+  type PolymarketSearchSummaryPolymarketSearchResultItem,
+} from "./models/polymarket-search-summary-polymarket-search-result-item.js";
 export {
   polymarketStatsResponseSchema,
   type PolymarketStatsResponse,
@@ -316,9 +537,9 @@ export { pulseSchema, type Pulse } from "./models/unions/pulse.js";
 export { rateLimitErrorSchema, type RateLimitError } from "./models/rate-limit-error.js";
 export { rateLimitErrorDetailSchema, type RateLimitErrorDetail } from "./models/rate-limit-error-detail.js";
 export {
-  rateLimitErrorDetail2Schema,
-  type RateLimitErrorDetail2,
-} from "./models/rate-limit-error-detail2.js";
+  rateLimitErrorDetailVariantUmschpSchema,
+  type RateLimitErrorDetailVariantUmschp,
+} from "./models/rate-limit-error-detail-variant-umschp.js";
 export { rateLimitErrorErrorSchema, type RateLimitErrorError } from "./models/rate-limit-error-error.js";
 export {
   redditMarketSentimentDriverSchema,
@@ -347,329 +568,329 @@ export {
   type Response422Comparenewsstocks,
 } from "./models/response422-comparenewsstocks.js";
 export {
-  response422Comparenewsstocks1Schema,
-  type Response422Comparenewsstocks1,
-} from "./models/unions/response422-comparenewsstocks1.js";
+  response422ComparenewsstocksCompareNewsStocksSchema,
+  type Response422ComparenewsstocksCompareNewsStocks,
+} from "./models/unions/response422-comparenewsstocks-compare-news-stocks.js";
 export {
   response422ComparepolymarketstocksSchema,
   type Response422Comparepolymarketstocks,
 } from "./models/response422-comparepolymarketstocks.js";
 export {
-  response422Comparepolymarketstocks1Schema,
-  type Response422Comparepolymarketstocks1,
-} from "./models/unions/response422-comparepolymarketstocks1.js";
+  response422ComparepolymarketstocksComparePolymarketStocksSchema,
+  type Response422ComparepolymarketstocksComparePolymarketStocks,
+} from "./models/unions/response422-comparepolymarketstocks-compare-polymarket-stocks.js";
 export {
   response422CompareredditcryptotokensSchema,
   type Response422Compareredditcryptotokens,
 } from "./models/response422-compareredditcryptotokens.js";
 export {
-  response422Compareredditcryptotokens1Schema,
-  type Response422Compareredditcryptotokens1,
-} from "./models/unions/response422-compareredditcryptotokens1.js";
+  response422CompareredditcryptotokensCompareRedditCryptoTokensSchema,
+  type Response422CompareredditcryptotokensCompareRedditCryptoTokens,
+} from "./models/unions/response422-compareredditcryptotokens-compare-reddit-crypto-tokens.js";
 export {
   response422ComparestocksSchema,
   type Response422Comparestocks,
 } from "./models/response422-comparestocks.js";
 export {
-  response422Comparestocks1Schema,
-  type Response422Comparestocks1,
-} from "./models/unions/response422-comparestocks1.js";
+  response422ComparestocksCompareStocksSchema,
+  type Response422ComparestocksCompareStocks,
+} from "./models/unions/response422-comparestocks-compare-stocks.js";
 export {
   response422ComparexstocksSchema,
   type Response422Comparexstocks,
 } from "./models/response422-comparexstocks.js";
 export {
-  response422Comparexstocks1Schema,
-  type Response422Comparexstocks1,
-} from "./models/unions/response422-comparexstocks1.js";
+  response422ComparexstocksCompareXStocksSchema,
+  type Response422ComparexstocksCompareXStocks,
+} from "./models/unions/response422-comparexstocks-compare-xstocks.js";
 export {
   response422GetnewsmarketsentimentSchema,
   type Response422Getnewsmarketsentiment,
 } from "./models/response422-getnewsmarketsentiment.js";
 export {
-  response422Getnewsmarketsentiment1Schema,
-  type Response422Getnewsmarketsentiment1,
-} from "./models/unions/response422-getnewsmarketsentiment1.js";
+  response422GetnewsmarketsentimentGetNewsMarketSentimentSchema,
+  type Response422GetnewsmarketsentimentGetNewsMarketSentiment,
+} from "./models/unions/response422-getnewsmarketsentiment-get-news-market-sentiment.js";
 export {
   response422GetnewsstockexplanationSchema,
   type Response422Getnewsstockexplanation,
 } from "./models/response422-getnewsstockexplanation.js";
 export {
-  response422Getnewsstockexplanation1Schema,
-  type Response422Getnewsstockexplanation1,
-} from "./models/unions/response422-getnewsstockexplanation1.js";
+  response422GetnewsstockexplanationGetNewsStockExplanationSchema,
+  type Response422GetnewsstockexplanationGetNewsStockExplanation,
+} from "./models/unions/response422-getnewsstockexplanation-get-news-stock-explanation.js";
 export {
   response422GetnewsstockmentionsSchema,
   type Response422Getnewsstockmentions,
 } from "./models/response422-getnewsstockmentions.js";
 export {
-  response422Getnewsstockmentions1Schema,
-  type Response422Getnewsstockmentions1,
-} from "./models/unions/response422-getnewsstockmentions1.js";
+  response422GetnewsstockmentionsGetNewsStockMentionsSchema,
+  type Response422GetnewsstockmentionsGetNewsStockMentions,
+} from "./models/unions/response422-getnewsstockmentions-get-news-stock-mentions.js";
 export {
   response422GetnewsstocksentimentSchema,
   type Response422Getnewsstocksentiment,
 } from "./models/response422-getnewsstocksentiment.js";
 export {
-  response422Getnewsstocksentiment1Schema,
-  type Response422Getnewsstocksentiment1,
-} from "./models/unions/response422-getnewsstocksentiment1.js";
+  response422GetnewsstocksentimentGetNewsStockSentimentSchema,
+  type Response422GetnewsstocksentimentGetNewsStockSentiment,
+} from "./models/unions/response422-getnewsstocksentiment-get-news-stock-sentiment.js";
 export {
   response422GetnewstrendingcountriesSchema,
   type Response422Getnewstrendingcountries,
 } from "./models/response422-getnewstrendingcountries.js";
 export {
-  response422Getnewstrendingcountries1Schema,
-  type Response422Getnewstrendingcountries1,
-} from "./models/unions/response422-getnewstrendingcountries1.js";
+  response422GetnewstrendingcountriesGetNewsTrendingCountriesSchema,
+  type Response422GetnewstrendingcountriesGetNewsTrendingCountries,
+} from "./models/unions/response422-getnewstrendingcountries-get-news-trending-countries.js";
 export {
   response422GetnewstrendingsectorsSchema,
   type Response422Getnewstrendingsectors,
 } from "./models/response422-getnewstrendingsectors.js";
 export {
-  response422Getnewstrendingsectors1Schema,
-  type Response422Getnewstrendingsectors1,
-} from "./models/unions/response422-getnewstrendingsectors1.js";
+  response422GetnewstrendingsectorsGetNewsTrendingSectorsSchema,
+  type Response422GetnewstrendingsectorsGetNewsTrendingSectors,
+} from "./models/unions/response422-getnewstrendingsectors-get-news-trending-sectors.js";
 export {
   response422GetnewstrendingstocksSchema,
   type Response422Getnewstrendingstocks,
 } from "./models/response422-getnewstrendingstocks.js";
 export {
-  response422Getnewstrendingstocks1Schema,
-  type Response422Getnewstrendingstocks1,
-} from "./models/unions/response422-getnewstrendingstocks1.js";
+  response422GetnewstrendingstocksGetNewsTrendingStocksSchema,
+  type Response422GetnewstrendingstocksGetNewsTrendingStocks,
+} from "./models/unions/response422-getnewstrendingstocks-get-news-trending-stocks.js";
 export {
   response422GetpolymarketmarketsentimentSchema,
   type Response422Getpolymarketmarketsentiment,
 } from "./models/response422-getpolymarketmarketsentiment.js";
 export {
-  response422Getpolymarketmarketsentiment1Schema,
-  type Response422Getpolymarketmarketsentiment1,
-} from "./models/unions/response422-getpolymarketmarketsentiment1.js";
+  response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentSchema,
+  type Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment,
+} from "./models/unions/response422-getpolymarketmarketsentiment-get-polymarket-market-sentiment.js";
 export {
   response422GetpolymarketstockSchema,
   type Response422Getpolymarketstock,
 } from "./models/response422-getpolymarketstock.js";
 export {
-  response422Getpolymarketstock1Schema,
-  type Response422Getpolymarketstock1,
-} from "./models/unions/response422-getpolymarketstock1.js";
+  response422GetpolymarketstockGetPolymarketStockSchema,
+  type Response422GetpolymarketstockGetPolymarketStock,
+} from "./models/unions/response422-getpolymarketstock-get-polymarket-stock.js";
 export {
   response422GetpolymarketstockrawmentionsSchema,
   type Response422Getpolymarketstockrawmentions,
 } from "./models/response422-getpolymarketstockrawmentions.js";
 export {
-  response422Getpolymarketstockrawmentions1Schema,
-  type Response422Getpolymarketstockrawmentions1,
-} from "./models/unions/response422-getpolymarketstockrawmentions1.js";
+  response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentionsSchema,
+  type Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions,
+} from "./models/unions/response422-getpolymarketstockrawmentions-get-polymarket-stock-raw-mentions.js";
 export {
   response422GetpolymarkettrendingcountriesSchema,
   type Response422Getpolymarkettrendingcountries,
 } from "./models/response422-getpolymarkettrendingcountries.js";
 export {
-  response422Getpolymarkettrendingcountries1Schema,
-  type Response422Getpolymarkettrendingcountries1,
-} from "./models/unions/response422-getpolymarkettrendingcountries1.js";
+  response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountriesSchema,
+  type Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries,
+} from "./models/unions/response422-getpolymarkettrendingcountries-get-polymarket-trending-countries.js";
 export {
   response422GetpolymarkettrendingsectorsSchema,
   type Response422Getpolymarkettrendingsectors,
 } from "./models/response422-getpolymarkettrendingsectors.js";
 export {
-  response422Getpolymarkettrendingsectors1Schema,
-  type Response422Getpolymarkettrendingsectors1,
-} from "./models/unions/response422-getpolymarkettrendingsectors1.js";
+  response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsSchema,
+  type Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors,
+} from "./models/unions/response422-getpolymarkettrendingsectors-get-polymarket-trending-sectors.js";
 export {
   response422GetpolymarkettrendingstocksSchema,
   type Response422Getpolymarkettrendingstocks,
 } from "./models/response422-getpolymarkettrendingstocks.js";
 export {
-  response422Getpolymarkettrendingstocks1Schema,
-  type Response422Getpolymarkettrendingstocks1,
-} from "./models/unions/response422-getpolymarkettrendingstocks1.js";
+  response422GetpolymarkettrendingstocksGetPolymarketTrendingStocksSchema,
+  type Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks,
+} from "./models/unions/response422-getpolymarkettrendingstocks-get-polymarket-trending-stocks.js";
 export {
   response422GetredditcryptomarketsentimentSchema,
   type Response422Getredditcryptomarketsentiment,
 } from "./models/response422-getredditcryptomarketsentiment.js";
 export {
-  response422Getredditcryptomarketsentiment1Schema,
-  type Response422Getredditcryptomarketsentiment1,
-} from "./models/unions/response422-getredditcryptomarketsentiment1.js";
+  response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentimentSchema,
+  type Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment,
+} from "./models/unions/response422-getredditcryptomarketsentiment-get-reddit-crypto-market-sentiment.js";
 export {
   response422GetredditcryptotokenSchema,
   type Response422Getredditcryptotoken,
 } from "./models/response422-getredditcryptotoken.js";
 export {
-  response422Getredditcryptotoken1Schema,
-  type Response422Getredditcryptotoken1,
-} from "./models/unions/response422-getredditcryptotoken1.js";
+  response422GetredditcryptotokenGetRedditCryptoTokenSchema,
+  type Response422GetredditcryptotokenGetRedditCryptoToken,
+} from "./models/unions/response422-getredditcryptotoken-get-reddit-crypto-token.js";
 export {
   response422GetredditcryptotokenmentionsSchema,
   type Response422Getredditcryptotokenmentions,
 } from "./models/response422-getredditcryptotokenmentions.js";
 export {
-  response422Getredditcryptotokenmentions1Schema,
-  type Response422Getredditcryptotokenmentions1,
-} from "./models/unions/response422-getredditcryptotokenmentions1.js";
+  response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentionsSchema,
+  type Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions,
+} from "./models/unions/response422-getredditcryptotokenmentions-get-reddit-crypto-token-mentions.js";
 export {
   response422GetredditcryptotrendingSchema,
   type Response422Getredditcryptotrending,
 } from "./models/response422-getredditcryptotrending.js";
 export {
-  response422Getredditcryptotrending1Schema,
-  type Response422Getredditcryptotrending1,
-} from "./models/unions/response422-getredditcryptotrending1.js";
+  response422GetredditcryptotrendingGetRedditCryptoTrendingSchema,
+  type Response422GetredditcryptotrendingGetRedditCryptoTrending,
+} from "./models/unions/response422-getredditcryptotrending-get-reddit-crypto-trending.js";
 export {
   response422GetredditmarketsentimentSchema,
   type Response422Getredditmarketsentiment,
 } from "./models/response422-getredditmarketsentiment.js";
 export {
-  response422Getredditmarketsentiment1Schema,
-  type Response422Getredditmarketsentiment1,
-} from "./models/unions/response422-getredditmarketsentiment1.js";
+  response422GetredditmarketsentimentGetRedditMarketSentimentSchema,
+  type Response422GetredditmarketsentimentGetRedditMarketSentiment,
+} from "./models/unions/response422-getredditmarketsentiment-get-reddit-market-sentiment.js";
 export {
   response422GetstockexplanationSchema,
   type Response422Getstockexplanation,
 } from "./models/response422-getstockexplanation.js";
 export {
-  response422Getstockexplanation1Schema,
-  type Response422Getstockexplanation1,
-} from "./models/unions/response422-getstockexplanation1.js";
+  response422GetstockexplanationGetStockExplanationSchema,
+  type Response422GetstockexplanationGetStockExplanation,
+} from "./models/unions/response422-getstockexplanation-get-stock-explanation.js";
 export {
   response422GetstockrawmentionsSchema,
   type Response422Getstockrawmentions,
 } from "./models/response422-getstockrawmentions.js";
 export {
-  response422Getstockrawmentions1Schema,
-  type Response422Getstockrawmentions1,
-} from "./models/unions/response422-getstockrawmentions1.js";
+  response422GetstockrawmentionsGetStockRawMentionsSchema,
+  type Response422GetstockrawmentionsGetStockRawMentions,
+} from "./models/unions/response422-getstockrawmentions-get-stock-raw-mentions.js";
 export {
   response422GetstocksentimentSchema,
   type Response422Getstocksentiment,
 } from "./models/response422-getstocksentiment.js";
 export {
-  response422Getstocksentiment1Schema,
-  type Response422Getstocksentiment1,
-} from "./models/unions/response422-getstocksentiment1.js";
+  response422GetstocksentimentGetStockSentimentSchema,
+  type Response422GetstocksentimentGetStockSentiment,
+} from "./models/unions/response422-getstocksentiment-get-stock-sentiment.js";
 export {
   response422GettrendingcountriesSchema,
   type Response422Gettrendingcountries,
 } from "./models/response422-gettrendingcountries.js";
 export {
-  response422Gettrendingcountries1Schema,
-  type Response422Gettrendingcountries1,
-} from "./models/unions/response422-gettrendingcountries1.js";
+  response422GettrendingcountriesGetTrendingCountriesSchema,
+  type Response422GettrendingcountriesGetTrendingCountries,
+} from "./models/unions/response422-gettrendingcountries-get-trending-countries.js";
 export {
   response422GettrendingsectorsSchema,
   type Response422Gettrendingsectors,
 } from "./models/response422-gettrendingsectors.js";
 export {
-  response422Gettrendingsectors1Schema,
-  type Response422Gettrendingsectors1,
-} from "./models/unions/response422-gettrendingsectors1.js";
+  response422GettrendingsectorsGetTrendingSectorsSchema,
+  type Response422GettrendingsectorsGetTrendingSectors,
+} from "./models/unions/response422-gettrendingsectors-get-trending-sectors.js";
 export {
   response422GettrendingstocksSchema,
   type Response422Gettrendingstocks,
 } from "./models/response422-gettrendingstocks.js";
 export {
-  response422Gettrendingstocks1Schema,
-  type Response422Gettrendingstocks1,
-} from "./models/unions/response422-gettrendingstocks1.js";
+  response422GettrendingstocksGetTrendingStocksSchema,
+  type Response422GettrendingstocksGetTrendingStocks,
+} from "./models/unions/response422-gettrendingstocks-get-trending-stocks.js";
 export {
   response422GetxmarketsentimentSchema,
   type Response422Getxmarketsentiment,
 } from "./models/response422-getxmarketsentiment.js";
 export {
-  response422Getxmarketsentiment1Schema,
-  type Response422Getxmarketsentiment1,
-} from "./models/unions/response422-getxmarketsentiment1.js";
+  response422GetxmarketsentimentGetXMarketSentimentSchema,
+  type Response422GetxmarketsentimentGetXMarketSentiment,
+} from "./models/unions/response422-getxmarketsentiment-get-xmarket-sentiment.js";
 export {
   response422GetxstockexplanationSchema,
   type Response422Getxstockexplanation,
 } from "./models/response422-getxstockexplanation.js";
 export {
-  response422Getxstockexplanation1Schema,
-  type Response422Getxstockexplanation1,
-} from "./models/unions/response422-getxstockexplanation1.js";
+  response422GetxstockexplanationGetXStockExplanationSchema,
+  type Response422GetxstockexplanationGetXStockExplanation,
+} from "./models/unions/response422-getxstockexplanation-get-xstock-explanation.js";
 export {
   response422GetxstockrawmentionsSchema,
   type Response422Getxstockrawmentions,
 } from "./models/response422-getxstockrawmentions.js";
 export {
-  response422Getxstockrawmentions1Schema,
-  type Response422Getxstockrawmentions1,
-} from "./models/unions/response422-getxstockrawmentions1.js";
+  response422GetxstockrawmentionsGetXStockRawMentionsSchema,
+  type Response422GetxstockrawmentionsGetXStockRawMentions,
+} from "./models/unions/response422-getxstockrawmentions-get-xstock-raw-mentions.js";
 export {
   response422GetxstocksentimentSchema,
   type Response422Getxstocksentiment,
 } from "./models/response422-getxstocksentiment.js";
 export {
-  response422Getxstocksentiment1Schema,
-  type Response422Getxstocksentiment1,
-} from "./models/unions/response422-getxstocksentiment1.js";
+  response422GetxstocksentimentGetXStockSentimentSchema,
+  type Response422GetxstocksentimentGetXStockSentiment,
+} from "./models/unions/response422-getxstocksentiment-get-xstock-sentiment.js";
 export {
   response422GetxtrendingcountriesSchema,
   type Response422Getxtrendingcountries,
 } from "./models/response422-getxtrendingcountries.js";
 export {
-  response422Getxtrendingcountries1Schema,
-  type Response422Getxtrendingcountries1,
-} from "./models/unions/response422-getxtrendingcountries1.js";
+  response422GetxtrendingcountriesGetXTrendingCountriesSchema,
+  type Response422GetxtrendingcountriesGetXTrendingCountries,
+} from "./models/unions/response422-getxtrendingcountries-get-xtrending-countries.js";
 export {
   response422GetxtrendingsectorsSchema,
   type Response422Getxtrendingsectors,
 } from "./models/response422-getxtrendingsectors.js";
 export {
-  response422Getxtrendingsectors1Schema,
-  type Response422Getxtrendingsectors1,
-} from "./models/unions/response422-getxtrendingsectors1.js";
+  response422GetxtrendingsectorsGetXTrendingSectorsSchema,
+  type Response422GetxtrendingsectorsGetXTrendingSectors,
+} from "./models/unions/response422-getxtrendingsectors-get-xtrending-sectors.js";
 export {
   response422GetxtrendingstocksSchema,
   type Response422Getxtrendingstocks,
 } from "./models/response422-getxtrendingstocks.js";
 export {
-  response422Getxtrendingstocks1Schema,
-  type Response422Getxtrendingstocks1,
-} from "./models/unions/response422-getxtrendingstocks1.js";
+  response422GetxtrendingstocksGetXTrendingStocksSchema,
+  type Response422GetxtrendingstocksGetXTrendingStocks,
+} from "./models/unions/response422-getxtrendingstocks-get-xtrending-stocks.js";
 export {
   response422SearchnewsstocksSchema,
   type Response422Searchnewsstocks,
 } from "./models/response422-searchnewsstocks.js";
 export {
-  response422Searchnewsstocks1Schema,
-  type Response422Searchnewsstocks1,
-} from "./models/unions/response422-searchnewsstocks1.js";
+  response422SearchnewsstocksSearchNewsStocksSchema,
+  type Response422SearchnewsstocksSearchNewsStocks,
+} from "./models/unions/response422-searchnewsstocks-search-news-stocks.js";
 export {
   response422SearchpolymarketstocksSchema,
   type Response422Searchpolymarketstocks,
 } from "./models/response422-searchpolymarketstocks.js";
 export {
-  response422Searchpolymarketstocks1Schema,
-  type Response422Searchpolymarketstocks1,
-} from "./models/unions/response422-searchpolymarketstocks1.js";
+  response422SearchpolymarketstocksSearchPolymarketStocksSchema,
+  type Response422SearchpolymarketstocksSearchPolymarketStocks,
+} from "./models/unions/response422-searchpolymarketstocks-search-polymarket-stocks.js";
 export {
   response422SearchredditcryptoSchema,
   type Response422Searchredditcrypto,
 } from "./models/response422-searchredditcrypto.js";
 export {
-  response422Searchredditcrypto1Schema,
-  type Response422Searchredditcrypto1,
-} from "./models/unions/response422-searchredditcrypto1.js";
+  response422SearchredditcryptoSearchRedditCryptoSchema,
+  type Response422SearchredditcryptoSearchRedditCrypto,
+} from "./models/unions/response422-searchredditcrypto-search-reddit-crypto.js";
 export {
   response422SearchstocksSchema,
   type Response422Searchstocks,
 } from "./models/response422-searchstocks.js";
 export {
-  response422Searchstocks1Schema,
-  type Response422Searchstocks1,
-} from "./models/unions/response422-searchstocks1.js";
+  response422SearchstocksSearchStocksSchema,
+  type Response422SearchstocksSearchStocks,
+} from "./models/unions/response422-searchstocks-search-stocks.js";
 export {
   response422SearchxstocksSchema,
   type Response422Searchxstocks,
 } from "./models/response422-searchxstocks.js";
 export {
-  response422Searchxstocks1Schema,
-  type Response422Searchxstocks1,
-} from "./models/unions/response422-searchxstocks1.js";
+  response422SearchxstocksSearchXStocksSchema,
+  type Response422SearchxstocksSearchXStocks,
+} from "./models/unions/response422-searchxstocks-search-xstocks.js";
 export { retentionFromSchema, type RetentionFrom } from "./models/unions/retention-from.js";
 export { robertaScoreSchema, type RobertaScore } from "./models/unions/roberta-score.js";
 export { rootHealthResponseSchema, type RootHealthResponse } from "./models/root-health-response.js";
@@ -678,17 +899,28 @@ export {
   type RootHealthResponseError,
 } from "./models/root-health-response-error.js";
 export { rootHealthSummarySchema, type RootHealthSummary } from "./models/root-health-summary.js";
-export { rootHealthSummary2Schema, type RootHealthSummary2 } from "./models/root-health-summary2.js";
+export {
+  rootHealthSummaryVariantVsjtzkSchema,
+  type RootHealthSummaryVariantVsjtzk,
+} from "./models/root-health-summary-variant-vsjtzk.js";
 export { schedulerSchema, type Scheduler } from "./models/unions/scheduler.js";
-export { scheduler1Schema, type Scheduler1 } from "./models/unions/scheduler1.js";
-export { scheduler2Schema, type Scheduler2 } from "./models/unions/scheduler2.js";
-export { scheduler3Schema, type Scheduler3 } from "./models/unions/scheduler3.js";
 export { schedulerStatusSchema, type SchedulerStatus } from "./models/scheduler-status.js";
+export {
+  schedulerCryptoHealthResponseSchema,
+  type SchedulerCryptoHealthResponse,
+} from "./models/unions/scheduler-crypto-health-response.js";
+export {
+  schedulerHealthResponseSchema,
+  type SchedulerHealthResponse,
+} from "./models/unions/scheduler-health-response.js";
+export {
+  schedulerXHealthResponseSchema,
+  type SchedulerXHealthResponse,
+} from "./models/unions/scheduler-xhealth-response.js";
 export { searchResponseSchema, type SearchResponse } from "./models/search-response.js";
 export { searchResultItemSchema, type SearchResultItem } from "./models/search-result-item.js";
 export { sectorSchema, type Sector } from "./models/unions/sector.js";
 export { SentimentLabel, sentimentLabelSchema } from "./models/sentiment-label.js";
-export { sentimentLabel1Schema, type SentimentLabel1 } from "./models/unions/sentiment-label1.js";
 export {
   sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema,
   type SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi,
@@ -697,16 +929,151 @@ export {
   SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks,
   sentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocksSchema,
 } from "./models/sentiment-label-adanos-market-sentiment-api-documentation-polymarket-stocks.js";
+export {
+  sentimentLabelCryptoRawMentionItemSchema,
+  type SentimentLabelCryptoRawMentionItem,
+} from "./models/unions/sentiment-label-crypto-raw-mention-item.js";
+export {
+  sentimentLabelPolymarketRawMentionItemSchema,
+  type SentimentLabelPolymarketRawMentionItem,
+} from "./models/unions/sentiment-label-polymarket-raw-mention-item.js";
 export { sentimentScoreSchema, type SentimentScore } from "./models/unions/sentiment-score.js";
-export { sentimentScore1Schema, type SentimentScore1 } from "./models/unions/sentiment-score1.js";
-export { sentimentScore10Schema, type SentimentScore10 } from "./models/unions/sentiment-score10.js";
-export { sentimentScore2Schema, type SentimentScore2 } from "./models/unions/sentiment-score2.js";
-export { sentimentScore3Schema, type SentimentScore3 } from "./models/unions/sentiment-score3.js";
-export { sentimentScore4Schema, type SentimentScore4 } from "./models/unions/sentiment-score4.js";
-export { sentimentScore5Schema, type SentimentScore5 } from "./models/unions/sentiment-score5.js";
-export { sentimentScore6Schema, type SentimentScore6 } from "./models/unions/sentiment-score6.js";
-export { sentimentScore7Schema, type SentimentScore7 } from "./models/unions/sentiment-score7.js";
-export { sentimentScore8Schema, type SentimentScore8 } from "./models/unions/sentiment-score8.js";
+export {
+  sentimentScoreCompareStockItemSchema,
+  type SentimentScoreCompareStockItem,
+} from "./models/unions/sentiment-score-compare-stock-item.js";
+export {
+  sentimentScoreCryptoCompareTokenItemSchema,
+  type SentimentScoreCryptoCompareTokenItem,
+} from "./models/unions/sentiment-score-crypto-compare-token-item.js";
+export {
+  sentimentScoreCryptoDailyTrendItemSchema,
+  type SentimentScoreCryptoDailyTrendItem,
+} from "./models/unions/sentiment-score-crypto-daily-trend-item.js";
+export {
+  sentimentScoreCryptoMarketSentimentDriverSchema,
+  type SentimentScoreCryptoMarketSentimentDriver,
+} from "./models/unions/sentiment-score-crypto-market-sentiment-driver.js";
+export {
+  sentimentScoreCryptoMarketSentimentResponseSchema,
+  type SentimentScoreCryptoMarketSentimentResponse,
+} from "./models/unions/sentiment-score-crypto-market-sentiment-response.js";
+export {
+  sentimentScoreCryptoRawMentionItemSchema,
+  type SentimentScoreCryptoRawMentionItem,
+} from "./models/unions/sentiment-score-crypto-raw-mention-item.js";
+export {
+  sentimentScoreCryptoSearchSummarySchema,
+  type SentimentScoreCryptoSearchSummary,
+} from "./models/unions/sentiment-score-crypto-search-summary.js";
+export {
+  sentimentScoreCryptoSubredditCountSchema,
+  type SentimentScoreCryptoSubredditCount,
+} from "./models/unions/sentiment-score-crypto-subreddit-count.js";
+export {
+  sentimentScoreDailyTrendItemSchema,
+  type SentimentScoreDailyTrendItem,
+} from "./models/unions/sentiment-score-daily-trend-item.js";
+export {
+  sentimentScoreNewsCompareStockItemSchema,
+  type SentimentScoreNewsCompareStockItem,
+} from "./models/unions/sentiment-score-news-compare-stock-item.js";
+export {
+  sentimentScoreNewsMarketSentimentDriverSchema,
+  type SentimentScoreNewsMarketSentimentDriver,
+} from "./models/unions/sentiment-score-news-market-sentiment-driver.js";
+export {
+  sentimentScoreNewsMarketSentimentResponseSchema,
+  type SentimentScoreNewsMarketSentimentResponse,
+} from "./models/unions/sentiment-score-news-market-sentiment-response.js";
+export {
+  sentimentScoreNewsRawMentionItemSchema,
+  type SentimentScoreNewsRawMentionItem,
+} from "./models/unions/sentiment-score-news-raw-mention-item.js";
+export {
+  sentimentScoreNewsSourceCountSchema,
+  type SentimentScoreNewsSourceCount,
+} from "./models/unions/sentiment-score-news-source-count.js";
+export {
+  sentimentScoreNewsStockSentimentSchema,
+  type SentimentScoreNewsStockSentiment,
+} from "./models/unions/sentiment-score-news-stock-sentiment.js";
+export {
+  sentimentScorePolymarketDailyTrendItemSchema,
+  type SentimentScorePolymarketDailyTrendItem,
+} from "./models/unions/sentiment-score-polymarket-daily-trend-item.js";
+export {
+  sentimentScorePolymarketMarketSentimentDriverSchema,
+  type SentimentScorePolymarketMarketSentimentDriver,
+} from "./models/unions/sentiment-score-polymarket-market-sentiment-driver.js";
+export {
+  sentimentScorePolymarketMarketSentimentResponseSchema,
+  type SentimentScorePolymarketMarketSentimentResponse,
+} from "./models/unions/sentiment-score-polymarket-market-sentiment-response.js";
+export {
+  sentimentScorePolymarketSearchSummarySchema,
+  type SentimentScorePolymarketSearchSummary,
+} from "./models/unions/sentiment-score-polymarket-search-summary.js";
+export {
+  sentimentScorePolymarketStockDetailResponseSchema,
+  type SentimentScorePolymarketStockDetailResponse,
+} from "./models/unions/sentiment-score-polymarket-stock-detail-response.js";
+export {
+  sentimentScorePolymarketTrendingCountrySchema,
+  type SentimentScorePolymarketTrendingCountry,
+} from "./models/unions/sentiment-score-polymarket-trending-country.js";
+export {
+  sentimentScorePolymarketTrendingStockSchema,
+  type SentimentScorePolymarketTrendingStock,
+} from "./models/unions/sentiment-score-polymarket-trending-stock.js";
+export {
+  sentimentScoreRedditMarketSentimentDriverSchema,
+  type SentimentScoreRedditMarketSentimentDriver,
+} from "./models/unions/sentiment-score-reddit-market-sentiment-driver.js";
+export {
+  sentimentScoreRedditMarketSentimentResponseSchema,
+  type SentimentScoreRedditMarketSentimentResponse,
+} from "./models/unions/sentiment-score-reddit-market-sentiment-response.js";
+export {
+  sentimentScoreStockSearchSummarySchema,
+  type SentimentScoreStockSearchSummary,
+} from "./models/unions/sentiment-score-stock-search-summary.js";
+export {
+  sentimentScoreStockSentimentSchema,
+  type SentimentScoreStockSentiment,
+} from "./models/unions/sentiment-score-stock-sentiment.js";
+export {
+  sentimentScoreSubredditCountSchema,
+  type SentimentScoreSubredditCount,
+} from "./models/unions/sentiment-score-subreddit-count.js";
+export {
+  sentimentScoreXDailyTrendItemSchema,
+  type SentimentScoreXDailyTrendItem,
+} from "./models/unions/sentiment-score-xdaily-trend-item.js";
+export {
+  sentimentScoreXMarketSentimentDriverSchema,
+  type SentimentScoreXMarketSentimentDriver,
+} from "./models/unions/sentiment-score-xmarket-sentiment-driver.js";
+export {
+  sentimentScoreXMarketSentimentResponseSchema,
+  type SentimentScoreXMarketSentimentResponse,
+} from "./models/unions/sentiment-score-xmarket-sentiment-response.js";
+export {
+  sentimentScoreXRawMentionItemSchema,
+  type SentimentScoreXRawMentionItem,
+} from "./models/unions/sentiment-score-xraw-mention-item.js";
+export {
+  sentimentScoreXSearchSummarySchema,
+  type SentimentScoreXSearchSummary,
+} from "./models/unions/sentiment-score-xsearch-summary.js";
+export {
+  sentimentScoreXTopAuthorSchema,
+  type SentimentScoreXTopAuthor,
+} from "./models/unions/sentiment-score-xtop-author.js";
+export {
+  sentimentScoreXTrendingSectorSchema,
+  type SentimentScoreXTrendingSector,
+} from "./models/unions/sentiment-score-xtrending-sector.js";
 export {
   sentimentAnalyzeRequestSchema,
   type SentimentAnalyzeRequest,
@@ -716,10 +1083,16 @@ export {
   type SentimentAnalyzeResponse,
 } from "./models/sentiment-analyze-response.js";
 export { sentimentComponentsSchema, type SentimentComponents } from "./models/sentiment-components.js";
-export { sentimentComponents2Schema, type SentimentComponents2 } from "./models/sentiment-components2.js";
+export {
+  sentimentComponentsSentimentAnalyzeResponseSchema,
+  type SentimentComponentsSentimentAnalyzeResponse,
+} from "./models/sentiment-components-sentiment-analyze-response.js";
 export { sentimentPhraseMatchSchema, type SentimentPhraseMatch } from "./models/sentiment-phrase-match.js";
 export { serviceSchema, type Service } from "./models/unions/service.js";
-export { service1Schema, type Service1 } from "./models/unions/service1.js";
+export {
+  serviceCryptoHealthResponseSchema,
+  type ServiceCryptoHealthResponse,
+} from "./models/unions/service-crypto-health-response.js";
 export { snapshotAtSchema, type SnapshotAt } from "./models/unions/snapshot-at.js";
 export { sourceSchema, type Source } from "./models/unions/source.js";
 export { sourceCountSchema, type SourceCount } from "./models/unions/source-count.js";
@@ -729,15 +1102,20 @@ export {
   type StockExplanationResponse,
 } from "./models/stock-explanation-response.js";
 export { stockSearchSummarySchema, type StockSearchSummary } from "./models/stock-search-summary.js";
-export { stockSearchSummary2Schema, type StockSearchSummary2 } from "./models/stock-search-summary2.js";
+export {
+  stockSearchSummarySearchResultItemSchema,
+  type StockSearchSummarySearchResultItem,
+} from "./models/stock-search-summary-search-result-item.js";
 export { stockSentimentSchema, type StockSentiment } from "./models/stock-sentiment.js";
 export { strikePriceSchema, type StrikePrice } from "./models/unions/strike-price.js";
 export { subredditSchema, type Subreddit } from "./models/unions/subreddit.js";
 export { subredditCountSchema, type SubredditCount } from "./models/unions/subreddit-count.js";
-export { subredditCount1Schema, type SubredditCount1 } from "./models/unions/subreddit-count1.js";
 export { subredditCountModelSchema, type SubredditCountModel } from "./models/subreddit-count-model.js";
 export { successRateSchema, type SuccessRate } from "./models/unions/success-rate.js";
-export { successRate1Schema, type SuccessRate1 } from "./models/unions/success-rate1.js";
+export {
+  successRateCryptoSchedulerStatusSchema,
+  type SuccessRateCryptoSchedulerStatus,
+} from "./models/unions/success-rate-crypto-scheduler-status.js";
 export { summarySchema, type Summary } from "./models/unions/summary.js";
 export { titleSchema, type Title } from "./models/unions/title.js";
 export { toSchema, type To } from "./models/unions/to.js";
@@ -766,45 +1144,106 @@ export { topTweetsSchema, type TopTweets } from "./models/unions/top-tweets.js";
 export { topMentionSchema, type TopMention } from "./models/top-mention.js";
 export { totalLiquiditySchema, type TotalLiquidity } from "./models/unions/total-liquidity.js";
 export { totalUpvotesSchema, type TotalUpvotes } from "./models/unions/total-upvotes.js";
-export { totalUpvotes1Schema, type TotalUpvotes1 } from "./models/unions/total-upvotes1.js";
+export {
+  totalUpvotesXStockDetailResponseSchema,
+  type TotalUpvotesXStockDetailResponse,
+} from "./models/unions/total-upvotes-xstock-detail-response.js";
 export { tradeCountSchema, type TradeCount } from "./models/unions/trade-count.js";
-export { tradeCount1Schema, type TradeCount1 } from "./models/unions/trade-count1.js";
+export {
+  tradeCountPolymarketTopMentionSchema,
+  type TradeCountPolymarketTopMention,
+} from "./models/unions/trade-count-polymarket-top-mention.js";
 export { tradedMarketPctSchema, type TradedMarketPct } from "./models/unions/traded-market-pct.js";
 export { Trend, trendSchema } from "./models/trend.js";
-export { Trend1, trend1Schema } from "./models/trend1.js";
-export { trend11Schema, type Trend11 } from "./models/unions/trend11.js";
-export { Trend2, trend2Schema } from "./models/trend2.js";
-export { trend21Schema, type Trend21 } from "./models/unions/trend21.js";
 export {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./models/unions/trend2-adanos-finance-sentiment-api.js";
-export { Trend3, trend3Schema } from "./models/trend3.js";
-export { Trend4, trend4Schema } from "./models/trend4.js";
-export { trend5Schema, type Trend5 } from "./models/unions/trend5.js";
-export { Trend6, trend6Schema } from "./models/trend6.js";
+  trendCompareStockItemSchema,
+  type TrendCompareStockItem,
+} from "./models/unions/trend-compare-stock-item.js";
+export {
+  trendCryptoCompareTokenItemSchema,
+  type TrendCryptoCompareTokenItem,
+} from "./models/unions/trend-crypto-compare-token-item.js";
+export {
+  TrendCryptoTrendingToken,
+  trendCryptoTrendingTokenSchema,
+} from "./models/trend-crypto-trending-token.js";
+export {
+  trendNewsCompareStockItemSchema,
+  type TrendNewsCompareStockItem,
+} from "./models/unions/trend-news-compare-stock-item.js";
+export {
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./models/unions/trend-news-search-summary.js";
+export {
+  trendPolymarketMarketSentimentResponseSchema,
+  type TrendPolymarketMarketSentimentResponse,
+} from "./models/unions/trend-polymarket-market-sentiment-response.js";
+export {
+  trendPolymarketStockDetailResponseSchema,
+  type TrendPolymarketStockDetailResponse,
+} from "./models/unions/trend-polymarket-stock-detail-response.js";
+export { TrendVariantHzabpc, trendVariantHzabpcSchema } from "./models/trend-variant-hzabpc.js";
+export { TrendVariantOqwhuq, trendVariantOqwhuqSchema } from "./models/trend-variant-oqwhuq.js";
+export { TrendVariantPaybiv, trendVariantPaybivSchema } from "./models/trend-variant-paybiv.js";
+export { TrendVariantRntajf, trendVariantRntajfSchema } from "./models/trend-variant-rntajf.js";
+export {
+  trendXStockDetailResponseSchema,
+  type TrendXStockDetailResponse,
+} from "./models/unions/trend-xstock-detail-response.js";
+export { TrendXTrendingStock, trendXTrendingStockSchema } from "./models/trend-xtrending-stock.js";
 export { trendingCountrySchema, type TrendingCountry } from "./models/trending-country.js";
 export { trendingSectorSchema, type TrendingSector } from "./models/trending-sector.js";
 export { trendingStockSchema, type TrendingStock } from "./models/trending-stock.js";
 export { Type, typeSchema } from "./models/type.js";
-export { Type1, type1Schema } from "./models/type1.js";
-export { type11Schema, type Type11 } from "./models/unions/type11.js";
-export { type2Schema, type Type2 } from "./models/unions/type2.js";
+export {
+  typeNewsSearchResultItemSchema,
+  type TypeNewsSearchResultItem,
+} from "./models/unions/type-news-search-result-item.js";
+export {
+  TypeGetNewsTrendingStocks,
+  typeGetNewsTrendingStocksSchema,
+} from "./models/type-get-news-trending-stocks.js";
+export {
+  typeGetNewsTrendingStocksAnyOfSchema,
+  type TypeGetNewsTrendingStocksAnyOf,
+} from "./models/unions/type-get-news-trending-stocks-any-of.js";
+export {
+  typeGetPolymarketTrendingStocksSchema,
+  type TypeGetPolymarketTrendingStocks,
+} from "./models/unions/type-get-polymarket-trending-stocks.js";
+export {
+  typeGetTrendingStocksSchema,
+  type TypeGetTrendingStocks,
+} from "./models/unions/type-get-trending-stocks.js";
+export {
+  typeGetXTrendingStocksSchema,
+  type TypeGetXTrendingStocks,
+} from "./models/unions/type-get-xtrending-stocks.js";
 export { uniquePostsSchema, type UniquePosts } from "./models/unions/unique-posts.js";
 export { uniqueTradersSchema, type UniqueTraders } from "./models/unions/unique-traders.js";
-export { uniqueTraders3Schema, type UniqueTraders3 } from "./models/unions/unique-traders3.js";
-export { uniqueTraders4Schema, type UniqueTraders4 } from "./models/unions/unique-traders4.js";
+export {
+  uniqueTradersPolymarketMarketSentimentResponseSchema,
+  type UniqueTradersPolymarketMarketSentimentResponse,
+} from "./models/unions/unique-traders-polymarket-market-sentiment-response.js";
+export {
+  uniqueTradersPolymarketTrendingCountrySchema,
+  type UniqueTradersPolymarketTrendingCountry,
+} from "./models/unions/unique-traders-polymarket-trending-country.js";
 export { uniqueTweetsSchema, type UniqueTweets } from "./models/unions/unique-tweets.js";
-export { uniqueTweets1Schema, type UniqueTweets1 } from "./models/unions/unique-tweets1.js";
+export {
+  uniqueTweetsXTrendingStockSchema,
+  type UniqueTweetsXTrendingStock,
+} from "./models/unions/unique-tweets-xtrending-stock.js";
 export { unsupportedAssetErrorSchema, type UnsupportedAssetError } from "./models/unsupported-asset-error.js";
 export {
   unsupportedAssetErrorDetailSchema,
   type UnsupportedAssetErrorDetail,
 } from "./models/unsupported-asset-error-detail.js";
 export {
-  unsupportedAssetErrorDetail2Schema,
-  type UnsupportedAssetErrorDetail2,
-} from "./models/unsupported-asset-error-detail2.js";
+  unsupportedAssetErrorDetailVariantSpphqvSchema,
+  type UnsupportedAssetErrorDetailVariantSpphqv,
+} from "./models/unsupported-asset-error-detail-variant-spphqv.js";
 export {
   unsupportedAssetErrorErrorSchema,
   type UnsupportedAssetErrorError,
@@ -815,7 +1254,10 @@ export { vaderCompoundSchema, type VaderCompound } from "./models/unions/vader-c
 export { validationErrorSchema, type ValidationError } from "./models/validation-error.js";
 export { valueSchema, type Value } from "./models/unions/value.js";
 export { versionSchema, type Version } from "./models/unions/version.js";
-export { version1Schema, type Version1 } from "./models/unions/version1.js";
+export {
+  versionCryptoHealthResponseSchema,
+  type VersionCryptoHealthResponse,
+} from "./models/unions/version-crypto-health-response.js";
 export { viewsSchema, type Views } from "./models/unions/views.js";
 export { XAccountType, xAccountTypeSchema } from "./models/xaccount-type.js";
 export { xCompareResponseSchema, type XCompareResponse } from "./models/xcompare-response.js";
@@ -836,7 +1278,10 @@ export { xSchedulerStatusSchema, type XSchedulerStatus } from "./models/xschedul
 export { xSearchResponseSchema, type XSearchResponse } from "./models/xsearch-response.js";
 export { xSearchResultItemSchema, type XSearchResultItem } from "./models/xsearch-result-item.js";
 export { xSearchSummarySchema, type XSearchSummary } from "./models/xsearch-summary.js";
-export { xSearchSummary2Schema, type XSearchSummary2 } from "./models/xsearch-summary2.js";
+export {
+  xSearchSummaryXSearchResultItemSchema,
+  type XSearchSummaryXSearchResultItem,
+} from "./models/xsearch-summary-xsearch-result-item.js";
 export { xStatsResponseSchema, type XStatsResponse } from "./models/xstats-response.js";
 export { xStockDetailResponseSchema, type XStockDetailResponse } from "./models/xstock-detail-response.js";
 export { xTopAuthorSchema, type XTopAuthor } from "./models/xtop-author.js";
@@ -845,7 +1290,10 @@ export { xTrendingCountrySchema, type XTrendingCountry } from "./models/xtrendin
 export { xTrendingSectorSchema, type XTrendingSector } from "./models/xtrending-sector.js";
 export { xTrendingStockSchema, type XTrendingStock } from "./models/xtrending-stock.js";
 export { yesPriceSchema, type YesPrice } from "./models/unions/yes-price.js";
-export { yesPrice1Schema, type YesPrice1 } from "./models/unions/yes-price1.js";
+export {
+  yesPricePolymarketTopMentionSchema,
+  type YesPricePolymarketTopMention,
+} from "./models/unions/yes-price-polymarket-top-mention.js";
 export { zeroTradeMarketPctSchema, type ZeroTradeMarketPct } from "./models/unions/zero-trade-market-pct.js";
 
 export {

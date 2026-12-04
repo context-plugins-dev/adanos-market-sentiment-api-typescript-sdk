@@ -1,13 +1,25 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { bearishPct2InternalSchema, bearishPct2Schema, type BearishPct2 } from "./unions/bearish-pct2.js";
-import { bullishPct2InternalSchema, bullishPct2Schema, type BullishPct2 } from "./unions/bullish-pct2.js";
-import { buzzScore5InternalSchema, buzzScore5Schema, type BuzzScore5 } from "./unions/buzz-score5.js";
 import {
-  sentimentScore6InternalSchema,
-  sentimentScore6Schema,
-  type SentimentScore6,
-} from "./unions/sentiment-score6.js";
+  bearishPctXDailyTrendItemInternalSchema,
+  bearishPctXDailyTrendItemSchema,
+  type BearishPctXDailyTrendItem,
+} from "./unions/bearish-pct-xdaily-trend-item.js";
+import {
+  bullishPctXDailyTrendItemInternalSchema,
+  bullishPctXDailyTrendItemSchema,
+  type BullishPctXDailyTrendItem,
+} from "./unions/bullish-pct-xdaily-trend-item.js";
+import {
+  buzzScoreXDailyTrendItemInternalSchema,
+  buzzScoreXDailyTrendItemSchema,
+  type BuzzScoreXDailyTrendItem,
+} from "./unions/buzz-score-xdaily-trend-item.js";
+import {
+  sentimentScoreXDailyTrendItemInternalSchema,
+  sentimentScoreXDailyTrendItemSchema,
+  type SentimentScoreXDailyTrendItem,
+} from "./unions/sentiment-score-xdaily-trend-item.js";
 
 /** Daily trend data point for X/Twitter. */
 export type XDailyTrendItem = {
@@ -16,20 +28,20 @@ export type XDailyTrendItem = {
   /** Number of tweet mentions on this date */
   mentions: number;
   /** Average sentiment score for the day */
-  sentimentScore?: SentimentScore6;
+  sentimentScore?: SentimentScoreXDailyTrendItem;
   /**
    * Buzz score for this date (0-100); null until the day is aggregated, while the activity fields
    * are already filled
    */
-  buzzScore?: BuzzScore5;
+  buzzScore?: BuzzScoreXDailyTrendItem;
   /**
    * Bullish tweet percentage for this date, calculated from positive sentiment-classified tweets
    */
-  bullishPct?: BullishPct2;
+  bullishPct?: BullishPctXDailyTrendItem;
   /**
    * Bearish tweet percentage for this date, calculated from negative sentiment-classified tweets
    */
-  bearishPct?: BearishPct2;
+  bearishPct?: BearishPctXDailyTrendItem;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -37,10 +49,10 @@ export type XDailyTrendItem = {
 const xDailyTrendItemProperties: s.Shape<XDailyTrendItem> = {
   date: s.string(),
   mentions: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore6InternalSchema)),
-  buzzScore: s.optional(s.lazy(() => buzzScore5InternalSchema)),
-  bullishPct: s.optional(s.lazy(() => bullishPct2InternalSchema)),
-  bearishPct: s.optional(s.lazy(() => bearishPct2InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXDailyTrendItemInternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScoreXDailyTrendItemInternalSchema)),
+  bullishPct: s.optional(s.lazy(() => bullishPctXDailyTrendItemInternalSchema)),
+  bearishPct: s.optional(s.lazy(() => bearishPctXDailyTrendItemInternalSchema)),
   _keysMap: {
     sentimentScore: "sentiment_score",
     buzzScore: "buzz_score",
@@ -58,10 +70,10 @@ export const xDailyTrendItemSchema: Schema<XDailyTrendItem> = s.lazySchema(() =>
   s.object<XDailyTrendItem>(
     {
       ...xDailyTrendItemProperties,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore6Schema)),
-      buzzScore: s.optional(s.lazy(() => buzzScore5Schema)),
-      bullishPct: s.optional(s.lazy(() => bullishPct2Schema)),
-      bearishPct: s.optional(s.lazy(() => bearishPct2Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXDailyTrendItemSchema)),
+      buzzScore: s.optional(s.lazy(() => buzzScoreXDailyTrendItemSchema)),
+      bullishPct: s.optional(s.lazy(() => bullishPctXDailyTrendItemSchema)),
+      bearishPct: s.optional(s.lazy(() => bearishPctXDailyTrendItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

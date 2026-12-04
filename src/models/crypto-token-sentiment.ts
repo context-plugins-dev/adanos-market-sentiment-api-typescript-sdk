@@ -32,9 +32,9 @@ import {
 } from "./unions/top-subreddits.js";
 import { totalUpvotesSchema, type TotalUpvotes } from "./unions/total-upvotes.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 import { uniquePostsSchema, type UniquePosts } from "./unions/unique-posts.js";
 
 /** Detailed Reddit sentiment for a single crypto symbol. */
@@ -89,7 +89,7 @@ export type CryptoTokenSentiment = {
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /** Bullish mention percentage */
   bullishPct?: BullishPct;
   /** Bearish mention percentage */
@@ -119,7 +119,7 @@ const cryptoTokenSentimentProperties: s.Shape<CryptoTokenSentiment> = {
   totalUpvotes: s.optional(s.lazy(() => totalUpvotesSchema)),
   uniquePosts: s.optional(s.lazy(() => uniquePostsSchema)),
   subredditCount: s.optional(s.lazy(() => subredditCountSchema)),
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
   bullishPct: s.optional(s.lazy(() => bullishPctInternalSchema)),
   bearishPct: s.optional(s.lazy(() => bearishPctInternalSchema)),
   periodDays: s.optional(s.lazy(() => periodDaysSchema)),

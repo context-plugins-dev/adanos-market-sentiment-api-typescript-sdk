@@ -26,10 +26,9 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ## Getting a client
 
 ```ts
-import { AdanosMarketSentimentApiClient, ServerEnvironment } from "adanos-market-sentiment-api";
+import { AdanosMarketSentimentApiClient } from "adanos-market-sentiment-api";
 
 const client = new AdanosMarketSentimentApiClient({
-  serverEnvironment: ServerEnvironment.Production,
   apiKeyAuth: "YOUR_API_KEY",
 });
 ```
@@ -40,8 +39,7 @@ All `ClientOptions` fields (source: `src/client-options.ts`; every field is `rea
 
 | Field | Type | Default |
 | --- | --- | --- |
-| `serverEnvironment` | `typeof ServerEnvironment.<member>`, one per union arm | `ServerEnvironment.Production` |
-| `serverOptions` | the selected environment's server overrides | `{}` — each resolver merges its own per-environment defaults in |
+| `serverOptions` | the server's base-URL and template-variable overrides | `{}` — the resolver merges the declared defaults in |
 | `retry` | `RetryOptions` | the `RetryOptions` defaults below |
 | `logging` | `LoggingOptions` | off — the `LoggingOptions` defaults below |
 | `hooks` | `HookOptions` | none — the `HookOptions` types below |
@@ -170,7 +168,7 @@ Core types (public members with their declared types; all are `readonly`):
 | `"auth"` | a credential the operation requires is **not configured**, so nothing was sent, or could not be **obtained**, per the paragraph below | — |
 | `"pagination"` | a next link the API sent resolved to another origin, or was not a URL, so the walk stopped there. Raised inside a paged loop, after the page that carried the link; `uri` names the link, or the page that carried it when the link is not a URL | — |
 
-**Four throwables sit outside the family**, so `instanceof AdanosMarketSentimentApiError` is `false` on each and a `catch` that tests it has to rethrow what is left. `ConfigurationError` comes out of the **`AdanosMarketSentimentApiClient` constructor**, synchronously and before any `ApiPromise` exists: no reachable `fetch`, an unknown `ClientOptions.serverEnvironment`, or a `ClientOptions.retry` or `ClientOptions.logging` whose reads throw. One call can reject with it too: a `RequestOptions.retry` or `RequestOptions.logging` whose reads throw. Either way the failed read is on `cause`. `SchemaError` is what a codec throws when called directly — `articleIdSchema.decode(json)` — so it names no call; through an operation the same failure arrives one level down, on `DecodeError.cause` or `EncodeError.cause`, and a `serverOptions` override whose value is not a string raises it from the constructor too. Bugs stay outside the family and reach you raw — an unparseable `baseUrl` is a `TypeError`. And a caller abort arrives as the signal's own `reason`, unwrapped. The first two are exported from the package root; the other two are not ours to export.
+**Four throwables sit outside the family**, so `instanceof AdanosMarketSentimentApiError` is `false` on each and a `catch` that tests it has to rethrow what is left. `ConfigurationError` comes out of the **`AdanosMarketSentimentApiClient` constructor**, synchronously and before any `ApiPromise` exists: no reachable `fetch` or a `ClientOptions.retry` or `ClientOptions.logging` whose reads throw. One call can reject with it too: a `RequestOptions.retry` or `RequestOptions.logging` whose reads throw. Either way the failed read is on `cause`. `SchemaError` is what a codec throws when called directly — `articleIdSchema.decode(json)` — so it names no call; through an operation the same failure arrives one level down, on `DecodeError.cause` or `EncodeError.cause`, and a `serverOptions` override whose value is not a string raises it from the constructor too. Bugs stay outside the family and reach you raw — an unparseable `baseUrl` is a `TypeError`. And a caller abort arrives as the signal's own `reason`, unwrapped. The first two are exported from the package root; the other two are not ours to export.
 
 **`AuthError` is about having and obtaining a credential, never about being refused one.** It is raised before anything is sent when a credential the operation requires is not configured, and its message names what to set: every missing member of a requirement that needs several, every alternative of one that accepts any of several. It is also raised when a credential could not be obtained — a credential function that returns nothing. A 401 *from the API* is an `ApiError` like any other status.
 
@@ -291,8 +289,8 @@ Each page below carries one block per operation, with bullets in the fixed order
 | Group | Count | Directory |
 | --- | --- | --- |
 | Objects (plain `type`, no class) | 174 | `src/models/` |
-| Enums (open; const companion plus schema) | 15 | `src/models/` |
-| Unions | 198 | `src/models/unions/` |
+| Enums (open; const companion plus schema) | 16 | `src/models/` |
+| Unions | 263 | `src/models/unions/` |
 | Typed error classes (`ApiError` subclass, one per typed operation) | 64 | `src/resources/`, in the declaring module's namespace |
 
 Conventions: every model is a plain `type`, not a class — build one with an object literal; there is no constructor and no builder. `f: T` is required, `f?: T` is optional (omit the key), and `f: T | null` is a **required, nullable** field where `null` is a value distinct from an omitted key. Optional properties are declared `f?: T`, not `f?: T | undefined`, so under `exactOptionalPropertyTypes` you must **omit or spread** an absent field rather than assign `undefined` to it. A schema value is directly usable both ways: `Schema<T, W = Encoded<T>>` is `{ decode(v: unknown): T; encode(v: T): W; validate(v: T): ValidationResult }` — `validate` runs `encode`'s rules without the conversion and without the throw, and answers `{ success: true }` or `{ success: false, message }` — and `Encoded<T>` is the wire projection — a `Date` becomes `string | number`, a `Uint8Array` becomes a base64 `string`, recursing through arrays and objects. `EnumSchema<T>` adds `readonly values: readonly T[]`, so an enum's known set is testable at run time. Enums are **not** TypeScript `enum`s and are open: a `const` companion plus a union that includes `(string & {})` or `(number & {})`, so **any** value of the base type is assignable and the schema validates the base type only, never membership — read the member names and the values they send off the companion, and use `.values` to test membership yourself. A discriminated union is narrowed with an exhaustive `switch` on its tag, with no fallback arm and no type guard to import; one without a discriminant is narrowed on the shape of its arms, which its declaration spells out. A property default is filled by the SDK on **encode as well as decode**, so omitting one still sends it — read it off the `defaulted(…)` entry in the schema, or off the property's `@default`. A numeric property is a `number` whatever its format, and its schema follows the type. `type: integer` with no format, `int32` or `int64` rejects a fraction and any value outside the safe-integer range; `type: number` with no format, `float`, `double` or `bigdecimal` rejects a non-finite value. A property's wire name is its `_keysMap` entry in the schema and may differ from the TypeScript name — read it there rather than deriving it. A model whose spec schema is open — `additionalProperties` absent, `true`, or a schema — carries one more optional field, `additionalProperties?: Record<string, T>`, where `T` is the value schema's own type: `JsonValue` for `true` or absent, otherwise the declared type. On the way in, every wire key the model does not declare lands in it, under its wire name and validated against `T` as a declared field would be; the field is **present only when the wire carried an extra**, so test for it with `?.`. On the way out, write extras into it and the SDK spreads them onto the wire as plain siblings of the declared fields; a value that is not a `T`, or a key the model already declares, is an `EncodeError` before any request is sent. A model whose schema says `additionalProperties: false` has no such field, and an unknown key on it still passes through both directions untouched. When the spec itself declares a property named `additionalProperties`, that property keeps its name and the record is `additionalProperties2` instead — so whether a model has the field, what it is called and what its `T` is, is read off the model's declaration, never off the spec. A named spec schema whose resolved form is a bare container, or which is used only as a form-encoded body, gets no model file and no exported name: the first is written inline at each use site, the second is flattened onto the operation's request type, one field per property, so read that field list from the request type.
@@ -327,25 +325,17 @@ A scheme **contributes** headers, query parameters and cookies rather than mutat
 
 **Credentials from the environment.** A credential field left unset is read from the environment variables the `ClientOptions` table names. A value set in code always wins, including a placeholder copied from a sample. A variable that is unset, empty or whitespace counts as unset. The variables are read once, when the client is built, so changing one later does not reach an existing client. Where there is no `process.env`, as in a browser, nothing is read.
 
-**Environments.** `ClientOptions.serverEnvironment` selects one for the whole client (source: `src/servers.ts`). `ServerEnvironment` is a `const` object with a derived union type, not a TypeScript `enum` — and unlike the model enums it is **closed**, so only the values below are assignable.
+**serverOptions.** 3 logical servers; each operation is bound to one at generation time, and a block carries a **Server** bullet only when its group is not `default`. Override `serverOptions.default`, `serverOptions.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi` and `serverOptions.secondary`.
 
-| `ServerEnvironment` member | Value |
-| --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` |
-| `ServerEnvironment.Environment2` | `environment2` |
+**Base URLs and overrides.** One row per group, and every cell is overridden at `serverOptions.<group>.<name>`, where `<name>` is `baseUrl` for the whole template or the variable name for one substitution. An override merges with the built-in defaults **key by key**.
 
-**serverOptions.** 2 logical servers; each operation is bound to one at generation time, and a block carries a **Server** bullet only when its group is not `default`. Override `serverOptions.default` and `serverOptions.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi`.
+| Group | Base URL template | Template variables (default) |
+| --- | --- | --- |
+| `default` | `https://{defaultHost}` | `defaultHost` = `"www.example.com"` |
+| `defaultAdanosMarketSentimentApiDocumentationHealthCheckApi` | `https://api.adanos.com` | — |
+| `secondary` | `https://api.adanos.org` | — |
 
-**Base URLs and overrides.** One row per group-and-environment pair, and every cell is overridden at `serverOptions.<group>.<name>`, where `<name>` is `baseUrl` for the whole template or the variable name for one substitution. Which environment a cell belongs to is selected by `serverEnvironment`, not written into the path — the options type only admits the keys legal under the environment named there. An override merges with the built-in defaults **per pair, key by key**.
-
-| Group | Environment | Base URL template | Template variables (default) |
-| --- | --- | --- | --- |
-| `default` | `production` | `https://{defaultHost}` | `defaultHost` = `"www.example.com"` |
-| `default` | `environment2` | `https://{defaultHost}` | `defaultHost` = `"www.example.com"` |
-| `defaultAdanosMarketSentimentApiDocumentationHealthCheckApi` | `production` | `https://api.adanos.com` | — |
-| `defaultAdanosMarketSentimentApiDocumentationHealthCheckApi` | `environment2` | `https://api.adanos.org` | — |
-
-A `baseUrl` override replaces the template verbatim; variable values are percent-encoded into it. Server variables are filled in once, as the client is built; only the path parameters are expanded per request. An environment value the SDK does not know throws `ConfigurationError`, and it is the **constructor** that throws it: every server group is resolved once, by `buildServers`, as the client is built, and an accessor afterwards only attaches the operation's sub-path. No operation method throws synchronously.
+A `baseUrl` override replaces the template verbatim; variable values are percent-encoded into it. Server variables are filled in once, as the client is built; only the path parameters are expanded per request.
 
 Retries are configurable via `ClientOptions.retry` (`RetryOptions`, source `src/core/retry.ts`) — the field table is under Getting a client.
 

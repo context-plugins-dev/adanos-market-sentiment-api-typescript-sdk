@@ -1,7 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { error1Schema, type Error1 } from "./unions/error1.js";
-import { scheduler3Schema, type Scheduler3 } from "./unions/scheduler3.js";
+import { errorHealthResponseSchema, type ErrorHealthResponse } from "./unions/error-health-response.js";
+import {
+  schedulerXHealthResponseSchema,
+  type SchedulerXHealthResponse,
+} from "./unions/scheduler-xhealth-response.js";
 
 /** X/Twitter service health status - aligned with Reddit health response. */
 export type XHealthResponse = {
@@ -22,9 +25,9 @@ export type XHealthResponse = {
    */
   tickersTracked: number;
   /** Data collection status */
-  scheduler?: Scheduler3;
+  scheduler?: SchedulerXHealthResponse;
   /** Error message if unhealthy */
-  error?: Error1;
+  error?: ErrorHealthResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -36,8 +39,8 @@ export const xHealthResponseSchema: Schema<XHealthResponse> = s.object<XHealthRe
     version: s.string(),
     totalMentions: s.int(),
     tickersTracked: s.int(),
-    scheduler: s.optional(s.lazy(() => scheduler3Schema)),
-    error: s.optional(s.lazy(() => error1Schema)),
+    scheduler: s.optional(s.lazy(() => schedulerXHealthResponseSchema)),
+    error: s.optional(s.lazy(() => errorHealthResponseSchema)),
     _keysMap: {
       totalMentions: "total_mentions",
       tickersTracked: "tickers_tracked",

@@ -1,7 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { error1Schema, type Error1 } from "./unions/error1.js";
-import { scheduler1Schema, type Scheduler1 } from "./unions/scheduler1.js";
+import { errorHealthResponseSchema, type ErrorHealthResponse } from "./unions/error-health-response.js";
+import {
+  schedulerHealthResponseSchema,
+  type SchedulerHealthResponse,
+} from "./unions/scheduler-health-response.js";
 import { serviceSchema, type Service } from "./unions/service.js";
 import { versionSchema, type Version } from "./unions/version.js";
 
@@ -28,9 +31,9 @@ export type HealthResponse = {
    */
   tickersTracked?: number;
   /** Scheduler status information */
-  scheduler?: Scheduler1;
+  scheduler?: SchedulerHealthResponse;
   /** Error message if unhealthy */
-  error?: Error1;
+  error?: ErrorHealthResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -42,8 +45,8 @@ export const healthResponseSchema: Schema<HealthResponse> = s.object<HealthRespo
     version: s.optional(s.lazy(() => versionSchema)),
     totalMentions: s.defaulted(s.int(), 0),
     tickersTracked: s.defaulted(s.int(), 0),
-    scheduler: s.optional(s.lazy(() => scheduler1Schema)),
-    error: s.optional(s.lazy(() => error1Schema)),
+    scheduler: s.optional(s.lazy(() => schedulerHealthResponseSchema)),
+    error: s.optional(s.lazy(() => errorHealthResponseSchema)),
     _keysMap: {
       totalMentions: "total_mentions",
       tickersTracked: "tickers_tracked",

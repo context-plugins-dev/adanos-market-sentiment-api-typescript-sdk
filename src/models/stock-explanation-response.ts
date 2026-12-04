@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { companyName2Schema, type CompanyName2 } from "./unions/company-name2.js";
+import {
+  companyNameStockExplanationResponseSchema,
+  type CompanyNameStockExplanationResponse,
+} from "./unions/company-name-stock-explanation-response.js";
 import { modelSchema, type Model } from "./unions/model.js";
 
 /** AI-generated trend explanation for a stock. */
@@ -8,7 +11,7 @@ export type StockExplanationResponse = {
   /** Stock ticker symbol */
   ticker: string;
   /** Company name */
-  companyName?: CompanyName2;
+  companyName?: CompanyNameStockExplanationResponse;
   /** AI-generated explanation of why this stock is trending */
   explanation: string;
   /** Whether the explanation was served from cache */
@@ -25,7 +28,7 @@ export const stockExplanationResponseSchema: Schema<StockExplanationResponse> =
   s.object<StockExplanationResponse>(
     {
       ticker: s.string(),
-      companyName: s.optional(s.lazy(() => companyName2Schema)),
+      companyName: s.optional(s.lazy(() => companyNameStockExplanationResponseSchema)),
       explanation: s.string(),
       cached: s.boolean(),
       generatedAt: s.string(),

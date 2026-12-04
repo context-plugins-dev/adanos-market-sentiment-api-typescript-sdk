@@ -5,14 +5,14 @@ import { bullishPctInternalSchema, bullishPctSchema, type BullishPct } from "./u
 import { buzzScoreInternalSchema, buzzScoreSchema, type BuzzScore } from "./unions/buzz-score.js";
 import { companyNameSchema, type CompanyName } from "./unions/company-name.js";
 import {
-  sentimentScore1InternalSchema,
-  sentimentScore1Schema,
-  type SentimentScore1,
-} from "./unions/sentiment-score1.js";
+  sentimentScorePolymarketStockDetailResponseInternalSchema,
+  sentimentScorePolymarketStockDetailResponseSchema,
+  type SentimentScorePolymarketStockDetailResponse,
+} from "./unions/sentiment-score-polymarket-stock-detail-response.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 import {
   uniqueTradersInternalSchema,
   uniqueTradersSchema,
@@ -37,7 +37,7 @@ export type PolymarketCompareStockItem = {
    * breadth and liquidity; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today). Null when no qualifying activity exists.
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /** Trade count in selected period */
   tradeCount: number;
   /**
@@ -60,7 +60,7 @@ export type PolymarketCompareStockItem = {
    * Orderbook-aware implied sentiment; null when no directional sentiment evidence exists in the
    * selected period
    */
-  sentimentScore?: SentimentScore1;
+  sentimentScore?: SentimentScorePolymarketStockDetailResponse;
   /** Outcome-aware bullish market percentage */
   bullishPct?: BullishPct;
   /** Outcome-aware bearish market percentage */
@@ -83,12 +83,12 @@ const polymarketCompareStockItemProperties: s.Shape<PolymarketCompareStockItem> 
   ticker: s.string(),
   companyName: s.optional(s.lazy(() => companyNameSchema)),
   buzzScore: buzzScoreInternalSchema,
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
   tradeCount: s.int(),
   marketCount: s.int(),
   currentMarketCount: s.int(),
   uniqueTraders: s.optional(s.lazy(() => uniqueTradersInternalSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore1InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketStockDetailResponseInternalSchema)),
   bullishPct: s.optional(s.lazy(() => bullishPctInternalSchema)),
   bearishPct: s.optional(s.lazy(() => bearishPctInternalSchema)),
   totalLiquidity: s.float64(),
@@ -122,7 +122,7 @@ export const polymarketCompareStockItemSchema: Schema<PolymarketCompareStockItem
       marketCount: s.int().check(s.gte(0)),
       currentMarketCount: s.int().check(s.gte(0)),
       uniqueTraders: s.optional(s.lazy(() => uniqueTradersSchema)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore1Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketStockDetailResponseSchema)),
       bullishPct: s.optional(s.lazy(() => bullishPctSchema)),
       bearishPct: s.optional(s.lazy(() => bearishPctSchema)),
       totalLiquidity: s.float64().check(s.gte(0)),

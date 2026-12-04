@@ -1,14 +1,17 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  polymarketSearchSummary1InternalSchema,
-  polymarketSearchSummary1Schema,
-  type PolymarketSearchSummary1,
-} from "./polymarket-search-summary1.js";
+  polymarketSearchSummaryPolymarketSearchResultItemInternalSchema,
+  polymarketSearchSummaryPolymarketSearchResultItemSchema,
+  type PolymarketSearchSummaryPolymarketSearchResultItem,
+} from "./polymarket-search-summary-polymarket-search-result-item.js";
 import { countrySchema, type Country } from "./unions/country.js";
 import { exchangeSchema, type Exchange } from "./unions/exchange.js";
 import { sectorSchema, type Sector } from "./unions/sector.js";
-import { type2Schema, type Type2 } from "./unions/type2.js";
+import {
+  typeNewsSearchResultItemSchema,
+  type TypeNewsSearchResultItem,
+} from "./unions/type-news-search-result-item.js";
 
 /** Individual Polymarket search result item. */
 export type PolymarketSearchResultItem = {
@@ -20,7 +23,7 @@ export type PolymarketSearchResultItem = {
   /** Instrument Graph company name; the product name for an ETF */
   name: string;
   /** Instrument Graph asset type: Stock or ETF */
-  type?: Type2;
+  type?: TypeNewsSearchResultItem;
   /** Exchange of the key's primary listing */
   exchange?: Exchange;
   /** Issuer sector; null for ETFs */
@@ -30,7 +33,7 @@ export type PolymarketSearchResultItem = {
   /** Instrument Graph names and listing symbols the company is matched by */
   aliases?: string[];
   /** Last-7-days Polymarket summary for this asset */
-  summary: PolymarketSearchSummary1;
+  summary: PolymarketSearchSummaryPolymarketSearchResultItem;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -38,12 +41,12 @@ export type PolymarketSearchResultItem = {
 const polymarketSearchResultItemProperties: s.Shape<PolymarketSearchResultItem> = {
   ticker: s.string(),
   name: s.string(),
-  type: s.optional(s.lazy(() => type2Schema)),
+  type: s.optional(s.lazy(() => typeNewsSearchResultItemSchema)),
   exchange: s.optional(s.lazy(() => exchangeSchema)),
   sector: s.optional(s.lazy(() => sectorSchema)),
   country: s.optional(s.lazy(() => countrySchema)),
   aliases: s.optional(s.array(s.string())),
-  summary: polymarketSearchSummary1InternalSchema,
+  summary: polymarketSearchSummaryPolymarketSearchResultItemInternalSchema,
 };
 
 export const polymarketSearchResultItemInternalSchema: Schema<PolymarketSearchResultItem> =
@@ -55,7 +58,7 @@ export const polymarketSearchResultItemSchema: Schema<PolymarketSearchResultItem
   s.object<PolymarketSearchResultItem>(
     {
       ...polymarketSearchResultItemProperties,
-      summary: polymarketSearchSummary1Schema,
+      summary: polymarketSearchSummaryPolymarketSearchResultItemSchema,
     },
     { additionalProperties: s.json() },
   ),

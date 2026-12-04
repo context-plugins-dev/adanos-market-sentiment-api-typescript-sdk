@@ -26,15 +26,14 @@ npm install <path-to-sdk>
 Create one client and reuse it. Configure its behaviour through [ClientOptions](src/client-options.ts).
 
 ```ts
-import { AdanosMarketSentimentApiClient, ServerEnvironment } from "adanos-market-sentiment-api";
+import { AdanosMarketSentimentApiClient } from "adanos-market-sentiment-api";
 
 const client = new AdanosMarketSentimentApiClient({
-  serverEnvironment: ServerEnvironment.Production,
   apiKeyAuth: "YOUR_API_KEY",
 });
 ```
 
-Nothing in `ClientOptions` is required — `new AdanosMarketSentimentApiClient()` compiles — and each option left out falls back to its default. `serverEnvironment` is spelled out above so the environment a call reaches is visible where the client is built rather than inherited silently.
+Nothing in `ClientOptions` is required — `new AdanosMarketSentimentApiClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
 
 ### From CommonJS
 
@@ -44,7 +43,6 @@ The package ships both dialects from a single entry, so `require` works with ful
 import sdk = require("adanos-market-sentiment-api");
 
 const client = new sdk.AdanosMarketSentimentApiClient({
-  serverEnvironment: sdk.ServerEnvironment.Production,
   apiKeyAuth: "YOUR_API_KEY",
 });
 ```

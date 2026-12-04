@@ -2,7 +2,11 @@ import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { bearishPctInternalSchema, bearishPctSchema, type BearishPct } from "./unions/bearish-pct.js";
 import { bullishPctInternalSchema, bullishPctSchema, type BullishPct } from "./unions/bullish-pct.js";
-import { buzzScore6InternalSchema, buzzScore6Schema, type BuzzScore6 } from "./unions/buzz-score6.js";
+import {
+  buzzScoreXStockDetailResponseInternalSchema,
+  buzzScoreXStockDetailResponseSchema,
+  type BuzzScoreXStockDetailResponse,
+} from "./unions/buzz-score-xstock-detail-response.js";
 import { companyNameSchema, type CompanyName } from "./unions/company-name.js";
 import {
   dailyTrendAdanosMarketSentimentApiDocumentationXTwitterStocksInternalSchema,
@@ -21,8 +25,14 @@ import {
 } from "./unions/sentiment-score.js";
 import { topAuthorsInternalSchema, topAuthorsSchema, type TopAuthors } from "./unions/top-authors.js";
 import { topTweetsInternalSchema, topTweetsSchema, type TopTweets } from "./unions/top-tweets.js";
-import { totalUpvotes1Schema, type TotalUpvotes1 } from "./unions/total-upvotes1.js";
-import { trend11Schema, type Trend11 } from "./unions/trend11.js";
+import {
+  totalUpvotesXStockDetailResponseSchema,
+  type TotalUpvotesXStockDetailResponse,
+} from "./unions/total-upvotes-xstock-detail-response.js";
+import {
+  trendXStockDetailResponseSchema,
+  type TrendXStockDetailResponse,
+} from "./unions/trend-xstock-detail-response.js";
 import { uniqueTweetsSchema, type UniqueTweets } from "./unions/unique-tweets.js";
 
 /** Detailed X/Twitter data for a single stock, in the same format as the Reddit API. */
@@ -42,7 +52,7 @@ export type XStockDetailResponse = {
    */
   found?: boolean;
   /** Buzz score (0-100) from tweet activity, including author diversity (null if not found) */
-  buzzScore?: BuzzScore6;
+  buzzScore?: BuzzScoreXStockDetailResponse;
   /** Total tweet mentions within the selected period */
   mentions?: Mentions;
   /** Average sentiment score from tweet analysis (-1 to +1) */
@@ -69,7 +79,7 @@ export type XStockDetailResponse = {
    */
   neutralCount?: NeutralCount;
   /** Total likes across all tweet mentions */
-  totalUpvotes?: TotalUpvotes1;
+  totalUpvotes?: TotalUpvotesXStockDetailResponse;
   /** Number of unique tweets (distinct tweet_id) */
   uniqueTweets?: UniqueTweets;
   /**
@@ -77,7 +87,7 @@ export type XStockDetailResponse = {
    * author breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend?: Trend11;
+  trend?: TrendXStockDetailResponse;
   /** Percentage of bullish tweet mentions */
   bullishPct?: BullishPct;
   /** Percentage of bearish tweet mentions */
@@ -101,15 +111,15 @@ const xStockDetailResponseProperties: s.Shape<XStockDetailResponse> = {
   ticker: s.string(),
   companyName: s.optional(s.lazy(() => companyNameSchema)),
   found: s.defaulted(s.boolean(), true),
-  buzzScore: s.optional(s.lazy(() => buzzScore6InternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScoreXStockDetailResponseInternalSchema)),
   mentions: s.optional(s.lazy(() => mentionsSchema)),
   sentimentScore: s.optional(s.lazy(() => sentimentScoreInternalSchema)),
   positiveCount: s.optional(s.lazy(() => positiveCountSchema)),
   negativeCount: s.optional(s.lazy(() => negativeCountSchema)),
   neutralCount: s.optional(s.lazy(() => neutralCountSchema)),
-  totalUpvotes: s.optional(s.lazy(() => totalUpvotes1Schema)),
+  totalUpvotes: s.optional(s.lazy(() => totalUpvotesXStockDetailResponseSchema)),
   uniqueTweets: s.optional(s.lazy(() => uniqueTweetsSchema)),
-  trend: s.optional(s.lazy(() => trend11Schema)),
+  trend: s.optional(s.lazy(() => trendXStockDetailResponseSchema)),
   bullishPct: s.optional(s.lazy(() => bullishPctInternalSchema)),
   bearishPct: s.optional(s.lazy(() => bearishPctInternalSchema)),
   periodDays: s.optional(s.lazy(() => periodDaysSchema)),
@@ -143,7 +153,7 @@ export const xStockDetailResponseSchema: Schema<XStockDetailResponse> = s.lazySc
   s.object<XStockDetailResponse>(
     {
       ...xStockDetailResponseProperties,
-      buzzScore: s.optional(s.lazy(() => buzzScore6Schema)),
+      buzzScore: s.optional(s.lazy(() => buzzScoreXStockDetailResponseSchema)),
       sentimentScore: s.optional(s.lazy(() => sentimentScoreSchema)),
       bullishPct: s.optional(s.lazy(() => bullishPctSchema)),
       bearishPct: s.optional(s.lazy(() => bearishPctSchema)),

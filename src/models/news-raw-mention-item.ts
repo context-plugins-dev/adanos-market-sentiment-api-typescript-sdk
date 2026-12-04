@@ -8,10 +8,10 @@ import {
   type SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi,
 } from "./unions/sentiment-label-adanos-market-sentiment-api-documentation-news-stocks-api.js";
 import {
-  sentimentScore6InternalSchema,
-  sentimentScore6Schema,
-  type SentimentScore6,
-} from "./unions/sentiment-score6.js";
+  sentimentScoreNewsRawMentionItemInternalSchema,
+  sentimentScoreNewsRawMentionItemSchema,
+  type SentimentScoreNewsRawMentionItem,
+} from "./unions/sentiment-score-news-raw-mention-item.js";
 import { summarySchema, type Summary } from "./unions/summary.js";
 import { titleSchema, type Title } from "./unions/title.js";
 import { urlSchema, type Url } from "./unions/url.js";
@@ -35,7 +35,7 @@ export type NewsRawMentionItem = {
   /** ISO timestamp of creation when available */
   createdUtc?: CreatedUtc;
   /** Sentiment score (-1 to +1) */
-  sentimentScore?: SentimentScore6;
+  sentimentScore?: SentimentScoreNewsRawMentionItem;
   /** Sentiment label (positive/negative/neutral) */
   sentimentLabel?: SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi;
   /** Properties the service sent or accepts beyond those declared. */
@@ -51,7 +51,7 @@ const newsRawMentionItemProperties: s.Shape<NewsRawMentionItem> = {
   textSnippet: s.string(),
   author: s.optional(s.lazy(() => authorSchema)),
   createdUtc: s.optional(s.lazy(() => createdUtcSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore6InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsRawMentionItemInternalSchema)),
   sentimentLabel: s.optional(
     s.lazy(() => sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema),
   ),
@@ -73,7 +73,7 @@ export const newsRawMentionItemSchema: Schema<NewsRawMentionItem> = s.lazySchema
   s.object<NewsRawMentionItem>(
     {
       ...newsRawMentionItemProperties,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore6Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsRawMentionItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

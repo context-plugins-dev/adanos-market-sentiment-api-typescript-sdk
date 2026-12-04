@@ -1,36 +1,43 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScoreInternalSchema, buzzScoreSchema, type BuzzScore } from "./unions/buzz-score.js";
 import {
-  sentimentScore5InternalSchema,
-  sentimentScore5Schema,
-  type SentimentScore5,
-} from "./unions/sentiment-score5.js";
-import { trend11Schema, type Trend11 } from "./unions/trend11.js";
+  buzzScorePolymarketSearchSummaryInternalSchema,
+  buzzScorePolymarketSearchSummarySchema,
+  type BuzzScorePolymarketSearchSummary,
+} from "./unions/buzz-score-polymarket-search-summary.js";
+import {
+  sentimentScorePolymarketSearchSummaryInternalSchema,
+  sentimentScorePolymarketSearchSummarySchema,
+  type SentimentScorePolymarketSearchSummary,
+} from "./unions/sentiment-score-polymarket-search-summary.js";
+import {
+  trendPolymarketStockDetailResponseSchema,
+  type TrendPolymarketStockDetailResponse,
+} from "./unions/trend-polymarket-stock-detail-response.js";
 
 /** Compact last-7-days summary attached to Polymarket search results. */
 export type PolymarketSearchSummary = {
   /** Trade count in the last 7 UTC calendar days */
   tradeCount: number;
   /** Buzz score over the last 7 UTC calendar days */
-  buzzScore: BuzzScore;
+  buzzScore: BuzzScorePolymarketSearchSummary;
   /**
    * Flow momentum over the current 3 UTC days vs previous 3 UTC days using trades, volume, market
    * breadth and liquidity; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend?: Trend11;
+  trend?: TrendPolymarketStockDetailResponse;
   /** Orderbook-aware implied sentiment over the last 7 UTC calendar days */
-  sentimentScore?: SentimentScore5;
+  sentimentScore?: SentimentScorePolymarketSearchSummary;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const polymarketSearchSummaryProperties: s.Shape<PolymarketSearchSummary> = {
   tradeCount: s.int(),
-  buzzScore: buzzScoreInternalSchema,
-  trend: s.optional(s.lazy(() => trend11Schema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore5InternalSchema)),
+  buzzScore: buzzScorePolymarketSearchSummaryInternalSchema,
+  trend: s.optional(s.lazy(() => trendPolymarketStockDetailResponseSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketSearchSummaryInternalSchema)),
   _keysMap: {
     tradeCount: "trade_count",
     buzzScore: "buzz_score",
@@ -46,8 +53,8 @@ export const polymarketSearchSummarySchema: Schema<PolymarketSearchSummary> = s.
     {
       ...polymarketSearchSummaryProperties,
       tradeCount: s.int().check(s.gte(0)),
-      buzzScore: buzzScoreSchema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore5Schema)),
+      buzzScore: buzzScorePolymarketSearchSummarySchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketSearchSummarySchema)),
     },
     { additionalProperties: s.json() },
   ),

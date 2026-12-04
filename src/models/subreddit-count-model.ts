@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore5InternalSchema, buzzScore5Schema, type BuzzScore5 } from "./unions/buzz-score5.js";
 import {
-  sentimentScore6InternalSchema,
-  sentimentScore6Schema,
-  type SentimentScore6,
-} from "./unions/sentiment-score6.js";
+  buzzScoreSubredditCountInternalSchema,
+  buzzScoreSubredditCountSchema,
+  type BuzzScoreSubredditCount,
+} from "./unions/buzz-score-subreddit-count.js";
+import {
+  sentimentScoreSubredditCountInternalSchema,
+  sentimentScoreSubredditCountSchema,
+  type SentimentScoreSubredditCount,
+} from "./unions/sentiment-score-subreddit-count.js";
 
 /** Subreddit contributor metrics for a stock detail response. */
 export type SubredditCountModel = {
@@ -14,9 +18,9 @@ export type SubredditCountModel = {
   /** Attributed mentions in this subreddit */
   mentions: number;
   /** Average sentiment score for this subreddit in the selected period */
-  sentimentScore?: SentimentScore6;
+  sentimentScore?: SentimentScoreSubredditCount;
   /** Contributor-level buzz score for this subreddit in the selected period */
-  buzzScore?: BuzzScore5;
+  buzzScore?: BuzzScoreSubredditCount;
   /**
    * Deprecated alias for mentions. Use mentions instead.
    *
@@ -30,8 +34,8 @@ export type SubredditCountModel = {
 const subredditCountModelProperties: s.Shape<SubredditCountModel> = {
   subreddit: s.string(),
   mentions: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore6InternalSchema)),
-  buzzScore: s.optional(s.lazy(() => buzzScore5InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreSubredditCountInternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScoreSubredditCountInternalSchema)),
   count: s.int(),
   _keysMap: {
     sentimentScore: "sentiment_score",
@@ -49,8 +53,8 @@ export const subredditCountModelSchema: Schema<SubredditCountModel> = s.lazySche
     {
       ...subredditCountModelProperties,
       mentions: s.int().check(s.gte(0)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore6Schema)),
-      buzzScore: s.optional(s.lazy(() => buzzScore5Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreSubredditCountSchema)),
+      buzzScore: s.optional(s.lazy(() => buzzScoreSubredditCountSchema)),
       count: s.int().check(s.gte(0)),
     },
     { additionalProperties: s.json() },

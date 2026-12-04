@@ -1,13 +1,20 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend3Schema, type Trend3 } from "./trend3.js";
-import { buzzScore6InternalSchema, buzzScore6Schema, type BuzzScore6 } from "./unions/buzz-score6.js";
-import { companyName1Schema, type CompanyName1 } from "./unions/company-name1.js";
+import { trendVariantRntajfSchema, type TrendVariantRntajf } from "./trend-variant-rntajf.js";
 import {
-  sentimentScore6InternalSchema,
-  sentimentScore6Schema,
-  type SentimentScore6,
-} from "./unions/sentiment-score6.js";
+  buzzScorePolymarketTrendingStockInternalSchema,
+  buzzScorePolymarketTrendingStockSchema,
+  type BuzzScorePolymarketTrendingStock,
+} from "./unions/buzz-score-polymarket-trending-stock.js";
+import {
+  companyNamePolymarketStockDetailResponseSchema,
+  type CompanyNamePolymarketStockDetailResponse,
+} from "./unions/company-name-polymarket-stock-detail-response.js";
+import {
+  sentimentScorePolymarketTrendingStockInternalSchema,
+  sentimentScorePolymarketTrendingStockSchema,
+  type SentimentScorePolymarketTrendingStock,
+} from "./unions/sentiment-score-polymarket-trending-stock.js";
 import {
   uniqueTradersInternalSchema,
   uniqueTradersSchema,
@@ -21,15 +28,15 @@ export type PolymarketTrendingStock = {
    */
   ticker: string;
   /** Instrument Graph company name; the product name for an ETF */
-  companyName?: CompanyName1;
+  companyName?: CompanyNamePolymarketStockDetailResponse;
   /** Polymarket activity/flow discovery score (0-100); not directional sentiment */
-  buzzScore: BuzzScore6;
+  buzzScore: BuzzScorePolymarketTrendingStock;
   /**
    * Flow momentum over the current 3 UTC days vs previous 3 UTC days using trades, volume, market
    * breadth and liquidity; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend: Trend3;
+  trend: TrendVariantRntajf;
   /** Trade count in selected period */
   tradeCount: number;
   /**
@@ -52,7 +59,7 @@ export type PolymarketTrendingStock = {
    * Orderbook-aware implied sentiment (-1 to +1); null when no directional sentiment evidence
    * exists in the selected period
    */
-  sentimentScore?: SentimentScore6;
+  sentimentScore?: SentimentScorePolymarketTrendingStock;
   /** Outcome-aware bullish market percentage */
   bullishPct: number;
   /** Outcome-aware bearish market percentage */
@@ -72,14 +79,14 @@ export type PolymarketTrendingStock = {
 
 const polymarketTrendingStockProperties: s.Shape<PolymarketTrendingStock> = {
   ticker: s.string(),
-  companyName: s.optional(s.lazy(() => companyName1Schema)),
-  buzzScore: buzzScore6InternalSchema,
-  trend: trend3Schema,
+  companyName: s.optional(s.lazy(() => companyNamePolymarketStockDetailResponseSchema)),
+  buzzScore: buzzScorePolymarketTrendingStockInternalSchema,
+  trend: trendVariantRntajfSchema,
   tradeCount: s.int(),
   marketCount: s.int(),
   currentMarketCount: s.int(),
   uniqueTraders: s.optional(s.lazy(() => uniqueTradersInternalSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore6InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketTrendingStockInternalSchema)),
   bullishPct: s.int(),
   bearishPct: s.int(),
   totalLiquidity: s.float64(),
@@ -106,12 +113,12 @@ export const polymarketTrendingStockSchema: Schema<PolymarketTrendingStock> = s.
   s.object<PolymarketTrendingStock>(
     {
       ...polymarketTrendingStockProperties,
-      buzzScore: buzzScore6Schema,
+      buzzScore: buzzScorePolymarketTrendingStockSchema,
       tradeCount: s.int().check(s.gte(0)),
       marketCount: s.int().check(s.gte(0)),
       currentMarketCount: s.int().check(s.gte(0)),
       uniqueTraders: s.optional(s.lazy(() => uniqueTradersSchema)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore6Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketTrendingStockSchema)),
       bullishPct: s.int().check(s.gte(0), s.lte(100)),
       bearishPct: s.int().check(s.gte(0), s.lte(100)),
       totalLiquidity: s.float64().check(s.gte(0)),

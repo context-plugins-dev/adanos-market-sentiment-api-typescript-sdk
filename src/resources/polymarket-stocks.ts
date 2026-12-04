@@ -48,39 +48,42 @@ import {
 import { rateLimitErrorSchema, type RateLimitError } from "../models/rate-limit-error.js";
 import { fromSchema, type From } from "../models/unions/from.js";
 import {
-  response422Comparepolymarketstocks1Schema,
-  type Response422Comparepolymarketstocks1,
-} from "../models/unions/response422-comparepolymarketstocks1.js";
+  response422ComparepolymarketstocksComparePolymarketStocksSchema,
+  type Response422ComparepolymarketstocksComparePolymarketStocks,
+} from "../models/unions/response422-comparepolymarketstocks-compare-polymarket-stocks.js";
 import {
-  response422Getpolymarketmarketsentiment1Schema,
-  type Response422Getpolymarketmarketsentiment1,
-} from "../models/unions/response422-getpolymarketmarketsentiment1.js";
+  response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentSchema,
+  type Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment,
+} from "../models/unions/response422-getpolymarketmarketsentiment-get-polymarket-market-sentiment.js";
 import {
-  response422Getpolymarketstock1Schema,
-  type Response422Getpolymarketstock1,
-} from "../models/unions/response422-getpolymarketstock1.js";
+  response422GetpolymarketstockGetPolymarketStockSchema,
+  type Response422GetpolymarketstockGetPolymarketStock,
+} from "../models/unions/response422-getpolymarketstock-get-polymarket-stock.js";
 import {
-  response422Getpolymarketstockrawmentions1Schema,
-  type Response422Getpolymarketstockrawmentions1,
-} from "../models/unions/response422-getpolymarketstockrawmentions1.js";
+  response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentionsSchema,
+  type Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions,
+} from "../models/unions/response422-getpolymarketstockrawmentions-get-polymarket-stock-raw-mentions.js";
 import {
-  response422Getpolymarkettrendingcountries1Schema,
-  type Response422Getpolymarkettrendingcountries1,
-} from "../models/unions/response422-getpolymarkettrendingcountries1.js";
+  response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountriesSchema,
+  type Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries,
+} from "../models/unions/response422-getpolymarkettrendingcountries-get-polymarket-trending-countries.js";
 import {
-  response422Getpolymarkettrendingsectors1Schema,
-  type Response422Getpolymarkettrendingsectors1,
-} from "../models/unions/response422-getpolymarkettrendingsectors1.js";
+  response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsSchema,
+  type Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors,
+} from "../models/unions/response422-getpolymarkettrendingsectors-get-polymarket-trending-sectors.js";
 import {
-  response422Getpolymarkettrendingstocks1Schema,
-  type Response422Getpolymarkettrendingstocks1,
-} from "../models/unions/response422-getpolymarkettrendingstocks1.js";
+  response422GetpolymarkettrendingstocksGetPolymarketTrendingStocksSchema,
+  type Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks,
+} from "../models/unions/response422-getpolymarkettrendingstocks-get-polymarket-trending-stocks.js";
 import {
-  response422Searchpolymarketstocks1Schema,
-  type Response422Searchpolymarketstocks1,
-} from "../models/unions/response422-searchpolymarketstocks1.js";
+  response422SearchpolymarketstocksSearchPolymarketStocksSchema,
+  type Response422SearchpolymarketstocksSearchPolymarketStocks,
+} from "../models/unions/response422-searchpolymarketstocks-search-polymarket-stocks.js";
 import { toSchema, type To } from "../models/unions/to.js";
-import { type11Schema, type Type11 } from "../models/unions/type11.js";
+import {
+  typeGetPolymarketTrendingStocksSchema,
+  type TypeGetPolymarketTrendingStocks,
+} from "../models/unions/type-get-polymarket-trending-stocks.js";
 import {
   unsupportedAssetErrorSchema,
   type UnsupportedAssetError,
@@ -556,7 +559,11 @@ export class PolymarketStocks {
           { name: "to", value: request.to, schema: s.optional(s.lazy(() => toSchema)) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
-          { name: "type", value: request.type, schema: s.optional(s.lazy(() => type11Schema)) },
+          {
+            name: "type",
+            value: request.type,
+            schema: s.optional(s.lazy(() => typeGetPolymarketTrendingStocksSchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -644,7 +651,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Comparepolymarketstocks1", Response422Comparepolymarketstocks1>
+      | Declared<
+          "response422ComparepolymarketstocksComparePolymarketStocks",
+          Response422ComparepolymarketstocksComparePolymarketStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -656,8 +666,8 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Comparepolymarketstocks1",
-        decode: { kind: "json", schema: response422Comparepolymarketstocks1Schema },
+        kind: "response422ComparepolymarketstocksComparePolymarketStocks",
+        decode: { kind: "json", schema: response422ComparepolymarketstocksComparePolymarketStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -677,7 +687,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getpolymarketmarketsentiment1", Response422Getpolymarketmarketsentiment1>
+      | Declared<
+          "response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment",
+          Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -688,8 +701,11 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getpolymarketmarketsentiment1",
-        decode: { kind: "json", schema: response422Getpolymarketmarketsentiment1Schema },
+        kind: "response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment",
+        decode: {
+          kind: "json",
+          schema: response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -746,7 +762,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getpolymarketstock1", Response422Getpolymarketstock1>
+      | Declared<
+          "response422GetpolymarketstockGetPolymarketStock",
+          Response422GetpolymarketstockGetPolymarketStock
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -758,8 +777,8 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getpolymarketstock1",
-        decode: { kind: "json", schema: response422Getpolymarketstock1Schema },
+        kind: "response422GetpolymarketstockGetPolymarketStock",
+        decode: { kind: "json", schema: response422GetpolymarketstockGetPolymarketStockSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -812,7 +831,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getpolymarketstockrawmentions1", Response422Getpolymarketstockrawmentions1>
+      | Declared<
+          "response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions",
+          Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -824,8 +846,11 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getpolymarketstockrawmentions1",
-        decode: { kind: "json", schema: response422Getpolymarketstockrawmentions1Schema },
+        kind: "response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions",
+        decode: {
+          kind: "json",
+          schema: response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentionsSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -863,7 +888,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getpolymarkettrendingcountries1", Response422Getpolymarkettrendingcountries1>
+      | Declared<
+          "response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries",
+          Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -874,8 +902,11 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getpolymarkettrendingcountries1",
-        decode: { kind: "json", schema: response422Getpolymarkettrendingcountries1Schema },
+        kind: "response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries",
+        decode: {
+          kind: "json",
+          schema: response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountriesSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -908,7 +939,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getpolymarkettrendingsectors1", Response422Getpolymarkettrendingsectors1>
+      | Declared<
+          "response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors",
+          Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -919,8 +953,11 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getpolymarkettrendingsectors1",
-        decode: { kind: "json", schema: response422Getpolymarkettrendingsectors1Schema },
+        kind: "response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors",
+        decode: {
+          kind: "json",
+          schema: response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -937,7 +974,7 @@ export namespace PolymarketStocks {
     /** Number of items to skip @default 0 */
     offset?: number;
     /** Filter by asset type. Omit or use 'all' for all assets. */
-    type?: Type11;
+    type?: TypeGetPolymarketTrendingStocks;
   };
 
   export const getPolymarketTrendingStocksRequestSchema: Schema<GetPolymarketTrendingStocksRequest> =
@@ -947,7 +984,7 @@ export namespace PolymarketStocks {
         to: s.optional(s.lazy(() => toSchema)),
         limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
         offset: s.defaulted(s.int().check(s.gte(0)), 0),
-        type: s.optional(s.lazy(() => type11Schema)),
+        type: s.optional(s.lazy(() => typeGetPolymarketTrendingStocksSchema)),
       }),
     );
 
@@ -956,7 +993,10 @@ export namespace PolymarketStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getpolymarkettrendingstocks1", Response422Getpolymarkettrendingstocks1>
+      | Declared<
+          "response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks",
+          Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -967,8 +1007,11 @@ export namespace PolymarketStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getpolymarkettrendingstocks1",
-        decode: { kind: "json", schema: response422Getpolymarkettrendingstocks1Schema },
+        kind: "response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks",
+        decode: {
+          kind: "json",
+          schema: response422GetpolymarkettrendingstocksGetPolymarketTrendingStocksSchema,
+        },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -995,7 +1038,10 @@ export namespace PolymarketStocks {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchpolymarketstocks1", Response422Searchpolymarketstocks1>
+      | Declared<
+          "response422SearchpolymarketstocksSearchPolymarketStocks",
+          Response422SearchpolymarketstocksSearchPolymarketStocks
+        >
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchPolymarketStocksError> = [
@@ -1005,8 +1051,8 @@ export namespace PolymarketStocks {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchpolymarketstocks1",
-        decode: { kind: "json", schema: response422Searchpolymarketstocks1Schema },
+        kind: "response422SearchpolymarketstocksSearchPolymarketStocks",
+        decode: { kind: "json", schema: response422SearchpolymarketstocksSearchPolymarketStocksSchema },
       },
     ];
   }

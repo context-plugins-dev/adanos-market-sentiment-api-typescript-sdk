@@ -1,13 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  invalidPeriodErrorDetail1Schema,
-  type InvalidPeriodErrorDetail1,
-} from "./invalid-period-error-detail1.js";
+  invalidPeriodErrorDetailVariantLnrlwcSchema,
+  type InvalidPeriodErrorDetailVariantLnrlwc,
+} from "./invalid-period-error-detail-variant-lnrlwc.js";
 
 export type Response422Getredditcryptotrending = {
   /** Structured error details */
-  detail?: InvalidPeriodErrorDetail1;
+  detail?: InvalidPeriodErrorDetailVariantLnrlwc;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -15,7 +15,7 @@ export type Response422Getredditcryptotrending = {
 export const response422GetredditcryptotrendingSchema: Schema<Response422Getredditcryptotrending> =
   s.object<Response422Getredditcryptotrending>(
     {
-      detail: s.optional(s.lazy(() => invalidPeriodErrorDetail1Schema)),
+      detail: s.optional(s.lazy(() => invalidPeriodErrorDetailVariantLnrlwcSchema)),
     },
     { additionalProperties: s.json() },
   );

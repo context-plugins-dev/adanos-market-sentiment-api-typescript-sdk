@@ -1,36 +1,54 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { bearishPct2InternalSchema, bearishPct2Schema, type BearishPct2 } from "./unions/bearish-pct2.js";
-import { bullishPct2InternalSchema, bullishPct2Schema, type BullishPct2 } from "./unions/bullish-pct2.js";
-import { buzzScore5InternalSchema, buzzScore5Schema, type BuzzScore5 } from "./unions/buzz-score5.js";
-import { name1Schema, type Name1 } from "./unions/name1.js";
 import {
-  sentimentScore7InternalSchema,
-  sentimentScore7Schema,
-  type SentimentScore7,
-} from "./unions/sentiment-score7.js";
-import { trend21Schema, type Trend21 } from "./unions/trend21.js";
+  bearishPctCryptoCompareTokenItemInternalSchema,
+  bearishPctCryptoCompareTokenItemSchema,
+  type BearishPctCryptoCompareTokenItem,
+} from "./unions/bearish-pct-crypto-compare-token-item.js";
+import {
+  bullishPctCryptoCompareTokenItemInternalSchema,
+  bullishPctCryptoCompareTokenItemSchema,
+  type BullishPctCryptoCompareTokenItem,
+} from "./unions/bullish-pct-crypto-compare-token-item.js";
+import {
+  buzzScoreCryptoCompareTokenItemInternalSchema,
+  buzzScoreCryptoCompareTokenItemSchema,
+  type BuzzScoreCryptoCompareTokenItem,
+} from "./unions/buzz-score-crypto-compare-token-item.js";
+import {
+  nameCryptoCompareTokenItemSchema,
+  type NameCryptoCompareTokenItem,
+} from "./unions/name-crypto-compare-token-item.js";
+import {
+  sentimentScoreCryptoCompareTokenItemInternalSchema,
+  sentimentScoreCryptoCompareTokenItemSchema,
+  type SentimentScoreCryptoCompareTokenItem,
+} from "./unions/sentiment-score-crypto-compare-token-item.js";
+import {
+  trendCryptoCompareTokenItemSchema,
+  type TrendCryptoCompareTokenItem,
+} from "./unions/trend-crypto-compare-token-item.js";
 
 /** Individual crypto token in a compare response. */
 export type CryptoCompareTokenItem = {
   symbol: string;
-  name?: Name1;
-  buzzScore: BuzzScore5;
+  name?: NameCryptoCompareTokenItem;
+  buzzScore: BuzzScoreCryptoCompareTokenItem;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today). Null when no qualifying data exists.
    */
-  trend?: Trend21;
+  trend?: TrendCryptoCompareTokenItem;
   /** Attributed mentions in the selected period, including inherited thread-context mentions */
   mentions: number;
   /** Unique Reddit post count */
   uniquePosts: number;
   /** Unique subreddit count */
   subredditCount: number;
-  sentimentScore?: SentimentScore7;
-  bullishPct?: BullishPct2;
-  bearishPct?: BearishPct2;
+  sentimentScore?: SentimentScoreCryptoCompareTokenItem;
+  bullishPct?: BullishPctCryptoCompareTokenItem;
+  bearishPct?: BearishPctCryptoCompareTokenItem;
   /** Net upvotes (Reddit score) across attributed mentions; negative when downvotes prevail */
   totalUpvotes: number;
   /**
@@ -44,15 +62,15 @@ export type CryptoCompareTokenItem = {
 
 const cryptoCompareTokenItemProperties: s.Shape<CryptoCompareTokenItem> = {
   symbol: s.string(),
-  name: s.optional(s.lazy(() => name1Schema)),
-  buzzScore: buzzScore5InternalSchema,
-  trend: s.optional(s.lazy(() => trend21Schema)),
+  name: s.optional(s.lazy(() => nameCryptoCompareTokenItemSchema)),
+  buzzScore: buzzScoreCryptoCompareTokenItemInternalSchema,
+  trend: s.optional(s.lazy(() => trendCryptoCompareTokenItemSchema)),
   mentions: s.int(),
   uniquePosts: s.int(),
   subredditCount: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore7InternalSchema)),
-  bullishPct: s.optional(s.lazy(() => bullishPct2InternalSchema)),
-  bearishPct: s.optional(s.lazy(() => bearishPct2InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoCompareTokenItemInternalSchema)),
+  bullishPct: s.optional(s.lazy(() => bullishPctCryptoCompareTokenItemInternalSchema)),
+  bearishPct: s.optional(s.lazy(() => bearishPctCryptoCompareTokenItemInternalSchema)),
   totalUpvotes: s.int(),
   trendHistory: s.optional(s.array(s.float64())),
   _keysMap: {
@@ -74,10 +92,10 @@ export const cryptoCompareTokenItemSchema: Schema<CryptoCompareTokenItem> = s.la
   s.object<CryptoCompareTokenItem>(
     {
       ...cryptoCompareTokenItemProperties,
-      buzzScore: buzzScore5Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore7Schema)),
-      bullishPct: s.optional(s.lazy(() => bullishPct2Schema)),
-      bearishPct: s.optional(s.lazy(() => bearishPct2Schema)),
+      buzzScore: buzzScoreCryptoCompareTokenItemSchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoCompareTokenItemSchema)),
+      bullishPct: s.optional(s.lazy(() => bullishPctCryptoCompareTokenItemSchema)),
+      bearishPct: s.optional(s.lazy(() => bearishPctCryptoCompareTokenItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

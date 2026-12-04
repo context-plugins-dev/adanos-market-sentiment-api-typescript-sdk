@@ -2250,7 +2250,7 @@ if (result.ok) {
 | <code>to?</code> | <code>[To](src/models/unions/to.ts)</code> | End date in YYYY-MM-DD. Inclusive UTC date. Omit to use the current UTC date. |
 | <code>limit?</code> | <code>number</code> | Maximum number of results<br>**Default**: 20 |
 | <code>offset?</code> | <code>number</code> | Number of items to skip for pagination<br>**Default**: 0 |
-| <code>type?</code> | <code>[Type11](src/models/unions/type11.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
+| <code>type?</code> | <code>[TypeGetNewsTrendingStocksAnyOf](src/models/unions/type-get-news-trending-stocks-any-of.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
 | <code>source?</code> | <code>[Source](src/models/unions/source.ts)</code> | Optional source filter (strict canonical source id or known alias) |
 
 </dd>
@@ -2356,7 +2356,7 @@ if (result.ok) {
 | <code>days?</code> | <code>number</code> | Deprecated v1 compatibility shorthand. Prefer `from` and `to` for reproducible UTC date windows. |
 | <code>limit?</code> | <code>number</code> | Maximum number of results<br>**Default**: 20 |
 | <code>offset?</code> | <code>number</code> | Number of items to skip for pagination<br>**Default**: 0 |
-| <code>type?</code> | <code>[Type1](src/models/type1.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
+| <code>type?</code> | <code>[TypeGetNewsTrendingStocks](src/models/type-get-news-trending-stocks.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
 | <code>source?</code> | <code>string</code> | Optional source filter (strict canonical source id or known alias) |
 
 </dd>
@@ -3354,7 +3354,7 @@ if (result.ok) {
 | <code>to?</code> | <code>[To](src/models/unions/to.ts)</code> | End date in YYYY-MM-DD. Inclusive UTC date. Omit to use the current UTC date. |
 | <code>limit?</code> | <code>number</code> | Maximum stocks to return<br>**Default**: 20 |
 | <code>offset?</code> | <code>number</code> | Number of items to skip<br>**Default**: 0 |
-| <code>type?</code> | <code>[Type11](src/models/unions/type11.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
+| <code>type?</code> | <code>[TypeGetPolymarketTrendingStocks](src/models/unions/type-get-polymarket-trending-stocks.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
 
 </dd>
 </dl>
@@ -5649,7 +5649,7 @@ if (result.ok) {
 | <code>to?</code> | <code>[To](src/models/unions/to.ts)</code> | End date in YYYY-MM-DD. Inclusive UTC date. Omit to use the current UTC date. |
 | <code>limit?</code> | <code>number</code> | Maximum number of results<br>**Default**: 20 |
 | <code>offset?</code> | <code>number</code> | Number of items to skip for pagination<br>**Default**: 0 |
-| <code>type?</code> | <code>[Type11](src/models/unions/type11.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
+| <code>type?</code> | <code>[TypeGetTrendingStocks](src/models/unions/type-get-trending-stocks.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
 
 </dd>
 </dl>
@@ -6619,7 +6619,7 @@ if (result.ok) {
 | <code>to?</code> | <code>[To](src/models/unions/to.ts)</code> | End date in YYYY-MM-DD. Inclusive UTC date. Omit to use the current UTC date. |
 | <code>limit?</code> | <code>number</code> | Maximum stocks to return<br>**Default**: 20 |
 | <code>offset?</code> | <code>number</code> | Number of items to skip for pagination<br>**Default**: 0 |
-| <code>type?</code> | <code>[Type11](src/models/unions/type11.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
+| <code>type?</code> | <code>[TypeGetXTrendingStocks](src/models/unions/type-get-xtrending-stocks.ts)</code> | Filter by asset type. Omit or use 'all' for all assets. |
 
 </dd>
 </dl>

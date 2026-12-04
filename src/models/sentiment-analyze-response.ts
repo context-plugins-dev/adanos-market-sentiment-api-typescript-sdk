@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  sentimentComponents2InternalSchema,
-  sentimentComponents2Schema,
-  type SentimentComponents2,
-} from "./sentiment-components2.js";
+  sentimentComponentsSentimentAnalyzeResponseInternalSchema,
+  sentimentComponentsSentimentAnalyzeResponseSchema,
+  type SentimentComponentsSentimentAnalyzeResponse,
+} from "./sentiment-components-sentiment-analyze-response.js";
 import { sentimentLabelSchema, type SentimentLabel } from "./sentiment-label.js";
 
 /** Direct text sentiment analysis response. */
@@ -16,7 +16,7 @@ export type SentimentAnalyzeResponse = {
   /** Adanos three-class sentiment label, matching top_mentions payloads */
   sentimentLabel: SentimentLabel;
   /** Whitelisted finance sentiment engine components */
-  components: SentimentComponents2;
+  components: SentimentComponentsSentimentAnalyzeResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -25,7 +25,7 @@ const sentimentAnalyzeResponseProperties: s.Shape<SentimentAnalyzeResponse> = {
   text: s.string(),
   sentimentScore: s.float64(),
   sentimentLabel: sentimentLabelSchema,
-  components: sentimentComponents2InternalSchema,
+  components: sentimentComponentsSentimentAnalyzeResponseInternalSchema,
   _keysMap: {
     sentimentScore: "sentiment_score",
     sentimentLabel: "sentiment_label",
@@ -40,7 +40,7 @@ export const sentimentAnalyzeResponseSchema: Schema<SentimentAnalyzeResponse> = 
     {
       ...sentimentAnalyzeResponseProperties,
       sentimentScore: s.float64().check(s.gte(-1), s.lte(1)),
-      components: sentimentComponents2Schema,
+      components: sentimentComponentsSentimentAnalyzeResponseSchema,
     },
     { additionalProperties: s.json() },
   ),

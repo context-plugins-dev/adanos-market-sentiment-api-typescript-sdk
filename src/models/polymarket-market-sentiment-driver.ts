@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore4InternalSchema, buzzScore4Schema, type BuzzScore4 } from "./unions/buzz-score4.js";
 import {
-  sentimentScore4InternalSchema,
-  sentimentScore4Schema,
-  type SentimentScore4,
-} from "./unions/sentiment-score4.js";
+  buzzScorePolymarketMarketSentimentDriverInternalSchema,
+  buzzScorePolymarketMarketSentimentDriverSchema,
+  type BuzzScorePolymarketMarketSentimentDriver,
+} from "./unions/buzz-score-polymarket-market-sentiment-driver.js";
+import {
+  sentimentScorePolymarketMarketSentimentDriverInternalSchema,
+  sentimentScorePolymarketMarketSentimentDriverSchema,
+  type SentimentScorePolymarketMarketSentimentDriver,
+} from "./unions/sentiment-score-polymarket-market-sentiment-driver.js";
 
 /** Top asset contributing to the service-level Polymarket market sentiment. */
 export type PolymarketMarketSentimentDriver = {
@@ -16,9 +20,9 @@ export type PolymarketMarketSentimentDriver = {
   /** Trade count for this asset in the selected period */
   tradeCount: number;
   /** Asset buzz score in the selected period */
-  buzzScore: BuzzScore4;
+  buzzScore: BuzzScorePolymarketMarketSentimentDriver;
   /** Implied sentiment score for this asset in the selected period */
-  sentimentScore?: SentimentScore4;
+  sentimentScore?: SentimentScorePolymarketMarketSentimentDriver;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -26,8 +30,8 @@ export type PolymarketMarketSentimentDriver = {
 const polymarketMarketSentimentDriverProperties: s.Shape<PolymarketMarketSentimentDriver> = {
   ticker: s.string(),
   tradeCount: s.int(),
-  buzzScore: buzzScore4InternalSchema,
-  sentimentScore: s.optional(s.lazy(() => sentimentScore4InternalSchema)),
+  buzzScore: buzzScorePolymarketMarketSentimentDriverInternalSchema,
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketMarketSentimentDriverInternalSchema)),
   _keysMap: {
     tradeCount: "trade_count",
     buzzScore: "buzz_score",
@@ -46,8 +50,8 @@ export const polymarketMarketSentimentDriverSchema: Schema<PolymarketMarketSenti
       {
         ...polymarketMarketSentimentDriverProperties,
         tradeCount: s.int().check(s.gte(0)),
-        buzzScore: buzzScore4Schema,
-        sentimentScore: s.optional(s.lazy(() => sentimentScore4Schema)),
+        buzzScore: buzzScorePolymarketMarketSentimentDriverSchema,
+        sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketMarketSentimentDriverSchema)),
       },
       { additionalProperties: s.json() },
     ),

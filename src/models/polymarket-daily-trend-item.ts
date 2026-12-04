@@ -1,13 +1,25 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { bearishPct2InternalSchema, bearishPct2Schema, type BearishPct2 } from "./unions/bearish-pct2.js";
-import { bullishPct2InternalSchema, bullishPct2Schema, type BullishPct2 } from "./unions/bullish-pct2.js";
-import { buzzScore2InternalSchema, buzzScore2Schema, type BuzzScore2 } from "./unions/buzz-score2.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  bearishPctPolymarketDailyTrendItemInternalSchema,
+  bearishPctPolymarketDailyTrendItemSchema,
+  type BearishPctPolymarketDailyTrendItem,
+} from "./unions/bearish-pct-polymarket-daily-trend-item.js";
+import {
+  bullishPctPolymarketDailyTrendItemInternalSchema,
+  bullishPctPolymarketDailyTrendItemSchema,
+  type BullishPctPolymarketDailyTrendItem,
+} from "./unions/bullish-pct-polymarket-daily-trend-item.js";
+import {
+  buzzScorePolymarketDailyTrendItemInternalSchema,
+  buzzScorePolymarketDailyTrendItemSchema,
+  type BuzzScorePolymarketDailyTrendItem,
+} from "./unions/buzz-score-polymarket-daily-trend-item.js";
+import {
+  sentimentScorePolymarketDailyTrendItemInternalSchema,
+  sentimentScorePolymarketDailyTrendItemSchema,
+  type SentimentScorePolymarketDailyTrendItem,
+} from "./unions/sentiment-score-polymarket-daily-trend-item.js";
 
 /** Daily trend item for stock detail endpoint. */
 export type PolymarketDailyTrendItem = {
@@ -19,16 +31,16 @@ export type PolymarketDailyTrendItem = {
    * Outcome-aware implied sentiment on this date; can come from orderbook evidence or legacy traded
    * price evidence, null when no sentiment evidence exists
    */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScorePolymarketDailyTrendItem;
   /**
    * Buzz score on this date; null when neither a daily aggregate nor a live fallback could be
    * computed for this date
    */
-  buzzScore?: BuzzScore2;
+  buzzScore?: BuzzScorePolymarketDailyTrendItem;
   /** Outcome-aware bullish market-direction percentage for this date */
-  bullishPct?: BullishPct2;
+  bullishPct?: BullishPctPolymarketDailyTrendItem;
   /** Outcome-aware bearish market-direction percentage for this date */
-  bearishPct?: BearishPct2;
+  bearishPct?: BearishPctPolymarketDailyTrendItem;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -36,10 +48,10 @@ export type PolymarketDailyTrendItem = {
 const polymarketDailyTrendItemProperties: s.Shape<PolymarketDailyTrendItem> = {
   date: s.string(),
   tradeCount: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
-  buzzScore: s.optional(s.lazy(() => buzzScore2InternalSchema)),
-  bullishPct: s.optional(s.lazy(() => bullishPct2InternalSchema)),
-  bearishPct: s.optional(s.lazy(() => bearishPct2InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketDailyTrendItemInternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScorePolymarketDailyTrendItemInternalSchema)),
+  bullishPct: s.optional(s.lazy(() => bullishPctPolymarketDailyTrendItemInternalSchema)),
+  bearishPct: s.optional(s.lazy(() => bearishPctPolymarketDailyTrendItemInternalSchema)),
   _keysMap: {
     tradeCount: "trade_count",
     sentimentScore: "sentiment_score",
@@ -56,10 +68,10 @@ export const polymarketDailyTrendItemSchema: Schema<PolymarketDailyTrendItem> = 
   s.object<PolymarketDailyTrendItem>(
     {
       ...polymarketDailyTrendItemProperties,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
-      buzzScore: s.optional(s.lazy(() => buzzScore2Schema)),
-      bullishPct: s.optional(s.lazy(() => bullishPct2Schema)),
-      bearishPct: s.optional(s.lazy(() => bearishPct2Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketDailyTrendItemSchema)),
+      buzzScore: s.optional(s.lazy(() => buzzScorePolymarketDailyTrendItemSchema)),
+      bullishPct: s.optional(s.lazy(() => bullishPctPolymarketDailyTrendItemSchema)),
+      bearishPct: s.optional(s.lazy(() => bearishPctPolymarketDailyTrendItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

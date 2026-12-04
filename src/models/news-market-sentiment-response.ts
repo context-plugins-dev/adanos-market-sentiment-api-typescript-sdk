@@ -5,16 +5,20 @@ import {
   newsMarketSentimentDriverSchema,
   type NewsMarketSentimentDriver,
 } from "./news-market-sentiment-driver.js";
-import { buzzScore6InternalSchema, buzzScore6Schema, type BuzzScore6 } from "./unions/buzz-score6.js";
 import {
-  sentimentScore7InternalSchema,
-  sentimentScore7Schema,
-  type SentimentScore7,
-} from "./unions/sentiment-score7.js";
+  buzzScoreNewsMarketSentimentResponseInternalSchema,
+  buzzScoreNewsMarketSentimentResponseSchema,
+  type BuzzScoreNewsMarketSentimentResponse,
+} from "./unions/buzz-score-news-market-sentiment-response.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  sentimentScoreNewsMarketSentimentResponseInternalSchema,
+  sentimentScoreNewsMarketSentimentResponseSchema,
+  type SentimentScoreNewsMarketSentimentResponse,
+} from "./unions/sentiment-score-news-market-sentiment-response.js";
+import {
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 
 /** Service-level News market sentiment across all tracked stocks. */
 export type NewsMarketSentimentResponse = {
@@ -22,13 +26,13 @@ export type NewsMarketSentimentResponse = {
    * Service-wide News heat score relative to the service's trailing 90-day baseline. Around 50 =
    * normal coverage heat, higher values = hotter-than-usual coverage.
    */
-  buzzScore: BuzzScore6;
+  buzzScore: BuzzScoreNewsMarketSentimentResponse;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions/articles
    * and source breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /** News mentions across the selected period */
   mentions: number;
   /** Exact distinct article count across the selected UTC period */
@@ -38,7 +42,7 @@ export type NewsMarketSentimentResponse = {
   /** Number of tickers with news activity in the selected period */
   activeTickers: number;
   /** Service-wide average news sentiment score */
-  sentimentScore?: SentimentScore7;
+  sentimentScore?: SentimentScoreNewsMarketSentimentResponse;
   /**
    * Deprecated. Prefer bullish_pct with mentions for public analysis; retained for v1
    * compatibility.
@@ -80,13 +84,13 @@ export type NewsMarketSentimentResponse = {
 };
 
 const newsMarketSentimentResponseProperties: s.Shape<NewsMarketSentimentResponse> = {
-  buzzScore: buzzScore6InternalSchema,
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
+  buzzScore: buzzScoreNewsMarketSentimentResponseInternalSchema,
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
   mentions: s.int(),
   uniqueArticles: s.int(),
   sourceCount: s.int(),
   activeTickers: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore7InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsMarketSentimentResponseInternalSchema)),
   positiveCount: s.int(),
   negativeCount: s.int(),
   neutralCount: s.int(),
@@ -118,12 +122,12 @@ export const newsMarketSentimentResponseSchema: Schema<NewsMarketSentimentRespon
   s.object<NewsMarketSentimentResponse>(
     {
       ...newsMarketSentimentResponseProperties,
-      buzzScore: buzzScore6Schema,
+      buzzScore: buzzScoreNewsMarketSentimentResponseSchema,
       mentions: s.int().check(s.gte(0)),
       uniqueArticles: s.int().check(s.gte(0)),
       sourceCount: s.int().check(s.gte(0)),
       activeTickers: s.int().check(s.gte(0)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore7Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsMarketSentimentResponseSchema)),
       positiveCount: s.int().check(s.gte(0)),
       negativeCount: s.int().check(s.gte(0)),
       neutralCount: s.int().check(s.gte(0)),

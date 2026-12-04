@@ -5,16 +5,20 @@ import {
   cryptoMarketSentimentDriverSchema,
   type CryptoMarketSentimentDriver,
 } from "./crypto-market-sentiment-driver.js";
-import { buzzScore3InternalSchema, buzzScore3Schema, type BuzzScore3 } from "./unions/buzz-score3.js";
 import {
-  sentimentScore5InternalSchema,
-  sentimentScore5Schema,
-  type SentimentScore5,
-} from "./unions/sentiment-score5.js";
+  buzzScoreCryptoMarketSentimentResponseInternalSchema,
+  buzzScoreCryptoMarketSentimentResponseSchema,
+  type BuzzScoreCryptoMarketSentimentResponse,
+} from "./unions/buzz-score-crypto-market-sentiment-response.js";
 import {
-  trend2AdanosFinanceSentimentApiSchema,
-  type Trend2AdanosFinanceSentimentApi,
-} from "./unions/trend2-adanos-finance-sentiment-api.js";
+  sentimentScoreCryptoMarketSentimentResponseInternalSchema,
+  sentimentScoreCryptoMarketSentimentResponseSchema,
+  type SentimentScoreCryptoMarketSentimentResponse,
+} from "./unions/sentiment-score-crypto-market-sentiment-response.js";
+import {
+  trendNewsSearchSummarySchema,
+  type TrendNewsSearchSummary,
+} from "./unions/trend-news-search-summary.js";
 
 /** Service-level Reddit Crypto market sentiment across all tracked assets. */
 export type CryptoMarketSentimentResponse = {
@@ -22,13 +26,13 @@ export type CryptoMarketSentimentResponse = {
    * Service-wide Reddit Crypto heat score relative to the trailing 90-day baseline for the selected
    * period
    */
-  buzzScore: BuzzScore3;
+  buzzScore: BuzzScoreCryptoMarketSentimentResponse;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend?: Trend2AdanosFinanceSentimentApi;
+  trend?: TrendNewsSearchSummary;
   /**
    * Total Reddit mentions across the selected period, including inherited thread-context mentions
    */
@@ -42,7 +46,7 @@ export type CryptoMarketSentimentResponse = {
   /** Number of crypto symbols with activity in the selected period */
   activeTickers: number;
   /** Service-wide average sentiment score across the selected period */
-  sentimentScore?: SentimentScore5;
+  sentimentScore?: SentimentScoreCryptoMarketSentimentResponse;
   /**
    * Deprecated. Prefer bullish_pct with mentions for public analysis; retained for v1
    * compatibility.
@@ -84,14 +88,14 @@ export type CryptoMarketSentimentResponse = {
 };
 
 const cryptoMarketSentimentResponseProperties: s.Shape<CryptoMarketSentimentResponse> = {
-  buzzScore: buzzScore3InternalSchema,
-  trend: s.optional(s.lazy(() => trend2AdanosFinanceSentimentApiSchema)),
+  buzzScore: buzzScoreCryptoMarketSentimentResponseInternalSchema,
+  trend: s.optional(s.lazy(() => trendNewsSearchSummarySchema)),
   mentions: s.int(),
   uniquePosts: s.int(),
   subredditCount: s.int(),
   totalUpvotes: s.int(),
   activeTickers: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore5InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoMarketSentimentResponseInternalSchema)),
   positiveCount: s.int(),
   negativeCount: s.int(),
   neutralCount: s.int(),
@@ -124,13 +128,13 @@ export const cryptoMarketSentimentResponseSchema: Schema<CryptoMarketSentimentRe
   s.object<CryptoMarketSentimentResponse>(
     {
       ...cryptoMarketSentimentResponseProperties,
-      buzzScore: buzzScore3Schema,
+      buzzScore: buzzScoreCryptoMarketSentimentResponseSchema,
       mentions: s.int().check(s.gte(0)),
       uniquePosts: s.int().check(s.gte(0)),
       subredditCount: s.int().check(s.gte(0)),
       totalUpvotes: s.int().check(s.gte(0)),
       activeTickers: s.int().check(s.gte(0)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore5Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoMarketSentimentResponseSchema)),
       positiveCount: s.int().check(s.gte(0)),
       negativeCount: s.int().check(s.gte(0)),
       neutralCount: s.int().check(s.gte(0)),

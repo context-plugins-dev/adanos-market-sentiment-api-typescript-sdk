@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend4Schema, type Trend4 } from "./trend4.js";
+import {
+  trendCryptoTrendingTokenSchema,
+  type TrendCryptoTrendingToken,
+} from "./trend-crypto-trending-token.js";
 import { nameSchema, type Name } from "./unions/name.js";
 
 /** Trending crypto token summary. */
@@ -16,7 +19,7 @@ export type CryptoTrendingToken = {
    * and subreddit breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend: Trend4;
+  trend: TrendCryptoTrendingToken;
   /** Attributed mention count, including inherited thread-context mentions */
   mentions: number;
   /** Unique Reddit post count */
@@ -44,7 +47,7 @@ const cryptoTrendingTokenProperties: s.Shape<CryptoTrendingToken> = {
   symbol: s.string(),
   name: s.optional(s.lazy(() => nameSchema)),
   buzzScore: s.float64(),
-  trend: trend4Schema,
+  trend: trendCryptoTrendingTokenSchema,
   mentions: s.int(),
   uniquePosts: s.int(),
   subredditCount: s.int(),

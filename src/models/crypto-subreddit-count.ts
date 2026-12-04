@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore1InternalSchema, buzzScore1Schema, type BuzzScore1 } from "./unions/buzz-score1.js";
 import {
-  sentimentScore1InternalSchema,
-  sentimentScore1Schema,
-  type SentimentScore1,
-} from "./unions/sentiment-score1.js";
+  buzzScoreCryptoSubredditCountInternalSchema,
+  buzzScoreCryptoSubredditCountSchema,
+  type BuzzScoreCryptoSubredditCount,
+} from "./unions/buzz-score-crypto-subreddit-count.js";
+import {
+  sentimentScoreCryptoSubredditCountInternalSchema,
+  sentimentScoreCryptoSubredditCountSchema,
+  type SentimentScoreCryptoSubredditCount,
+} from "./unions/sentiment-score-crypto-subreddit-count.js";
 
 /** Subreddit contributor metrics for a crypto detail response. */
 export type CryptoSubredditCount = {
@@ -14,9 +18,9 @@ export type CryptoSubredditCount = {
   /** Attributed mentions in this subreddit */
   mentions: number;
   /** Average sentiment score for this subreddit in the selected period */
-  sentimentScore?: SentimentScore1;
+  sentimentScore?: SentimentScoreCryptoSubredditCount;
   /** Contributor-level buzz score for this subreddit in the selected period */
-  buzzScore?: BuzzScore1;
+  buzzScore?: BuzzScoreCryptoSubredditCount;
   /**
    * Deprecated alias for mentions. Use mentions instead.
    *
@@ -30,8 +34,8 @@ export type CryptoSubredditCount = {
 const cryptoSubredditCountProperties: s.Shape<CryptoSubredditCount> = {
   subreddit: s.string(),
   mentions: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore1InternalSchema)),
-  buzzScore: s.optional(s.lazy(() => buzzScore1InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoSubredditCountInternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScoreCryptoSubredditCountInternalSchema)),
   count: s.int(),
   _keysMap: {
     sentimentScore: "sentiment_score",
@@ -47,8 +51,8 @@ export const cryptoSubredditCountSchema: Schema<CryptoSubredditCount> = s.lazySc
     {
       ...cryptoSubredditCountProperties,
       mentions: s.int().check(s.gte(0)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore1Schema)),
-      buzzScore: s.optional(s.lazy(() => buzzScore1Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoSubredditCountSchema)),
+      buzzScore: s.optional(s.lazy(() => buzzScoreCryptoSubredditCountSchema)),
       count: s.int().check(s.gte(0)),
     },
     { additionalProperties: s.json() },

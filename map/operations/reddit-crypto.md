@@ -15,7 +15,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoCompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.CompareRedditCryptoTokensError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Compareredditcryptotokens1"` [422] `Response422Compareredditcryptotokens1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422CompareredditcryptotokensCompareRedditCryptoTokens"` [422] `Response422CompareredditcryptotokensCompareRedditCryptoTokens` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.CompareRedditCryptoTokensRequest` (3):
 
@@ -33,7 +33,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Compareredditcryptotokens1` | `response422Compareredditcryptotokens1Schema` | `src/models/unions/response422-compareredditcryptotokens1.ts` |
+| `Response422CompareredditcryptotokensCompareRedditCryptoTokens` | `response422CompareredditcryptotokensCompareRedditCryptoTokensSchema` | `src/models/unions/response422-compareredditcryptotokens-compare-reddit-crypto-tokens.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### compareRedditCryptoTokensAdanosMarketSentimentApiDocumentationRedditCryptoApi
@@ -45,7 +45,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoCompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.CompareRedditCryptoTokensAdanosMarketSentimentApiDocumentationRedditCryptoApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Compareredditcryptotokens1"` [422] `Response422Compareredditcryptotokens1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422CompareredditcryptotokensCompareRedditCryptoTokens"` [422] `Response422CompareredditcryptotokensCompareRedditCryptoTokens` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.CompareRedditCryptoTokensAdanosMarketSentimentApiDocumentationRedditCryptoApiRequest` (4):
 
@@ -62,7 +62,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Compareredditcryptotokens1` | `response422Compareredditcryptotokens1Schema` | `src/models/unions/response422-compareredditcryptotokens1.ts` |
+| `Response422CompareredditcryptotokensCompareRedditCryptoTokens` | `response422CompareredditcryptotokensCompareRedditCryptoTokensSchema` | `src/models/unions/response422-compareredditcryptotokens-compare-reddit-crypto-tokens.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### getRedditCryptoMarketSentiment
@@ -74,7 +74,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoMarketSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptomarketsentiment1"` [422] `Response422Getredditcryptomarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment"` [422] `Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoMarketSentimentRequest` (2):
 
@@ -91,7 +91,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptomarketsentiment1` | `response422Getredditcryptomarketsentiment1Schema` | `src/models/unions/response422-getredditcryptomarketsentiment1.ts` |
+| `Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment` | `response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentimentSchema` | `src/models/unions/response422-getredditcryptomarketsentiment-get-reddit-crypto-market-sentiment.ts` |
 
 ### getRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApi
 
@@ -102,7 +102,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptomarketsentiment1"` [422] `Response422Getredditcryptomarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment"` [422] `Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApiRequest` (3):
 
@@ -118,7 +118,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptomarketsentiment1` | `response422Getredditcryptomarketsentiment1Schema` | `src/models/unions/response422-getredditcryptomarketsentiment1.ts` |
+| `Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment` | `response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentimentSchema` | `src/models/unions/response422-getredditcryptomarketsentiment-get-reddit-crypto-market-sentiment.ts` |
 
 ### getRedditCryptoStats
 
@@ -146,7 +146,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoTokenSentiment`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoTokenError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptotoken1"` [422] `Response422Getredditcryptotoken1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptotokenGetRedditCryptoToken"` [422] `Response422GetredditcryptotokenGetRedditCryptoToken` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoTokenRequest` (3):
 
@@ -164,7 +164,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptotoken1` | `response422Getredditcryptotoken1Schema` | `src/models/unions/response422-getredditcryptotoken1.ts` |
+| `Response422GetredditcryptotokenGetRedditCryptoToken` | `response422GetredditcryptotokenGetRedditCryptoTokenSchema` | `src/models/unions/response422-getredditcryptotoken-get-reddit-crypto-token.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getRedditCryptoTokenMentions
@@ -176,7 +176,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoTokenMentionsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptotokenmentions1"` [422] `Response422Getredditcryptotokenmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions"` [422] `Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoTokenMentionsRequest` (6):
 
@@ -197,7 +197,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptotokenmentions1` | `response422Getredditcryptotokenmentions1Schema` | `src/models/unions/response422-getredditcryptotokenmentions1.ts` |
+| `Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions` | `response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentionsSchema` | `src/models/unions/response422-getredditcryptotokenmentions-get-reddit-crypto-token-mentions.ts` |
 
 ### getRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApi
 
@@ -208,7 +208,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptotokenmentions1"` [422] `Response422Getredditcryptotokenmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions"` [422] `Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiRequest` (7):
 
@@ -228,7 +228,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptotokenmentions1` | `response422Getredditcryptotokenmentions1Schema` | `src/models/unions/response422-getredditcryptotokenmentions1.ts` |
+| `Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions` | `response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentionsSchema` | `src/models/unions/response422-getredditcryptotokenmentions-get-reddit-crypto-token-mentions.ts` |
 
 ### getRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApi
 
@@ -239,7 +239,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoTokenSentiment`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptotoken1"` [422] `Response422Getredditcryptotoken1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptotokenGetRedditCryptoToken"` [422] `Response422GetredditcryptotokenGetRedditCryptoToken` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiRequest` (4):
 
@@ -256,7 +256,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptotoken1` | `response422Getredditcryptotoken1Schema` | `src/models/unions/response422-getredditcryptotoken1.ts` |
+| `Response422GetredditcryptotokenGetRedditCryptoToken` | `response422GetredditcryptotokenGetRedditCryptoTokenSchema` | `src/models/unions/response422-getredditcryptotoken-get-reddit-crypto-token.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getRedditCryptoTrending
@@ -268,7 +268,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoTrendingToken[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoTrendingError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptotrending1"` [422] `Response422Getredditcryptotrending1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptotrendingGetRedditCryptoTrending"` [422] `Response422GetredditcryptotrendingGetRedditCryptoTrending` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoTrendingRequest` (4):
 
@@ -287,7 +287,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptotrending1` | `response422Getredditcryptotrending1Schema` | `src/models/unions/response422-getredditcryptotrending1.ts` |
+| `Response422GetredditcryptotrendingGetRedditCryptoTrending` | `response422GetredditcryptotrendingGetRedditCryptoTrendingSchema` | `src/models/unions/response422-getredditcryptotrending-get-reddit-crypto-trending.ts` |
 
 ### getRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApi
 
@@ -298,7 +298,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoTrendingToken[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditcryptotrending1"` [422] `Response422Getredditcryptotrending1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditcryptotrendingGetRedditCryptoTrending"` [422] `Response422GetredditcryptotrendingGetRedditCryptoTrending` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiRequest` (5):
 
@@ -316,7 +316,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditcryptotrending1` | `response422Getredditcryptotrending1Schema` | `src/models/unions/response422-getredditcryptotrending1.ts` |
+| `Response422GetredditcryptotrendingGetRedditCryptoTrending` | `response422GetredditcryptotrendingGetRedditCryptoTrendingSchema` | `src/models/unions/response422-getredditcryptotrending-get-reddit-crypto-trending.ts` |
 
 ### searchRedditCrypto
 
@@ -327,7 +327,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoSearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.SearchRedditCryptoError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchredditcrypto1"` [422] `Response422Searchredditcrypto1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchredditcryptoSearchRedditCrypto"` [422] `Response422SearchredditcryptoSearchRedditCrypto` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.SearchRedditCryptoRequest` (2):
 
@@ -341,7 +341,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `CryptoSearchResponse` | `cryptoSearchResponseSchema` | `src/models/crypto-search-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchredditcrypto1` | `response422Searchredditcrypto1Schema` | `src/models/unions/response422-searchredditcrypto1.ts` |
+| `Response422SearchredditcryptoSearchRedditCrypto` | `response422SearchredditcryptoSearchRedditCryptoSchema` | `src/models/unions/response422-searchredditcrypto-search-reddit-crypto.ts` |
 
 ### searchRedditCrypto1
 
@@ -352,7 +352,7 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CryptoSearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditCrypto.SearchRedditCrypto1Error` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchredditcrypto1"` [422] `Response422Searchredditcrypto1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchredditcryptoSearchRedditCrypto"` [422] `Response422SearchredditcryptoSearchRedditCrypto` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditCrypto.SearchRedditCrypto1Request` (2):
 
@@ -366,5 +366,5 @@ Accessor: `client.redditCrypto` · Source: `src/resources/reddit-crypto.ts` · 1
 | `CryptoSearchResponse` | `cryptoSearchResponseSchema` | `src/models/crypto-search-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchredditcrypto1` | `response422Searchredditcrypto1Schema` | `src/models/unions/response422-searchredditcrypto1.ts` |
+| `Response422SearchredditcryptoSearchRedditCrypto` | `response422SearchredditcryptoSearchRedditCryptoSchema` | `src/models/unions/response422-searchredditcrypto-search-reddit-crypto.ts` |
 

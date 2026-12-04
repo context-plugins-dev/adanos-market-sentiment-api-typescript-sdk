@@ -15,7 +15,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsCompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.CompareNewsStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Comparenewsstocks1"` [422] `Response422Comparenewsstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422ComparenewsstocksCompareNewsStocks"` [422] `Response422ComparenewsstocksCompareNewsStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.CompareNewsStocksRequest` (3):
 
@@ -33,7 +33,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Comparenewsstocks1` | `response422Comparenewsstocks1Schema` | `src/models/unions/response422-comparenewsstocks1.ts` |
+| `Response422ComparenewsstocksCompareNewsStocks` | `response422ComparenewsstocksCompareNewsStocksSchema` | `src/models/unions/response422-comparenewsstocks-compare-news-stocks.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### compareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -45,7 +45,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsCompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Comparenewsstocks1"` [422] `Response422Comparenewsstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422ComparenewsstocksCompareNewsStocks"` [422] `Response422ComparenewsstocksCompareNewsStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (4):
 
@@ -62,7 +62,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Comparenewsstocks1` | `response422Comparenewsstocks1Schema` | `src/models/unions/response422-comparenewsstocks1.ts` |
+| `Response422ComparenewsstocksCompareNewsStocks` | `response422ComparenewsstocksCompareNewsStocksSchema` | `src/models/unions/response422-comparenewsstocks-compare-news-stocks.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### getNewsMarketSentiment
@@ -74,7 +74,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsMarketSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsmarketsentiment1"` [422] `Response422Getnewsmarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsmarketsentimentGetNewsMarketSentiment"` [422] `Response422GetnewsmarketsentimentGetNewsMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsMarketSentimentRequest` (2):
 
@@ -91,7 +91,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsmarketsentiment1` | `response422Getnewsmarketsentiment1Schema` | `src/models/unions/response422-getnewsmarketsentiment1.ts` |
+| `Response422GetnewsmarketsentimentGetNewsMarketSentiment` | `response422GetnewsmarketsentimentGetNewsMarketSentimentSchema` | `src/models/unions/response422-getnewsmarketsentiment-get-news-market-sentiment.ts` |
 
 ### getNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApi
 
@@ -102,7 +102,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsmarketsentiment1"` [422] `Response422Getnewsmarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsmarketsentimentGetNewsMarketSentiment"` [422] `Response422GetnewsmarketsentimentGetNewsMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (3):
 
@@ -118,7 +118,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsmarketsentiment1` | `response422Getnewsmarketsentiment1Schema` | `src/models/unions/response422-getnewsmarketsentiment1.ts` |
+| `Response422GetnewsmarketsentimentGetNewsMarketSentiment` | `response422GetnewsmarketsentimentGetNewsMarketSentimentSchema` | `src/models/unions/response422-getnewsmarketsentiment-get-news-market-sentiment.ts` |
 
 ### getNewsStats
 
@@ -147,7 +147,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `StockExplanationResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsStockExplanationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsstockexplanation1"` [422] `Response422Getnewsstockexplanation1` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsstockexplanationGetNewsStockExplanation"` [422] `Response422GetnewsstockexplanationGetNewsStockExplanation` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsStockExplanationRequest` (1):
 
@@ -161,7 +161,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsstockexplanation1` | `response422Getnewsstockexplanation1Schema` | `src/models/unions/response422-getnewsstockexplanation1.ts` |
+| `Response422GetnewsstockexplanationGetNewsStockExplanation` | `response422GetnewsstockexplanationGetNewsStockExplanationSchema` | `src/models/unions/response422-getnewsstockexplanation-get-news-stock-explanation.ts` |
 
 ### getNewsStockExplanation1
 
@@ -172,7 +172,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `StockExplanationResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsStockExplanation1Error` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsstockexplanation1"` [422] `Response422Getnewsstockexplanation1` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsstockexplanationGetNewsStockExplanation"` [422] `Response422GetnewsstockexplanationGetNewsStockExplanation` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsStockExplanation1Request` (1):
 
@@ -186,7 +186,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsstockexplanation1` | `response422Getnewsstockexplanation1Schema` | `src/models/unions/response422-getnewsstockexplanation1.ts` |
+| `Response422GetnewsstockexplanationGetNewsStockExplanation` | `response422GetnewsstockexplanationGetNewsStockExplanationSchema` | `src/models/unions/response422-getnewsstockexplanation-get-news-stock-explanation.ts` |
 
 ### getNewsStockMentions
 
@@ -197,7 +197,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsStockMentionsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsstockmentions1"` [422] `Response422Getnewsstockmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsstockmentionsGetNewsStockMentions"` [422] `Response422GetnewsstockmentionsGetNewsStockMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsStockMentionsRequest` (5):
 
@@ -217,7 +217,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsstockmentions1` | `response422Getnewsstockmentions1Schema` | `src/models/unions/response422-getnewsstockmentions1.ts` |
+| `Response422GetnewsstockmentionsGetNewsStockMentions` | `response422GetnewsstockmentionsGetNewsStockMentionsSchema` | `src/models/unions/response422-getnewsstockmentions-get-news-stock-mentions.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -229,7 +229,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsstockmentions1"` [422] `Response422Getnewsstockmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsstockmentionsGetNewsStockMentions"` [422] `Response422GetnewsstockmentionsGetNewsStockMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (6):
 
@@ -248,7 +248,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsstockmentions1` | `response422Getnewsstockmentions1Schema` | `src/models/unions/response422-getnewsstockmentions1.ts` |
+| `Response422GetnewsstockmentionsGetNewsStockMentions` | `response422GetnewsstockmentionsGetNewsStockMentionsSchema` | `src/models/unions/response422-getnewsstockmentions-get-news-stock-mentions.ts` |
 
 ### getNewsStockSentiment
 
@@ -259,7 +259,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsStockSentiment`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsStockSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsstocksentiment1"` [422] `Response422Getnewsstocksentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsstocksentimentGetNewsStockSentiment"` [422] `Response422GetnewsstocksentimentGetNewsStockSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsStockSentimentRequest` (3):
 
@@ -277,7 +277,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsstocksentiment1` | `response422Getnewsstocksentiment1Schema` | `src/models/unions/response422-getnewsstocksentiment1.ts` |
+| `Response422GetnewsstocksentimentGetNewsStockSentiment` | `response422GetnewsstocksentimentGetNewsStockSentimentSchema` | `src/models/unions/response422-getnewsstocksentiment-get-news-stock-sentiment.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getNewsStockSentimentAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -289,7 +289,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsStockSentiment`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsStockSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewsstocksentiment1"` [422] `Response422Getnewsstocksentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewsstocksentimentGetNewsStockSentiment"` [422] `Response422GetnewsstocksentimentGetNewsStockSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsStockSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (4):
 
@@ -306,7 +306,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewsstocksentiment1` | `response422Getnewsstocksentiment1Schema` | `src/models/unions/response422-getnewsstocksentiment1.ts` |
+| `Response422GetnewsstocksentimentGetNewsStockSentiment` | `response422GetnewsstocksentimentGetNewsStockSentimentSchema` | `src/models/unions/response422-getnewsstocksentiment-get-news-stock-sentiment.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getNewsTrendingCountries
@@ -318,7 +318,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsTrendingCountry[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsTrendingCountriesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewstrendingcountries1"` [422] `Response422Getnewstrendingcountries1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewstrendingcountriesGetNewsTrendingCountries"` [422] `Response422GetnewstrendingcountriesGetNewsTrendingCountries` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsTrendingCountriesRequest` (5):
 
@@ -339,7 +339,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewstrendingcountries1` | `response422Getnewstrendingcountries1Schema` | `src/models/unions/response422-getnewstrendingcountries1.ts` |
+| `Response422GetnewstrendingcountriesGetNewsTrendingCountries` | `response422GetnewstrendingcountriesGetNewsTrendingCountriesSchema` | `src/models/unions/response422-getnewstrendingcountries-get-news-trending-countries.ts` |
 
 ### getNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApi
 
@@ -350,7 +350,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsTrendingCountry[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewstrendingcountries1"` [422] `Response422Getnewstrendingcountries1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewstrendingcountriesGetNewsTrendingCountries"` [422] `Response422GetnewstrendingcountriesGetNewsTrendingCountries` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (6):
 
@@ -369,7 +369,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewstrendingcountries1` | `response422Getnewstrendingcountries1Schema` | `src/models/unions/response422-getnewstrendingcountries1.ts` |
+| `Response422GetnewstrendingcountriesGetNewsTrendingCountries` | `response422GetnewstrendingcountriesGetNewsTrendingCountriesSchema` | `src/models/unions/response422-getnewstrendingcountries-get-news-trending-countries.ts` |
 
 ### getNewsTrendingSectors
 
@@ -380,7 +380,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsTrendingSector[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsTrendingSectorsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewstrendingsectors1"` [422] `Response422Getnewstrendingsectors1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewstrendingsectorsGetNewsTrendingSectors"` [422] `Response422GetnewstrendingsectorsGetNewsTrendingSectors` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsTrendingSectorsRequest` (5):
 
@@ -401,7 +401,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewstrendingsectors1` | `response422Getnewstrendingsectors1Schema` | `src/models/unions/response422-getnewstrendingsectors1.ts` |
+| `Response422GetnewstrendingsectorsGetNewsTrendingSectors` | `response422GetnewstrendingsectorsGetNewsTrendingSectorsSchema` | `src/models/unions/response422-getnewstrendingsectors-get-news-trending-sectors.ts` |
 
 ### getNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApi
 
@@ -412,7 +412,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsTrendingSector[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewstrendingsectors1"` [422] `Response422Getnewstrendingsectors1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewstrendingsectorsGetNewsTrendingSectors"` [422] `Response422GetnewstrendingsectorsGetNewsTrendingSectors` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (6):
 
@@ -431,7 +431,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewstrendingsectors1` | `response422Getnewstrendingsectors1Schema` | `src/models/unions/response422-getnewstrendingsectors1.ts` |
+| `Response422GetnewstrendingsectorsGetNewsTrendingSectors` | `response422GetnewstrendingsectorsGetNewsTrendingSectorsSchema` | `src/models/unions/response422-getnewstrendingsectors-get-news-trending-sectors.ts` |
 
 ### getNewsTrendingStocks
 
@@ -442,7 +442,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsTrendingStock[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsTrendingStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewstrendingstocks1"` [422] `Response422Getnewstrendingstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewstrendingstocksGetNewsTrendingStocks"` [422] `Response422GetnewstrendingstocksGetNewsTrendingStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsTrendingStocksRequest` (6):
 
@@ -452,20 +452,20 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `to` | `query` | `To` | no | — |
 | `limit` | `query` | `number` | no | `20` |
 | `offset` | `query` | `number` | no | `0` |
-| `type` | `query` | `Type11` | no | — |
+| `type` | `query` | `TypeGetNewsTrendingStocksAnyOf` | no | — |
 | `source` | `query` | `Source` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `From` | `fromSchema` | `src/models/unions/from.ts` |
 | `To` | `toSchema` | `src/models/unions/to.ts` |
-| `Type11` | `type11Schema` | `src/models/unions/type11.ts` |
+| `TypeGetNewsTrendingStocksAnyOf` | `typeGetNewsTrendingStocksAnyOfSchema` | `src/models/unions/type-get-news-trending-stocks-any-of.ts` |
 | `Source` | `sourceSchema` | `src/models/unions/source.ts` |
 | `NewsTrendingStock` | `newsTrendingStockSchema` | `src/models/news-trending-stock.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewstrendingstocks1` | `response422Getnewstrendingstocks1Schema` | `src/models/unions/response422-getnewstrendingstocks1.ts` |
+| `Response422GetnewstrendingstocksGetNewsTrendingStocks` | `response422GetnewstrendingstocksGetNewsTrendingStocksSchema` | `src/models/unions/response422-getnewstrendingstocks-get-news-trending-stocks.ts` |
 
 ### getNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApi
 
@@ -476,7 +476,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsTrendingStock[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getnewstrendingstocks1"` [422] `Response422Getnewstrendingstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetnewstrendingstocksGetNewsTrendingStocks"` [422] `Response422GetnewstrendingstocksGetNewsTrendingStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` (7):
 
@@ -487,17 +487,17 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `days` | `query` | `number` | no | — |
 | `limit` | `query` | `number` | no | `20` |
 | `offset` | `query` | `number` | no | `0` |
-| `type` | `query` | `Type1` | no | — |
+| `type` | `query` | `TypeGetNewsTrendingStocks` | no | — |
 | `source` | `query` | `string` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Type1` | `type1Schema` | `src/models/type1.ts` |
+| `TypeGetNewsTrendingStocks` | `typeGetNewsTrendingStocksSchema` | `src/models/type-get-news-trending-stocks.ts` |
 | `NewsTrendingStock` | `newsTrendingStockSchema` | `src/models/news-trending-stock.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getnewstrendingstocks1` | `response422Getnewstrendingstocks1Schema` | `src/models/unions/response422-getnewstrendingstocks1.ts` |
+| `Response422GetnewstrendingstocksGetNewsTrendingStocks` | `response422GetnewstrendingstocksGetNewsTrendingStocksSchema` | `src/models/unions/response422-getnewstrendingstocks-get-news-trending-stocks.ts` |
 
 ### searchNewsStocks
 
@@ -508,7 +508,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsSearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.SearchNewsStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchnewsstocks1"` [422] `Response422Searchnewsstocks1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchnewsstocksSearchNewsStocks"` [422] `Response422SearchnewsstocksSearchNewsStocks` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.SearchNewsStocksRequest` (2):
 
@@ -522,7 +522,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `NewsSearchResponse` | `newsSearchResponseSchema` | `src/models/news-search-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchnewsstocks1` | `response422Searchnewsstocks1Schema` | `src/models/unions/response422-searchnewsstocks1.ts` |
+| `Response422SearchnewsstocksSearchNewsStocks` | `response422SearchnewsstocksSearchNewsStocksSchema` | `src/models/unions/response422-searchnewsstocks-search-news-stocks.ts` |
 
 ### searchNewsStocks1
 
@@ -533,7 +533,7 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `NewsSearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `NewsStocks.SearchNewsStocks1Error` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchnewsstocks1"` [422] `Response422Searchnewsstocks1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchnewsstocksSearchNewsStocks"` [422] `Response422SearchnewsstocksSearchNewsStocks` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `NewsStocks.SearchNewsStocks1Request` (2):
 
@@ -547,5 +547,5 @@ Accessor: `client.newsStocks` · Source: `src/resources/news-stocks.ts` · 19 op
 | `NewsSearchResponse` | `newsSearchResponseSchema` | `src/models/news-search-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchnewsstocks1` | `response422Searchnewsstocks1Schema` | `src/models/unions/response422-searchnewsstocks1.ts` |
+| `Response422SearchnewsstocksSearchNewsStocks` | `response422SearchnewsstocksSearchNewsStocksSchema` | `src/models/unions/response422-searchnewsstocks-search-news-stocks.ts` |
 

@@ -1,14 +1,22 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend2Schema, type Trend2 } from "./trend2.js";
-import { bearishPct1InternalSchema, bearishPct1Schema, type BearishPct1 } from "./unions/bearish-pct1.js";
-import { bullishPct1InternalSchema, bullishPct1Schema, type BullishPct1 } from "./unions/bullish-pct1.js";
+import { trendVariantOqwhuqSchema, type TrendVariantOqwhuq } from "./trend-variant-oqwhuq.js";
+import {
+  bearishPctXTrendingSectorInternalSchema,
+  bearishPctXTrendingSectorSchema,
+  type BearishPctXTrendingSector,
+} from "./unions/bearish-pct-xtrending-sector.js";
+import {
+  bullishPctXTrendingSectorInternalSchema,
+  bullishPctXTrendingSectorSchema,
+  type BullishPctXTrendingSector,
+} from "./unions/bullish-pct-xtrending-sector.js";
 import { buzzScoreInternalSchema, buzzScoreSchema, type BuzzScore } from "./unions/buzz-score.js";
 import {
-  sentimentScore5InternalSchema,
-  sentimentScore5Schema,
-  type SentimentScore5,
-} from "./unions/sentiment-score5.js";
+  sentimentScoreXTrendingSectorInternalSchema,
+  sentimentScoreXTrendingSectorSchema,
+  type SentimentScoreXTrendingSector,
+} from "./unions/sentiment-score-xtrending-sector.js";
 import { totalUpvotesSchema, type TotalUpvotes } from "./unions/total-upvotes.js";
 
 /** Trending country with aggregated buzz metrics from X/Twitter. */
@@ -20,7 +28,7 @@ export type XTrendingCountry = {
    * author breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend: Trend2;
+  trend: TrendVariantOqwhuq;
   /** Total tweet mentions */
   mentions: number;
   /** Number of unique tickers mentioned */
@@ -28,11 +36,11 @@ export type XTrendingCountry = {
   /** Exact distinct author breadth across the selected UTC period */
   uniqueAuthors: number;
   /** Weighted average sentiment (-1 bearish to +1 bullish) */
-  sentimentScore?: SentimentScore5;
+  sentimentScore?: SentimentScoreXTrendingSector;
   /** Percentage of bullish mentions */
-  bullishPct?: BullishPct1;
+  bullishPct?: BullishPctXTrendingSector;
   /** Percentage of bearish mentions */
-  bearishPct?: BearishPct1;
+  bearishPct?: BearishPctXTrendingSector;
   /** Total likes across all mentions */
   totalUpvotes?: TotalUpvotes;
   /**
@@ -53,13 +61,13 @@ export type XTrendingCountry = {
 
 const xTrendingCountryProperties: s.Shape<XTrendingCountry> = {
   buzzScore: buzzScoreInternalSchema,
-  trend: trend2Schema,
+  trend: trendVariantOqwhuqSchema,
   mentions: s.int(),
   uniqueTickers: s.int(),
   uniqueAuthors: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore5InternalSchema)),
-  bullishPct: s.optional(s.lazy(() => bullishPct1InternalSchema)),
-  bearishPct: s.optional(s.lazy(() => bearishPct1InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXTrendingSectorInternalSchema)),
+  bullishPct: s.optional(s.lazy(() => bullishPctXTrendingSectorInternalSchema)),
+  bearishPct: s.optional(s.lazy(() => bearishPctXTrendingSectorInternalSchema)),
   totalUpvotes: s.optional(s.lazy(() => totalUpvotesSchema)),
   trendHistory: s.array(s.float64()),
   topTickers: s.array(s.string()),
@@ -87,9 +95,9 @@ export const xTrendingCountrySchema: Schema<XTrendingCountry> = s.lazySchema(() 
     {
       ...xTrendingCountryProperties,
       buzzScore: buzzScoreSchema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore5Schema)),
-      bullishPct: s.optional(s.lazy(() => bullishPct1Schema)),
-      bearishPct: s.optional(s.lazy(() => bearishPct1Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXTrendingSectorSchema)),
+      bullishPct: s.optional(s.lazy(() => bullishPctXTrendingSectorSchema)),
+      bearishPct: s.optional(s.lazy(() => bearishPctXTrendingSectorSchema)),
       topTickers: s.array(s.string()).check(s.maxLength(5)),
     },
     { additionalProperties: s.json() },

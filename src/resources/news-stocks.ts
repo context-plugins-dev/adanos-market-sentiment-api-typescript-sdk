@@ -36,47 +36,53 @@ import {
   stockExplanationResponseSchema,
   type StockExplanationResponse,
 } from "../models/stock-explanation-response.js";
-import { type1Schema, type Type1 } from "../models/type1.js";
+import {
+  typeGetNewsTrendingStocksSchema,
+  type TypeGetNewsTrendingStocks,
+} from "../models/type-get-news-trending-stocks.js";
 import { fromSchema, type From } from "../models/unions/from.js";
 import {
-  response422Comparenewsstocks1Schema,
-  type Response422Comparenewsstocks1,
-} from "../models/unions/response422-comparenewsstocks1.js";
+  response422ComparenewsstocksCompareNewsStocksSchema,
+  type Response422ComparenewsstocksCompareNewsStocks,
+} from "../models/unions/response422-comparenewsstocks-compare-news-stocks.js";
 import {
-  response422Getnewsmarketsentiment1Schema,
-  type Response422Getnewsmarketsentiment1,
-} from "../models/unions/response422-getnewsmarketsentiment1.js";
+  response422GetnewsmarketsentimentGetNewsMarketSentimentSchema,
+  type Response422GetnewsmarketsentimentGetNewsMarketSentiment,
+} from "../models/unions/response422-getnewsmarketsentiment-get-news-market-sentiment.js";
 import {
-  response422Getnewsstockexplanation1Schema,
-  type Response422Getnewsstockexplanation1,
-} from "../models/unions/response422-getnewsstockexplanation1.js";
+  response422GetnewsstockexplanationGetNewsStockExplanationSchema,
+  type Response422GetnewsstockexplanationGetNewsStockExplanation,
+} from "../models/unions/response422-getnewsstockexplanation-get-news-stock-explanation.js";
 import {
-  response422Getnewsstockmentions1Schema,
-  type Response422Getnewsstockmentions1,
-} from "../models/unions/response422-getnewsstockmentions1.js";
+  response422GetnewsstockmentionsGetNewsStockMentionsSchema,
+  type Response422GetnewsstockmentionsGetNewsStockMentions,
+} from "../models/unions/response422-getnewsstockmentions-get-news-stock-mentions.js";
 import {
-  response422Getnewsstocksentiment1Schema,
-  type Response422Getnewsstocksentiment1,
-} from "../models/unions/response422-getnewsstocksentiment1.js";
+  response422GetnewsstocksentimentGetNewsStockSentimentSchema,
+  type Response422GetnewsstocksentimentGetNewsStockSentiment,
+} from "../models/unions/response422-getnewsstocksentiment-get-news-stock-sentiment.js";
 import {
-  response422Getnewstrendingcountries1Schema,
-  type Response422Getnewstrendingcountries1,
-} from "../models/unions/response422-getnewstrendingcountries1.js";
+  response422GetnewstrendingcountriesGetNewsTrendingCountriesSchema,
+  type Response422GetnewstrendingcountriesGetNewsTrendingCountries,
+} from "../models/unions/response422-getnewstrendingcountries-get-news-trending-countries.js";
 import {
-  response422Getnewstrendingsectors1Schema,
-  type Response422Getnewstrendingsectors1,
-} from "../models/unions/response422-getnewstrendingsectors1.js";
+  response422GetnewstrendingsectorsGetNewsTrendingSectorsSchema,
+  type Response422GetnewstrendingsectorsGetNewsTrendingSectors,
+} from "../models/unions/response422-getnewstrendingsectors-get-news-trending-sectors.js";
 import {
-  response422Getnewstrendingstocks1Schema,
-  type Response422Getnewstrendingstocks1,
-} from "../models/unions/response422-getnewstrendingstocks1.js";
+  response422GetnewstrendingstocksGetNewsTrendingStocksSchema,
+  type Response422GetnewstrendingstocksGetNewsTrendingStocks,
+} from "../models/unions/response422-getnewstrendingstocks-get-news-trending-stocks.js";
 import {
-  response422Searchnewsstocks1Schema,
-  type Response422Searchnewsstocks1,
-} from "../models/unions/response422-searchnewsstocks1.js";
+  response422SearchnewsstocksSearchNewsStocksSchema,
+  type Response422SearchnewsstocksSearchNewsStocks,
+} from "../models/unions/response422-searchnewsstocks-search-news-stocks.js";
 import { sourceSchema, type Source } from "../models/unions/source.js";
 import { toSchema, type To } from "../models/unions/to.js";
-import { type11Schema, type Type11 } from "../models/unions/type11.js";
+import {
+  typeGetNewsTrendingStocksAnyOfSchema,
+  type TypeGetNewsTrendingStocksAnyOf,
+} from "../models/unions/type-get-news-trending-stocks-any-of.js";
 import {
   unsupportedAssetErrorSchema,
   type UnsupportedAssetError,
@@ -968,7 +974,11 @@ export class NewsStocks {
           { name: "to", value: request.to, schema: s.optional(s.lazy(() => toSchema)) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
-          { name: "type", value: request.type, schema: s.optional(s.lazy(() => type11Schema)) },
+          {
+            name: "type",
+            value: request.type,
+            schema: s.optional(s.lazy(() => typeGetNewsTrendingStocksAnyOfSchema)),
+          },
           { name: "source", value: request.source, schema: s.optional(s.lazy(() => sourceSchema)) },
         ],
         headers: [],
@@ -1031,7 +1041,11 @@ export class NewsStocks {
           { name: "days", value: request.days, schema: s.optional(s.int()) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
-          { name: "type", value: request.type, schema: s.optional(s.lazy(() => type1Schema)) },
+          {
+            name: "type",
+            value: request.type,
+            schema: s.optional(s.lazy(() => typeGetNewsTrendingStocksSchema)),
+          },
           { name: "source", value: request.source, schema: s.optional(s.string()) },
         ],
         headers: [],
@@ -1165,7 +1179,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Comparenewsstocks1", Response422Comparenewsstocks1>
+      | Declared<
+          "response422ComparenewsstocksCompareNewsStocks",
+          Response422ComparenewsstocksCompareNewsStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -1177,8 +1194,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Comparenewsstocks1",
-        decode: { kind: "json", schema: response422Comparenewsstocks1Schema },
+        kind: "response422ComparenewsstocksCompareNewsStocks",
+        decode: { kind: "json", schema: response422ComparenewsstocksCompareNewsStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1217,7 +1234,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Comparenewsstocks1", Response422Comparenewsstocks1>
+      | Declared<
+          "response422ComparenewsstocksCompareNewsStocks",
+          Response422ComparenewsstocksCompareNewsStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -1234,8 +1254,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Comparenewsstocks1",
-          decode: { kind: "json", schema: response422Comparenewsstocks1Schema },
+          kind: "response422ComparenewsstocksCompareNewsStocks",
+          decode: { kind: "json", schema: response422ComparenewsstocksCompareNewsStocksSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1255,7 +1275,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsmarketsentiment1", Response422Getnewsmarketsentiment1>
+      | Declared<
+          "response422GetnewsmarketsentimentGetNewsMarketSentiment",
+          Response422GetnewsmarketsentimentGetNewsMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -1266,8 +1289,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewsmarketsentiment1",
-        decode: { kind: "json", schema: response422Getnewsmarketsentiment1Schema },
+        kind: "response422GetnewsmarketsentimentGetNewsMarketSentiment",
+        decode: { kind: "json", schema: response422GetnewsmarketsentimentGetNewsMarketSentimentSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1302,7 +1325,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsmarketsentiment1", Response422Getnewsmarketsentiment1>
+      | Declared<
+          "response422GetnewsmarketsentimentGetNewsMarketSentiment",
+          Response422GetnewsmarketsentimentGetNewsMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -1318,8 +1344,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getnewsmarketsentiment1",
-          decode: { kind: "json", schema: response422Getnewsmarketsentiment1Schema },
+          kind: "response422GetnewsmarketsentimentGetNewsMarketSentiment",
+          decode: { kind: "json", schema: response422GetnewsmarketsentimentGetNewsMarketSentimentSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1377,7 +1403,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsstockexplanation1", Response422Getnewsstockexplanation1>
+      | Declared<
+          "response422GetnewsstockexplanationGetNewsStockExplanation",
+          Response422GetnewsstockexplanationGetNewsStockExplanation
+        >
       | Declared<"error503", unknown>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
@@ -1389,8 +1418,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewsstockexplanation1",
-        decode: { kind: "json", schema: response422Getnewsstockexplanation1Schema },
+        kind: "response422GetnewsstockexplanationGetNewsStockExplanation",
+        decode: { kind: "json", schema: response422GetnewsstockexplanationGetNewsStockExplanationSchema },
       },
       { on: 503, kind: "error503", decode: { kind: "json", schema: s.unknown() } },
       { on: 504, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1421,7 +1450,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsstockexplanation1", Response422Getnewsstockexplanation1>
+      | Declared<
+          "response422GetnewsstockexplanationGetNewsStockExplanation",
+          Response422GetnewsstockexplanationGetNewsStockExplanation
+        >
       | Declared<"error503", unknown>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
@@ -1433,8 +1465,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewsstockexplanation1",
-        decode: { kind: "json", schema: response422Getnewsstockexplanation1Schema },
+        kind: "response422GetnewsstockexplanationGetNewsStockExplanation",
+        decode: { kind: "json", schema: response422GetnewsstockexplanationGetNewsStockExplanationSchema },
       },
       { on: 503, kind: "error503", decode: { kind: "json", schema: s.unknown() } },
       { on: 504, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1486,7 +1518,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsstockmentions1", Response422Getnewsstockmentions1>
+      | Declared<
+          "response422GetnewsstockmentionsGetNewsStockMentions",
+          Response422GetnewsstockmentionsGetNewsStockMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -1498,8 +1533,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewsstockmentions1",
-        decode: { kind: "json", schema: response422Getnewsstockmentions1Schema },
+        kind: "response422GetnewsstockmentionsGetNewsStockMentions",
+        decode: { kind: "json", schema: response422GetnewsstockmentionsGetNewsStockMentionsSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1554,7 +1589,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsstockmentions1", Response422Getnewsstockmentions1>
+      | Declared<
+          "response422GetnewsstockmentionsGetNewsStockMentions",
+          Response422GetnewsstockmentionsGetNewsStockMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -1570,8 +1608,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getnewsstockmentions1",
-          decode: { kind: "json", schema: response422Getnewsstockmentions1Schema },
+          kind: "response422GetnewsstockmentionsGetNewsStockMentions",
+          decode: { kind: "json", schema: response422GetnewsstockmentionsGetNewsStockMentionsSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1616,7 +1654,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsstocksentiment1", Response422Getnewsstocksentiment1>
+      | Declared<
+          "response422GetnewsstocksentimentGetNewsStockSentiment",
+          Response422GetnewsstocksentimentGetNewsStockSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -1628,8 +1669,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewsstocksentiment1",
-        decode: { kind: "json", schema: response422Getnewsstocksentiment1Schema },
+        kind: "response422GetnewsstocksentimentGetNewsStockSentiment",
+        decode: { kind: "json", schema: response422GetnewsstocksentimentGetNewsStockSentimentSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1678,7 +1719,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewsstocksentiment1", Response422Getnewsstocksentiment1>
+      | Declared<
+          "response422GetnewsstocksentimentGetNewsStockSentiment",
+          Response422GetnewsstocksentimentGetNewsStockSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -1695,8 +1739,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getnewsstocksentiment1",
-          decode: { kind: "json", schema: response422Getnewsstocksentiment1Schema },
+          kind: "response422GetnewsstocksentimentGetNewsStockSentiment",
+          decode: { kind: "json", schema: response422GetnewsstocksentimentGetNewsStockSentimentSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1737,7 +1781,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewstrendingcountries1", Response422Getnewstrendingcountries1>
+      | Declared<
+          "response422GetnewstrendingcountriesGetNewsTrendingCountries",
+          Response422GetnewstrendingcountriesGetNewsTrendingCountries
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1749,8 +1796,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewstrendingcountries1",
-        decode: { kind: "json", schema: response422Getnewstrendingcountries1Schema },
+        kind: "response422GetnewstrendingcountriesGetNewsTrendingCountries",
+        decode: { kind: "json", schema: response422GetnewstrendingcountriesGetNewsTrendingCountriesSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1795,7 +1842,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewstrendingcountries1", Response422Getnewstrendingcountries1>
+      | Declared<
+          "response422GetnewstrendingcountriesGetNewsTrendingCountries",
+          Response422GetnewstrendingcountriesGetNewsTrendingCountries
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1812,8 +1862,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getnewstrendingcountries1",
-          decode: { kind: "json", schema: response422Getnewstrendingcountries1Schema },
+          kind: "response422GetnewstrendingcountriesGetNewsTrendingCountries",
+          decode: { kind: "json", schema: response422GetnewstrendingcountriesGetNewsTrendingCountriesSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1849,7 +1899,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewstrendingsectors1", Response422Getnewstrendingsectors1>
+      | Declared<
+          "response422GetnewstrendingsectorsGetNewsTrendingSectors",
+          Response422GetnewstrendingsectorsGetNewsTrendingSectors
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1861,8 +1914,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewstrendingsectors1",
-        decode: { kind: "json", schema: response422Getnewstrendingsectors1Schema },
+        kind: "response422GetnewstrendingsectorsGetNewsTrendingSectors",
+        decode: { kind: "json", schema: response422GetnewstrendingsectorsGetNewsTrendingSectorsSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1907,7 +1960,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewstrendingsectors1", Response422Getnewstrendingsectors1>
+      | Declared<
+          "response422GetnewstrendingsectorsGetNewsTrendingSectors",
+          Response422GetnewstrendingsectorsGetNewsTrendingSectors
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1924,8 +1980,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getnewstrendingsectors1",
-          decode: { kind: "json", schema: response422Getnewstrendingsectors1Schema },
+          kind: "response422GetnewstrendingsectorsGetNewsTrendingSectors",
+          decode: { kind: "json", schema: response422GetnewstrendingsectorsGetNewsTrendingSectorsSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1943,7 +1999,7 @@ export namespace NewsStocks {
     /** Number of items to skip for pagination @default 0 */
     offset?: number;
     /** Filter by asset type. Omit or use 'all' for all assets. */
-    type?: Type11;
+    type?: TypeGetNewsTrendingStocksAnyOf;
     /** Optional source filter (strict canonical source id or known alias) */
     source?: Source;
   };
@@ -1954,7 +2010,7 @@ export namespace NewsStocks {
       to: s.optional(s.lazy(() => toSchema)),
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       offset: s.defaulted(s.int().check(s.gte(0)), 0),
-      type: s.optional(s.lazy(() => type11Schema)),
+      type: s.optional(s.lazy(() => typeGetNewsTrendingStocksAnyOfSchema)),
       source: s.optional(s.lazy(() => sourceSchema)),
     }),
   );
@@ -1964,7 +2020,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewstrendingstocks1", Response422Getnewstrendingstocks1>
+      | Declared<
+          "response422GetnewstrendingstocksGetNewsTrendingStocks",
+          Response422GetnewstrendingstocksGetNewsTrendingStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1976,8 +2035,8 @@ export namespace NewsStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getnewstrendingstocks1",
-        decode: { kind: "json", schema: response422Getnewstrendingstocks1Schema },
+        kind: "response422GetnewstrendingstocksGetNewsTrendingStocks",
+        decode: { kind: "json", schema: response422GetnewstrendingstocksGetNewsTrendingStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -2002,7 +2061,7 @@ export namespace NewsStocks {
     /** Number of items to skip for pagination @default 0 */
     offset?: number;
     /** Filter by asset type. Omit or use 'all' for all assets. */
-    type?: Type1;
+    type?: TypeGetNewsTrendingStocks;
     /** Optional source filter (strict canonical source id or known alias) */
     source?: string;
   };
@@ -2015,7 +2074,7 @@ export namespace NewsStocks {
         days: s.optional(s.int().check(s.gte(1), s.lte(365))),
         limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
         offset: s.defaulted(s.int().check(s.gte(0)), 0),
-        type: s.optional(s.lazy(() => type1Schema)),
+        type: s.optional(s.lazy(() => typeGetNewsTrendingStocksSchema)),
         source: s.optional(s.string()),
       }),
     );
@@ -2025,7 +2084,10 @@ export namespace NewsStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getnewstrendingstocks1", Response422Getnewstrendingstocks1>
+      | Declared<
+          "response422GetnewstrendingstocksGetNewsTrendingStocks",
+          Response422GetnewstrendingstocksGetNewsTrendingStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -2042,8 +2104,8 @@ export namespace NewsStocks {
         { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
         {
           on: 422,
-          kind: "response422Getnewstrendingstocks1",
-          decode: { kind: "json", schema: response422Getnewstrendingstocks1Schema },
+          kind: "response422GetnewstrendingstocksGetNewsTrendingStocks",
+          decode: { kind: "json", schema: response422GetnewstrendingstocksGetNewsTrendingStocksSchema },
         },
         { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
         { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -2071,7 +2133,7 @@ export namespace NewsStocks {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchnewsstocks1", Response422Searchnewsstocks1>
+      | Declared<"response422SearchnewsstocksSearchNewsStocks", Response422SearchnewsstocksSearchNewsStocks>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchNewsStocksError> = [
@@ -2081,8 +2143,8 @@ export namespace NewsStocks {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchnewsstocks1",
-        decode: { kind: "json", schema: response422Searchnewsstocks1Schema },
+        kind: "response422SearchnewsstocksSearchNewsStocks",
+        decode: { kind: "json", schema: response422SearchnewsstocksSearchNewsStocksSchema },
       },
     ];
   }
@@ -2107,7 +2169,7 @@ export namespace NewsStocks {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchnewsstocks1", Response422Searchnewsstocks1>
+      | Declared<"response422SearchnewsstocksSearchNewsStocks", Response422SearchnewsstocksSearchNewsStocks>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchNewsStocks1Error> = [
@@ -2117,8 +2179,8 @@ export namespace NewsStocks {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchnewsstocks1",
-        decode: { kind: "json", schema: response422Searchnewsstocks1Schema },
+        kind: "response422SearchnewsstocksSearchNewsStocks",
+        decode: { kind: "json", schema: response422SearchnewsstocksSearchNewsStocksSchema },
       },
     ];
   }

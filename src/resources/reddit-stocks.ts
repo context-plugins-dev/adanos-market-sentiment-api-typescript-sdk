@@ -31,43 +31,46 @@ import { trendingSectorInternalSchema, type TrendingSector } from "../models/tre
 import { trendingStockInternalSchema, type TrendingStock } from "../models/trending-stock.js";
 import { fromSchema, type From } from "../models/unions/from.js";
 import {
-  response422Comparestocks1Schema,
-  type Response422Comparestocks1,
-} from "../models/unions/response422-comparestocks1.js";
+  response422ComparestocksCompareStocksSchema,
+  type Response422ComparestocksCompareStocks,
+} from "../models/unions/response422-comparestocks-compare-stocks.js";
 import {
-  response422Getredditmarketsentiment1Schema,
-  type Response422Getredditmarketsentiment1,
-} from "../models/unions/response422-getredditmarketsentiment1.js";
+  response422GetredditmarketsentimentGetRedditMarketSentimentSchema,
+  type Response422GetredditmarketsentimentGetRedditMarketSentiment,
+} from "../models/unions/response422-getredditmarketsentiment-get-reddit-market-sentiment.js";
 import {
-  response422Getstockexplanation1Schema,
-  type Response422Getstockexplanation1,
-} from "../models/unions/response422-getstockexplanation1.js";
+  response422GetstockexplanationGetStockExplanationSchema,
+  type Response422GetstockexplanationGetStockExplanation,
+} from "../models/unions/response422-getstockexplanation-get-stock-explanation.js";
 import {
-  response422Getstockrawmentions1Schema,
-  type Response422Getstockrawmentions1,
-} from "../models/unions/response422-getstockrawmentions1.js";
+  response422GetstockrawmentionsGetStockRawMentionsSchema,
+  type Response422GetstockrawmentionsGetStockRawMentions,
+} from "../models/unions/response422-getstockrawmentions-get-stock-raw-mentions.js";
 import {
-  response422Getstocksentiment1Schema,
-  type Response422Getstocksentiment1,
-} from "../models/unions/response422-getstocksentiment1.js";
+  response422GetstocksentimentGetStockSentimentSchema,
+  type Response422GetstocksentimentGetStockSentiment,
+} from "../models/unions/response422-getstocksentiment-get-stock-sentiment.js";
 import {
-  response422Gettrendingcountries1Schema,
-  type Response422Gettrendingcountries1,
-} from "../models/unions/response422-gettrendingcountries1.js";
+  response422GettrendingcountriesGetTrendingCountriesSchema,
+  type Response422GettrendingcountriesGetTrendingCountries,
+} from "../models/unions/response422-gettrendingcountries-get-trending-countries.js";
 import {
-  response422Gettrendingsectors1Schema,
-  type Response422Gettrendingsectors1,
-} from "../models/unions/response422-gettrendingsectors1.js";
+  response422GettrendingsectorsGetTrendingSectorsSchema,
+  type Response422GettrendingsectorsGetTrendingSectors,
+} from "../models/unions/response422-gettrendingsectors-get-trending-sectors.js";
 import {
-  response422Gettrendingstocks1Schema,
-  type Response422Gettrendingstocks1,
-} from "../models/unions/response422-gettrendingstocks1.js";
+  response422GettrendingstocksGetTrendingStocksSchema,
+  type Response422GettrendingstocksGetTrendingStocks,
+} from "../models/unions/response422-gettrendingstocks-get-trending-stocks.js";
 import {
-  response422Searchstocks1Schema,
-  type Response422Searchstocks1,
-} from "../models/unions/response422-searchstocks1.js";
+  response422SearchstocksSearchStocksSchema,
+  type Response422SearchstocksSearchStocks,
+} from "../models/unions/response422-searchstocks-search-stocks.js";
 import { toSchema, type To } from "../models/unions/to.js";
-import { type11Schema, type Type11 } from "../models/unions/type11.js";
+import {
+  typeGetTrendingStocksSchema,
+  type TypeGetTrendingStocks,
+} from "../models/unions/type-get-trending-stocks.js";
 import {
   unsupportedAssetErrorSchema,
   type UnsupportedAssetError,
@@ -575,7 +578,11 @@ export class RedditStocks {
           { name: "to", value: request.to, schema: s.optional(s.lazy(() => toSchema)) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "offset", value: request.offset, schema: s.defaulted(s.int(), 0) },
-          { name: "type", value: request.type, schema: s.optional(s.lazy(() => type11Schema)) },
+          {
+            name: "type",
+            value: request.type,
+            schema: s.optional(s.lazy(() => typeGetTrendingStocksSchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -650,7 +657,7 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Comparestocks1", Response422Comparestocks1>
+      | Declared<"response422ComparestocksCompareStocks", Response422ComparestocksCompareStocks>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"compareLimitError", CompareLimitError>
@@ -662,8 +669,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Comparestocks1",
-        decode: { kind: "json", schema: response422Comparestocks1Schema },
+        kind: "response422ComparestocksCompareStocks",
+        decode: { kind: "json", schema: response422ComparestocksCompareStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -683,7 +690,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getredditmarketsentiment1", Response422Getredditmarketsentiment1>
+      | Declared<
+          "response422GetredditmarketsentimentGetRedditMarketSentiment",
+          Response422GetredditmarketsentimentGetRedditMarketSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -694,8 +704,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getredditmarketsentiment1",
-        decode: { kind: "json", schema: response422Getredditmarketsentiment1Schema },
+        kind: "response422GetredditmarketsentimentGetRedditMarketSentiment",
+        decode: { kind: "json", schema: response422GetredditmarketsentimentGetRedditMarketSentimentSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -740,7 +750,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getstockexplanation1", Response422Getstockexplanation1>
+      | Declared<
+          "response422GetstockexplanationGetStockExplanation",
+          Response422GetstockexplanationGetStockExplanation
+        >
       | Declared<"error503", unknown>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
@@ -752,8 +765,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getstockexplanation1",
-        decode: { kind: "json", schema: response422Getstockexplanation1Schema },
+        kind: "response422GetstockexplanationGetStockExplanation",
+        decode: { kind: "json", schema: response422GetstockexplanationGetStockExplanationSchema },
       },
       { on: 503, kind: "error503", decode: { kind: "json", schema: s.unknown() } },
       { on: 504, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
@@ -802,7 +815,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getstockrawmentions1", Response422Getstockrawmentions1>
+      | Declared<
+          "response422GetstockrawmentionsGetStockRawMentions",
+          Response422GetstockrawmentionsGetStockRawMentions
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Undeclared;
@@ -813,8 +829,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getstockrawmentions1",
-        decode: { kind: "json", schema: response422Getstockrawmentions1Schema },
+        kind: "response422GetstockrawmentionsGetStockRawMentions",
+        decode: { kind: "json", schema: response422GetstockrawmentionsGetStockRawMentionsSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -849,7 +865,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Getstocksentiment1", Response422Getstocksentiment1>
+      | Declared<
+          "response422GetstocksentimentGetStockSentiment",
+          Response422GetstocksentimentGetStockSentiment
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"unsupportedAssetError", UnsupportedAssetError>
@@ -861,8 +880,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Getstocksentiment1",
-        decode: { kind: "json", schema: response422Getstocksentiment1Schema },
+        kind: "response422GetstocksentimentGetStockSentiment",
+        decode: { kind: "json", schema: response422GetstocksentimentGetStockSentimentSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -899,7 +918,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Gettrendingcountries1", Response422Gettrendingcountries1>
+      | Declared<
+          "response422GettrendingcountriesGetTrendingCountries",
+          Response422GettrendingcountriesGetTrendingCountries
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -911,8 +933,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Gettrendingcountries1",
-        decode: { kind: "json", schema: response422Gettrendingcountries1Schema },
+        kind: "response422GettrendingcountriesGetTrendingCountries",
+        decode: { kind: "json", schema: response422GettrendingcountriesGetTrendingCountriesSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -945,7 +967,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Gettrendingsectors1", Response422Gettrendingsectors1>
+      | Declared<
+          "response422GettrendingsectorsGetTrendingSectors",
+          Response422GettrendingsectorsGetTrendingSectors
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -957,8 +982,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Gettrendingsectors1",
-        decode: { kind: "json", schema: response422Gettrendingsectors1Schema },
+        kind: "response422GettrendingsectorsGetTrendingSectors",
+        decode: { kind: "json", schema: response422GettrendingsectorsGetTrendingSectorsSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -976,7 +1001,7 @@ export namespace RedditStocks {
     /** Number of items to skip for pagination @default 0 */
     offset?: number;
     /** Filter by asset type. Omit or use 'all' for all assets. */
-    type?: Type11;
+    type?: TypeGetTrendingStocks;
   };
 
   export const getTrendingStocksRequestSchema: Schema<GetTrendingStocksRequest> = s.lazySchema(() =>
@@ -985,7 +1010,7 @@ export namespace RedditStocks {
       to: s.optional(s.lazy(() => toSchema)),
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       offset: s.defaulted(s.int().check(s.gte(0)), 0),
-      type: s.optional(s.lazy(() => type11Schema)),
+      type: s.optional(s.lazy(() => typeGetTrendingStocksSchema)),
     }),
   );
 
@@ -994,7 +1019,10 @@ export namespace RedditStocks {
       | Declared<"errorResponse", ErrorResponse>
       | Declared<"historicalLimitError", HistoricalLimitError>
       | Declared<"rateLimitError", RateLimitError>
-      | Declared<"response422Gettrendingstocks1", Response422Gettrendingstocks1>
+      | Declared<
+          "response422GettrendingstocksGetTrendingStocks",
+          Response422GettrendingstocksGetTrendingStocks
+        >
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
       | Declared<"error404", unknown>
@@ -1006,8 +1034,8 @@ export namespace RedditStocks {
       { on: 429, kind: "rateLimitError", decode: { kind: "json", schema: rateLimitErrorSchema } },
       {
         on: 422,
-        kind: "response422Gettrendingstocks1",
-        decode: { kind: "json", schema: response422Gettrendingstocks1Schema },
+        kind: "response422GettrendingstocksGetTrendingStocks",
+        decode: { kind: "json", schema: response422GettrendingstocksGetTrendingStocksSchema },
       },
       { on: 503, kind: "errorResponse2", decode: { kind: "json", schema: errorResponseSchema } },
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
@@ -1035,7 +1063,7 @@ export namespace RedditStocks {
       | Declared<"rateLimitError", RateLimitError>
       | Declared<"errorResponse2", ErrorResponse>
       | Declared<"errorResponse3", ErrorResponse>
-      | Declared<"response422Searchstocks1", Response422Searchstocks1>
+      | Declared<"response422SearchstocksSearchStocks", Response422SearchstocksSearchStocks>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SearchStocksError> = [
@@ -1045,8 +1073,8 @@ export namespace RedditStocks {
       { on: 504, kind: "errorResponse3", decode: { kind: "json", schema: errorResponseSchema } },
       {
         on: 422,
-        kind: "response422Searchstocks1",
-        decode: { kind: "json", schema: response422Searchstocks1Schema },
+        kind: "response422SearchstocksSearchStocks",
+        decode: { kind: "json", schema: response422SearchstocksSearchStocksSchema },
       },
     ];
   }

@@ -8,10 +8,10 @@ import {
   type SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi,
 } from "./unions/sentiment-label-adanos-market-sentiment-api-documentation-news-stocks-api.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  sentimentScoreXRawMentionItemInternalSchema,
+  sentimentScoreXRawMentionItemSchema,
+  type SentimentScoreXRawMentionItem,
+} from "./unions/sentiment-score-xraw-mention-item.js";
 import { viewsInternalSchema, viewsSchema, type Views } from "./unions/views.js";
 
 /** Raw tweet mention row for one stock ticker. */
@@ -35,7 +35,7 @@ export type XRawMentionItem = {
   /** Parent tweet identifier for replies */
   parentTweetId?: ParentTweetId;
   /** Sentiment score (-1 to +1) */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScoreXRawMentionItem;
   /** Sentiment label (positive/negative/neutral) */
   sentimentLabel?: SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi;
   /** Properties the service sent or accepts beyond those declared. */
@@ -52,7 +52,7 @@ const xRawMentionItemProperties: s.Shape<XRawMentionItem> = {
   views: s.optional(s.lazy(() => viewsInternalSchema)),
   isReply: s.boolean(),
   parentTweetId: s.optional(s.lazy(() => parentTweetIdSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXRawMentionItemInternalSchema)),
   sentimentLabel: s.optional(
     s.lazy(() => sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema),
   ),
@@ -80,7 +80,7 @@ export const xRawMentionItemSchema: Schema<XRawMentionItem> = s.lazySchema(() =>
       likes: s.int().check(s.gte(0)),
       retweets: s.int().check(s.gte(0)),
       views: s.optional(s.lazy(() => viewsSchema)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXRawMentionItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

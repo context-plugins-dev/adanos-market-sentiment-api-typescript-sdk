@@ -1,21 +1,15 @@
 import type { ClientOptions } from "./client-options.js";
 import type { ServerBase, UrlTemplate } from "./core/api-request.js";
-import { ConfigurationError } from "./core/errors.js";
 import { resolveBaseUrl } from "./core/url.js";
 import * as s from "./core/validation/index.js";
-
-export const ServerEnvironment = {
-  Production: "production",
-  Environment2: "environment2",
-} as const;
-export type ServerEnvironment = (typeof ServerEnvironment)[keyof typeof ServerEnvironment];
 
 export type Servers = {
   default: (subPath: string) => UrlTemplate;
   defaultAdanosMarketSentimentApiDocumentationHealthCheckApi: (subPath: string) => UrlTemplate;
+  secondary: (subPath: string) => UrlTemplate;
 };
 
-const productionSchemas = {
+const serverSchemas = {
   default: {
     baseUrl: s.of(s.defaulted(s.string(), "https://{defaultHost}")),
     defaultHost: s.of(s.defaulted(s.string(), "www.example.com")),
@@ -23,16 +17,7 @@ const productionSchemas = {
   defaultAdanosMarketSentimentApiDocumentationHealthCheckApi: {
     baseUrl: s.of(s.defaulted(s.string(), "https://api.adanos.com")),
   },
-};
-
-const environment2Schemas = {
-  default: {
-    baseUrl: s.of(s.defaulted(s.string(), "https://{defaultHost}")),
-    defaultHost: s.of(s.defaulted(s.string(), "www.example.com")),
-  },
-  defaultAdanosMarketSentimentApiDocumentationHealthCheckApi: {
-    baseUrl: s.of(s.defaulted(s.string(), "https://api.adanos.org")),
-  },
+  secondary: { baseUrl: s.of(s.defaulted(s.string(), "https://api.adanos.org")) },
 };
 
 export function buildServers(options: ClientOptions): Servers {
@@ -41,6 +26,7 @@ export function buildServers(options: ClientOptions): Servers {
     defaultAdanosMarketSentimentApiDocumentationHealthCheckApi: resolveBaseUrl(
       defaultAdanosMarketSentimentApiDocumentationHealthCheckApiServer(options),
     ),
+    secondary: resolveBaseUrl(secondaryServer(options)),
   };
   return {
     default: (subPath) => ({ baseUrl: base.default, subPath }),
@@ -48,60 +34,29 @@ export function buildServers(options: ClientOptions): Servers {
       baseUrl: base.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi,
       subPath,
     }),
+    secondary: (subPath) => ({ baseUrl: base.secondary, subPath }),
   };
 }
 
 function defaultServer(options: ClientOptions): ServerBase {
-  const environment = options.serverEnvironment;
-  switch (environment) {
-    case ServerEnvironment.Production:
-    case undefined:
-      return {
-        baseUrl: productionSchemas.default.baseUrl.decode(options.serverOptions?.default?.baseUrl),
-        variables: {
-          defaultHost: productionSchemas.default.defaultHost.decode(
-            options.serverOptions?.default?.defaultHost,
-          ),
-        },
-      };
-    case ServerEnvironment.Environment2:
-      return {
-        baseUrl: environment2Schemas.default.baseUrl.decode(options.serverOptions?.default?.baseUrl),
-        variables: {
-          defaultHost: environment2Schemas.default.defaultHost.decode(
-            options.serverOptions?.default?.defaultHost,
-          ),
-        },
-      };
-    default:
-      unknownEnvironment(environment);
-  }
+  return {
+    baseUrl: serverSchemas.default.baseUrl.decode(options.serverOptions?.default?.baseUrl),
+    variables: {
+      defaultHost: serverSchemas.default.defaultHost.decode(options.serverOptions?.default?.defaultHost),
+    },
+  };
 }
 
 function defaultAdanosMarketSentimentApiDocumentationHealthCheckApiServer(
   options: ClientOptions,
 ): ServerBase {
-  const environment = options.serverEnvironment;
-  switch (environment) {
-    case ServerEnvironment.Production:
-    case undefined:
-      return {
-        baseUrl: productionSchemas.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi.baseUrl.decode(
-          options.serverOptions?.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi?.baseUrl,
-        ),
-      };
-    case ServerEnvironment.Environment2:
-      return {
-        baseUrl:
-          environment2Schemas.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi.baseUrl.decode(
-            options.serverOptions?.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi?.baseUrl,
-          ),
-      };
-    default:
-      unknownEnvironment(environment);
-  }
+  return {
+    baseUrl: serverSchemas.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi.baseUrl.decode(
+      options.serverOptions?.defaultAdanosMarketSentimentApiDocumentationHealthCheckApi?.baseUrl,
+    ),
+  };
 }
 
-function unknownEnvironment(environment: never): never {
-  throw new ConfigurationError(`Unknown server environment: ${String(environment)}`);
+function secondaryServer(options: ClientOptions): ServerBase {
+  return { baseUrl: serverSchemas.secondary.baseUrl.decode(options.serverOptions?.secondary?.baseUrl) };
 }

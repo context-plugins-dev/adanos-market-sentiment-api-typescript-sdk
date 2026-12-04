@@ -1,0 +1,12 @@
+import * as s from "../../core/validation/index.js";
+import type { Schema } from "../../core/validation/schema.js";
+import { trendSchema, type Trend } from "../trend.js";
+
+/**
+ * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, likes and
+ * author breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is today).
+ */
+export type TrendXStockDetailResponse = Trend;
+
+export const trendXStockDetailResponseSchema: Schema<TrendXStockDetailResponse> =
+  s.of<TrendXStockDetailResponse>(s.union([s.lazy(() => trendSchema)]));

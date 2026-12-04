@@ -1,30 +1,34 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend3Schema, type Trend3 } from "./trend3.js";
-import { buzzScore7InternalSchema, buzzScore7Schema, type BuzzScore7 } from "./unions/buzz-score7.js";
+import { trendVariantRntajfSchema, type TrendVariantRntajf } from "./trend-variant-rntajf.js";
 import {
-  sentimentScore7InternalSchema,
-  sentimentScore7Schema,
-  type SentimentScore7,
-} from "./unions/sentiment-score7.js";
+  buzzScorePolymarketTrendingCountryInternalSchema,
+  buzzScorePolymarketTrendingCountrySchema,
+  type BuzzScorePolymarketTrendingCountry,
+} from "./unions/buzz-score-polymarket-trending-country.js";
 import {
-  uniqueTraders3InternalSchema,
-  uniqueTraders3Schema,
-  type UniqueTraders3,
-} from "./unions/unique-traders3.js";
+  sentimentScorePolymarketTrendingCountryInternalSchema,
+  sentimentScorePolymarketTrendingCountrySchema,
+  type SentimentScorePolymarketTrendingCountry,
+} from "./unions/sentiment-score-polymarket-trending-country.js";
+import {
+  uniqueTradersPolymarketTrendingCountryInternalSchema,
+  uniqueTradersPolymarketTrendingCountrySchema,
+  type UniqueTradersPolymarketTrendingCountry,
+} from "./unions/unique-traders-polymarket-trending-country.js";
 
 /** Trending sector on Polymarket. */
 export type PolymarketTrendingSector = {
   /**
    * Aggregated activity/flow buzz score using trades, volume, breadth, liquidity and participation
    */
-  buzzScore: BuzzScore7;
+  buzzScore: BuzzScorePolymarketTrendingCountry;
   /**
    * Flow momentum over the current 3 UTC days vs previous 3 UTC days using trades, volume, market
    * breadth and liquidity; not price movement. For `from`/`to`, anchors at `to` (or now when `to`
    * is today).
    */
-  trend: Trend3;
+  trend: TrendVariantRntajf;
   /** Total trade count in period */
   tradeCount: number;
   /**
@@ -43,9 +47,9 @@ export type PolymarketTrendingSector = {
    * Exact distinct union of observed proxy and explicit maker wallet hashes for the dimension and
    * UTC window; null when retained wallet-level trades do not fully cover the window
    */
-  uniqueTraders?: UniqueTraders3;
+  uniqueTraders?: UniqueTradersPolymarketTrendingCountry;
   /** Weighted implied sentiment; null when no underlying trades exist in the selected period */
-  sentimentScore?: SentimentScore7;
+  sentimentScore?: SentimentScorePolymarketTrendingCountry;
   /** Outcome-aware bullish market percentage */
   bullishPct: number;
   /** Outcome-aware bearish market percentage */
@@ -70,14 +74,14 @@ export type PolymarketTrendingSector = {
 };
 
 const polymarketTrendingSectorProperties: s.Shape<PolymarketTrendingSector> = {
-  buzzScore: buzzScore7InternalSchema,
-  trend: trend3Schema,
+  buzzScore: buzzScorePolymarketTrendingCountryInternalSchema,
+  trend: trendVariantRntajfSchema,
   tradeCount: s.int(),
   marketCount: s.int(),
   currentMarketCount: s.int(),
   uniqueTickers: s.int(),
-  uniqueTraders: s.optional(s.lazy(() => uniqueTraders3InternalSchema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore7InternalSchema)),
+  uniqueTraders: s.optional(s.lazy(() => uniqueTradersPolymarketTrendingCountryInternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketTrendingCountryInternalSchema)),
   bullishPct: s.int(),
   bearishPct: s.int(),
   totalLiquidity: s.float64(),
@@ -107,13 +111,13 @@ export const polymarketTrendingSectorSchema: Schema<PolymarketTrendingSector> = 
   s.object<PolymarketTrendingSector>(
     {
       ...polymarketTrendingSectorProperties,
-      buzzScore: buzzScore7Schema,
+      buzzScore: buzzScorePolymarketTrendingCountrySchema,
       tradeCount: s.int().check(s.gte(0)),
       marketCount: s.int().check(s.gte(0)),
       currentMarketCount: s.int().check(s.gte(0)),
       uniqueTickers: s.int().check(s.gte(0)),
-      uniqueTraders: s.optional(s.lazy(() => uniqueTraders3Schema)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore7Schema)),
+      uniqueTraders: s.optional(s.lazy(() => uniqueTradersPolymarketTrendingCountrySchema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScorePolymarketTrendingCountrySchema)),
       bullishPct: s.int().check(s.gte(0), s.lte(100)),
       bearishPct: s.int().check(s.gte(0), s.lte(100)),
       totalLiquidity: s.float64().check(s.gte(0)),

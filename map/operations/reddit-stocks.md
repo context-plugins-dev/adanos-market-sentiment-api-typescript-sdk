@@ -15,7 +15,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `CompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.CompareStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Comparestocks1"` [422] `Response422Comparestocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422ComparestocksCompareStocks"` [422] `Response422ComparestocksCompareStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.CompareStocksRequest` (3):
 
@@ -33,7 +33,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Comparestocks1` | `response422Comparestocks1Schema` | `src/models/unions/response422-comparestocks1.ts` |
+| `Response422ComparestocksCompareStocks` | `response422ComparestocksCompareStocksSchema` | `src/models/unions/response422-comparestocks-compare-stocks.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### getRedditMarketSentiment
@@ -45,7 +45,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `RedditMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetRedditMarketSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getredditmarketsentiment1"` [422] `Response422Getredditmarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetredditmarketsentimentGetRedditMarketSentiment"` [422] `Response422GetredditmarketsentimentGetRedditMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetRedditMarketSentimentRequest` (2):
 
@@ -62,7 +62,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getredditmarketsentiment1` | `response422Getredditmarketsentiment1Schema` | `src/models/unions/response422-getredditmarketsentiment1.ts` |
+| `Response422GetredditmarketsentimentGetRedditMarketSentiment` | `response422GetredditmarketsentimentGetRedditMarketSentimentSchema` | `src/models/unions/response422-getredditmarketsentiment-get-reddit-market-sentiment.ts` |
 
 ### getStats
 
@@ -90,7 +90,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `StockExplanationResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetStockExplanationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getstockexplanation1"` [422] `Response422Getstockexplanation1` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetstockexplanationGetStockExplanation"` [422] `Response422GetstockexplanationGetStockExplanation` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetStockExplanationRequest` (1):
 
@@ -104,7 +104,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getstockexplanation1` | `response422Getstockexplanation1Schema` | `src/models/unions/response422-getstockexplanation1.ts` |
+| `Response422GetstockexplanationGetStockExplanation` | `response422GetstockexplanationGetStockExplanationSchema` | `src/models/unions/response422-getstockexplanation-get-stock-explanation.ts` |
 
 ### getStockRawMentions
 
@@ -115,7 +115,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `RedditRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetStockRawMentionsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getstockrawmentions1"` [422] `Response422Getstockrawmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetstockrawmentionsGetStockRawMentions"` [422] `Response422GetstockrawmentionsGetStockRawMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetStockRawMentionsRequest` (6):
 
@@ -136,7 +136,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getstockrawmentions1` | `response422Getstockrawmentions1Schema` | `src/models/unions/response422-getstockrawmentions1.ts` |
+| `Response422GetstockrawmentionsGetStockRawMentions` | `response422GetstockrawmentionsGetStockRawMentionsSchema` | `src/models/unions/response422-getstockrawmentions-get-stock-raw-mentions.ts` |
 
 ### getStockSentiment
 
@@ -147,7 +147,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `StockSentiment`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetStockSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getstocksentiment1"` [422] `Response422Getstocksentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetstocksentimentGetStockSentiment"` [422] `Response422GetstocksentimentGetStockSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetStockSentimentRequest` (3):
 
@@ -165,7 +165,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getstocksentiment1` | `response422Getstocksentiment1Schema` | `src/models/unions/response422-getstocksentiment1.ts` |
+| `Response422GetstocksentimentGetStockSentiment` | `response422GetstocksentimentGetStockSentimentSchema` | `src/models/unions/response422-getstocksentiment-get-stock-sentiment.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getTrendingCountries
@@ -177,7 +177,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TrendingCountry[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetTrendingCountriesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Gettrendingcountries1"` [422] `Response422Gettrendingcountries1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GettrendingcountriesGetTrendingCountries"` [422] `Response422GettrendingcountriesGetTrendingCountries` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetTrendingCountriesRequest` (4):
 
@@ -196,7 +196,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Gettrendingcountries1` | `response422Gettrendingcountries1Schema` | `src/models/unions/response422-gettrendingcountries1.ts` |
+| `Response422GettrendingcountriesGetTrendingCountries` | `response422GettrendingcountriesGetTrendingCountriesSchema` | `src/models/unions/response422-gettrendingcountries-get-trending-countries.ts` |
 
 ### getTrendingSectors
 
@@ -207,7 +207,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TrendingSector[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetTrendingSectorsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Gettrendingsectors1"` [422] `Response422Gettrendingsectors1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GettrendingsectorsGetTrendingSectors"` [422] `Response422GettrendingsectorsGetTrendingSectors` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetTrendingSectorsRequest` (4):
 
@@ -226,7 +226,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Gettrendingsectors1` | `response422Gettrendingsectors1Schema` | `src/models/unions/response422-gettrendingsectors1.ts` |
+| `Response422GettrendingsectorsGetTrendingSectors` | `response422GettrendingsectorsGetTrendingSectorsSchema` | `src/models/unions/response422-gettrendingsectors-get-trending-sectors.ts` |
 
 ### getTrendingStocks
 
@@ -237,7 +237,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `TrendingStock[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.GetTrendingStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Gettrendingstocks1"` [422] `Response422Gettrendingstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GettrendingstocksGetTrendingStocks"` [422] `Response422GettrendingstocksGetTrendingStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"error404"` [404] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.GetTrendingStocksRequest` (5):
 
@@ -247,18 +247,18 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `to` | `query` | `To` | no | — |
 | `limit` | `query` | `number` | no | `20` |
 | `offset` | `query` | `number` | no | `0` |
-| `type` | `query` | `Type11` | no | — |
+| `type` | `query` | `TypeGetTrendingStocks` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `From` | `fromSchema` | `src/models/unions/from.ts` |
 | `To` | `toSchema` | `src/models/unions/to.ts` |
-| `Type11` | `type11Schema` | `src/models/unions/type11.ts` |
+| `TypeGetTrendingStocks` | `typeGetTrendingStocksSchema` | `src/models/unions/type-get-trending-stocks.ts` |
 | `TrendingStock` | `trendingStockSchema` | `src/models/trending-stock.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Gettrendingstocks1` | `response422Gettrendingstocks1Schema` | `src/models/unions/response422-gettrendingstocks1.ts` |
+| `Response422GettrendingstocksGetTrendingStocks` | `response422GettrendingstocksGetTrendingStocksSchema` | `src/models/unions/response422-gettrendingstocks-get-trending-stocks.ts` |
 
 ### searchStocks
 
@@ -269,7 +269,7 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `SearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `RedditStocks.SearchStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchstocks1"` [422] `Response422Searchstocks1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchstocksSearchStocks"` [422] `Response422SearchstocksSearchStocks` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `RedditStocks.SearchStocksRequest` (2):
 
@@ -283,5 +283,5 @@ Accessor: `client.redditStocks` · Source: `src/resources/reddit-stocks.ts` · 1
 | `SearchResponse` | `searchResponseSchema` | `src/models/search-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchstocks1` | `response422Searchstocks1Schema` | `src/models/unions/response422-searchstocks1.ts` |
+| `Response422SearchstocksSearchStocks` | `response422SearchstocksSearchStocksSchema` | `src/models/unions/response422-searchstocks-search-stocks.ts` |
 

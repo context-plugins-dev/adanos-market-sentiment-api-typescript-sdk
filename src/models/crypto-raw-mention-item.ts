@@ -4,14 +4,14 @@ import { authorSchema, type Author } from "./unions/author.js";
 import { commentIdSchema, type CommentId } from "./unions/comment-id.js";
 import { postIdSchema, type PostId } from "./unions/post-id.js";
 import {
-  sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema,
-  type SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi,
-} from "./unions/sentiment-label-adanos-market-sentiment-api-documentation-news-stocks-api.js";
+  sentimentLabelCryptoRawMentionItemSchema,
+  type SentimentLabelCryptoRawMentionItem,
+} from "./unions/sentiment-label-crypto-raw-mention-item.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  sentimentScoreCryptoRawMentionItemInternalSchema,
+  sentimentScoreCryptoRawMentionItemSchema,
+  type SentimentScoreCryptoRawMentionItem,
+} from "./unions/sentiment-score-crypto-raw-mention-item.js";
 import { subredditSchema, type Subreddit } from "./unions/subreddit.js";
 
 /** Raw Reddit crypto mention row for one symbol. */
@@ -31,9 +31,9 @@ export type CryptoRawMentionItem = {
   /** Reddit score (upvotes) for this mention row */
   upvotes: number;
   /** Sentiment score (-1 to +1) */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScoreCryptoRawMentionItem;
   /** Sentiment label (positive/negative/neutral) */
-  sentimentLabel?: SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi;
+  sentimentLabel?: SentimentLabelCryptoRawMentionItem;
   /** Whether symbol context was inherited from the parent thread instead of directly mentioned */
   isInherited: boolean;
   /** Properties the service sent or accepts beyond those declared. */
@@ -48,10 +48,8 @@ const cryptoRawMentionItemProperties: s.Shape<CryptoRawMentionItem> = {
   textSnippet: s.string(),
   createdUtc: s.dateTime(),
   upvotes: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
-  sentimentLabel: s.optional(
-    s.lazy(() => sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema),
-  ),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoRawMentionItemInternalSchema)),
+  sentimentLabel: s.optional(s.lazy(() => sentimentLabelCryptoRawMentionItemSchema)),
   isInherited: s.boolean(),
   _keysMap: {
     postId: "post_id",
@@ -71,7 +69,7 @@ export const cryptoRawMentionItemSchema: Schema<CryptoRawMentionItem> = s.lazySc
   s.object<CryptoRawMentionItem>(
     {
       ...cryptoRawMentionItemProperties,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoRawMentionItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

@@ -1,36 +1,43 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore2InternalSchema, buzzScore2Schema, type BuzzScore2 } from "./unions/buzz-score2.js";
 import {
-  sentimentScore2InternalSchema,
-  sentimentScore2Schema,
-  type SentimentScore2,
-} from "./unions/sentiment-score2.js";
-import { trend11Schema, type Trend11 } from "./unions/trend11.js";
+  buzzScoreXSearchSummaryInternalSchema,
+  buzzScoreXSearchSummarySchema,
+  type BuzzScoreXSearchSummary,
+} from "./unions/buzz-score-xsearch-summary.js";
+import {
+  sentimentScoreXSearchSummaryInternalSchema,
+  sentimentScoreXSearchSummarySchema,
+  type SentimentScoreXSearchSummary,
+} from "./unions/sentiment-score-xsearch-summary.js";
+import {
+  trendXStockDetailResponseSchema,
+  type TrendXStockDetailResponse,
+} from "./unions/trend-xstock-detail-response.js";
 
 /** Compact last-7-days summary attached to X search results. */
 export type XSearchSummary = {
   /** Tweet mentions in the last 7 UTC calendar days */
   mentions: number;
   /** Buzz score over the last 7 UTC calendar days */
-  buzzScore: BuzzScore2;
+  buzzScore: BuzzScoreXSearchSummary;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, likes and
    * author breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend?: Trend11;
+  trend?: TrendXStockDetailResponse;
   /** Average sentiment score over the last 7 UTC calendar days */
-  sentimentScore?: SentimentScore2;
+  sentimentScore?: SentimentScoreXSearchSummary;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const xSearchSummaryProperties: s.Shape<XSearchSummary> = {
   mentions: s.int(),
-  buzzScore: buzzScore2InternalSchema,
-  trend: s.optional(s.lazy(() => trend11Schema)),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore2InternalSchema)),
+  buzzScore: buzzScoreXSearchSummaryInternalSchema,
+  trend: s.optional(s.lazy(() => trendXStockDetailResponseSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXSearchSummaryInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",
     sentimentScore: "sentiment_score",
@@ -47,8 +54,8 @@ export const xSearchSummarySchema: Schema<XSearchSummary> = s.lazySchema(() =>
     {
       ...xSearchSummaryProperties,
       mentions: s.int().check(s.gte(0)),
-      buzzScore: buzzScore2Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore2Schema)),
+      buzzScore: buzzScoreXSearchSummarySchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXSearchSummarySchema)),
     },
     { additionalProperties: s.json() },
   ),

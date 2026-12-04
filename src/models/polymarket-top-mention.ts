@@ -1,11 +1,33 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { marketStatus1Schema, type MarketStatus1 } from "./market-status1.js";
-import { buzzScore3InternalSchema, buzzScore3Schema, type BuzzScore3 } from "./unions/buzz-score3.js";
-import { endDate1Schema, type EndDate1 } from "./unions/end-date1.js";
-import { noPrice1InternalSchema, noPrice1Schema, type NoPrice1 } from "./unions/no-price1.js";
-import { tradeCount1InternalSchema, tradeCount1Schema, type TradeCount1 } from "./unions/trade-count1.js";
-import { yesPrice1InternalSchema, yesPrice1Schema, type YesPrice1 } from "./unions/yes-price1.js";
+import {
+  marketStatusPolymarketTopMentionSchema,
+  type MarketStatusPolymarketTopMention,
+} from "./market-status-polymarket-top-mention.js";
+import {
+  buzzScorePolymarketTopMentionInternalSchema,
+  buzzScorePolymarketTopMentionSchema,
+  type BuzzScorePolymarketTopMention,
+} from "./unions/buzz-score-polymarket-top-mention.js";
+import {
+  endDatePolymarketTopMentionSchema,
+  type EndDatePolymarketTopMention,
+} from "./unions/end-date-polymarket-top-mention.js";
+import {
+  noPricePolymarketTopMentionInternalSchema,
+  noPricePolymarketTopMentionSchema,
+  type NoPricePolymarketTopMention,
+} from "./unions/no-price-polymarket-top-mention.js";
+import {
+  tradeCountPolymarketTopMentionInternalSchema,
+  tradeCountPolymarketTopMentionSchema,
+  type TradeCountPolymarketTopMention,
+} from "./unions/trade-count-polymarket-top-mention.js";
+import {
+  yesPricePolymarketTopMentionInternalSchema,
+  yesPricePolymarketTopMentionSchema,
+  type YesPricePolymarketTopMention,
+} from "./unions/yes-price-polymarket-top-mention.js";
 
 /** Top Polymarket market for a ticker with current open/closed state. */
 export type PolymarketTopMention = {
@@ -16,7 +38,7 @@ export type PolymarketTopMention = {
   /** Derived market type */
   marketType: string;
   /** UTC-day trade count from the selected in-period snapshot */
-  tradeCount?: TradeCount1;
+  tradeCount?: TradeCountPolymarketTopMention;
   /**
    * Outcome-aware market price sentiment for the selected in-period snapshot; prefers orderbook
    * midpoint when available, falls back to YES/NO price and returns neutral 0.0 when direction is
@@ -24,17 +46,17 @@ export type PolymarketTopMention = {
    */
   sentimentScore: number;
   /** Market-level activity buzz score for this selected in-period snapshot */
-  buzzScore?: BuzzScore3;
+  buzzScore?: BuzzScorePolymarketTopMention;
   /** YES price from the selected in-period snapshot; not necessarily live */
-  yesPrice?: YesPrice1;
+  yesPrice?: YesPricePolymarketTopMention;
   /** NO price from the selected in-period snapshot; not necessarily live */
-  noPrice?: NoPrice1;
+  noPrice?: NoPricePolymarketTopMention;
   /** Selected in-period snapshot liquidity in USD; not necessarily live */
   liquidity: number;
   /** Selected in-period snapshot rolling 24h volume in USD; not necessarily live */
   volume24H: number;
   /** Market end date (ISO) */
-  endDate?: EndDate1;
+  endDate?: EndDatePolymarketTopMention;
   /**
    * Whether the representative market state is open; snapshot-backed rows use current state,
    * historical daily examples use stored representative state
@@ -44,7 +66,7 @@ export type PolymarketTopMention = {
    * Compact market status for this representative item; snapshot-backed rows use current state,
    * historical daily examples use stored representative state
    */
-  marketStatus: MarketStatus1;
+  marketStatus: MarketStatusPolymarketTopMention;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -53,16 +75,16 @@ const polymarketTopMentionProperties: s.Shape<PolymarketTopMention> = {
   conditionId: s.string(),
   question: s.string(),
   marketType: s.string(),
-  tradeCount: s.optional(s.lazy(() => tradeCount1InternalSchema)),
+  tradeCount: s.optional(s.lazy(() => tradeCountPolymarketTopMentionInternalSchema)),
   sentimentScore: s.float64(),
-  buzzScore: s.optional(s.lazy(() => buzzScore3InternalSchema)),
-  yesPrice: s.optional(s.lazy(() => yesPrice1InternalSchema)),
-  noPrice: s.optional(s.lazy(() => noPrice1InternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScorePolymarketTopMentionInternalSchema)),
+  yesPrice: s.optional(s.lazy(() => yesPricePolymarketTopMentionInternalSchema)),
+  noPrice: s.optional(s.lazy(() => noPricePolymarketTopMentionInternalSchema)),
   liquidity: s.float64(),
   volume24H: s.float64(),
-  endDate: s.optional(s.lazy(() => endDate1Schema)),
+  endDate: s.optional(s.lazy(() => endDatePolymarketTopMentionSchema)),
   active: s.boolean(),
-  marketStatus: marketStatus1Schema,
+  marketStatus: marketStatusPolymarketTopMentionSchema,
   _keysMap: {
     conditionId: "condition_id",
     marketType: "market_type",
@@ -84,11 +106,11 @@ export const polymarketTopMentionSchema: Schema<PolymarketTopMention> = s.lazySc
   s.object<PolymarketTopMention>(
     {
       ...polymarketTopMentionProperties,
-      tradeCount: s.optional(s.lazy(() => tradeCount1Schema)),
+      tradeCount: s.optional(s.lazy(() => tradeCountPolymarketTopMentionSchema)),
       sentimentScore: s.float64().check(s.gte(-1), s.lte(1)),
-      buzzScore: s.optional(s.lazy(() => buzzScore3Schema)),
-      yesPrice: s.optional(s.lazy(() => yesPrice1Schema)),
-      noPrice: s.optional(s.lazy(() => noPrice1Schema)),
+      buzzScore: s.optional(s.lazy(() => buzzScorePolymarketTopMentionSchema)),
+      yesPrice: s.optional(s.lazy(() => yesPricePolymarketTopMentionSchema)),
+      noPrice: s.optional(s.lazy(() => noPricePolymarketTopMentionSchema)),
       liquidity: s.float64().check(s.gte(0)),
       volume24H: s.float64().check(s.gte(0)),
     },

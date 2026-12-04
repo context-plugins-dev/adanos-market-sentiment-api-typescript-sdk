@@ -15,7 +15,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XCompareResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.CompareXStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Comparexstocks1"` [422] `Response422Comparexstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422ComparexstocksCompareXStocks"` [422] `Response422ComparexstocksCompareXStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"compareLimitError"` [400] `CompareLimitError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.CompareXStocksRequest` (3):
 
@@ -33,7 +33,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Comparexstocks1` | `response422Comparexstocks1Schema` | `src/models/unions/response422-comparexstocks1.ts` |
+| `Response422ComparexstocksCompareXStocks` | `response422ComparexstocksCompareXStocksSchema` | `src/models/unions/response422-comparexstocks-compare-xstocks.ts` |
 | `CompareLimitError` | `compareLimitErrorSchema` | `src/models/compare-limit-error.ts` |
 
 ### getXMarketSentiment
@@ -45,7 +45,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XMarketSentimentResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXMarketSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxmarketsentiment1"` [422] `Response422Getxmarketsentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxmarketsentimentGetXMarketSentiment"` [422] `Response422GetxmarketsentimentGetXMarketSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXMarketSentimentRequest` (2):
 
@@ -62,7 +62,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxmarketsentiment1` | `response422Getxmarketsentiment1Schema` | `src/models/unions/response422-getxmarketsentiment1.ts` |
+| `Response422GetxmarketsentimentGetXMarketSentiment` | `response422GetxmarketsentimentGetXMarketSentimentSchema` | `src/models/unions/response422-getxmarketsentiment-get-xmarket-sentiment.ts` |
 
 ### getXStats
 
@@ -90,7 +90,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `StockExplanationResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXStockExplanationError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxstockexplanation1"` [422] `Response422Getxstockexplanation1` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxstockexplanationGetXStockExplanation"` [422] `Response422GetxstockexplanationGetXStockExplanation` · `"error503"` [503] `unknown` · `"errorResponse2"` [504] `ErrorResponse` · `"errorResponse3"` [404] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXStockExplanationRequest` (1):
 
@@ -104,7 +104,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxstockexplanation1` | `response422Getxstockexplanation1Schema` | `src/models/unions/response422-getxstockexplanation1.ts` |
+| `Response422GetxstockexplanationGetXStockExplanation` | `response422GetxstockexplanationGetXStockExplanationSchema` | `src/models/unions/response422-getxstockexplanation-get-xstock-explanation.ts` |
 
 ### getXStockRawMentions
 
@@ -115,7 +115,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XRawMentionsResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXStockRawMentionsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxstockrawmentions1"` [422] `Response422Getxstockrawmentions1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxstockrawmentionsGetXStockRawMentions"` [422] `Response422GetxstockrawmentionsGetXStockRawMentions` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXStockRawMentionsRequest` (5):
 
@@ -135,7 +135,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxstockrawmentions1` | `response422Getxstockrawmentions1Schema` | `src/models/unions/response422-getxstockrawmentions1.ts` |
+| `Response422GetxstockrawmentionsGetXStockRawMentions` | `response422GetxstockrawmentionsGetXStockRawMentionsSchema` | `src/models/unions/response422-getxstockrawmentions-get-xstock-raw-mentions.ts` |
 
 ### getXStockSentiment
 
@@ -146,7 +146,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XStockDetailResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXStockSentimentError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxstocksentiment1"` [422] `Response422Getxstocksentiment1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxstocksentimentGetXStockSentiment"` [422] `Response422GetxstocksentimentGetXStockSentiment` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"unsupportedAssetError"` [404] `UnsupportedAssetError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXStockSentimentRequest` (3):
 
@@ -164,7 +164,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxstocksentiment1` | `response422Getxstocksentiment1Schema` | `src/models/unions/response422-getxstocksentiment1.ts` |
+| `Response422GetxstocksentimentGetXStockSentiment` | `response422GetxstocksentimentGetXStockSentimentSchema` | `src/models/unions/response422-getxstocksentiment-get-xstock-sentiment.ts` |
 | `UnsupportedAssetError` | `unsupportedAssetErrorSchema` | `src/models/unsupported-asset-error.ts` |
 
 ### getXTrendingCountries
@@ -176,7 +176,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XTrendingCountry[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXTrendingCountriesError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxtrendingcountries1"` [422] `Response422Getxtrendingcountries1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxtrendingcountriesGetXTrendingCountries"` [422] `Response422GetxtrendingcountriesGetXTrendingCountries` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXTrendingCountriesRequest` (4):
 
@@ -195,7 +195,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxtrendingcountries1` | `response422Getxtrendingcountries1Schema` | `src/models/unions/response422-getxtrendingcountries1.ts` |
+| `Response422GetxtrendingcountriesGetXTrendingCountries` | `response422GetxtrendingcountriesGetXTrendingCountriesSchema` | `src/models/unions/response422-getxtrendingcountries-get-xtrending-countries.ts` |
 
 ### getXTrendingSectors
 
@@ -206,7 +206,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XTrendingSector[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXTrendingSectorsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxtrendingsectors1"` [422] `Response422Getxtrendingsectors1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxtrendingsectorsGetXTrendingSectors"` [422] `Response422GetxtrendingsectorsGetXTrendingSectors` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXTrendingSectorsRequest` (4):
 
@@ -225,7 +225,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxtrendingsectors1` | `response422Getxtrendingsectors1Schema` | `src/models/unions/response422-getxtrendingsectors1.ts` |
+| `Response422GetxtrendingsectorsGetXTrendingSectors` | `response422GetxtrendingsectorsGetXTrendingSectorsSchema` | `src/models/unions/response422-getxtrendingsectors-get-xtrending-sectors.ts` |
 
 ### getXTrendingStocks
 
@@ -236,7 +236,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XTrendingStock[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.GetXTrendingStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422Getxtrendingstocks1"` [422] `Response422Getxtrendingstocks1` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"historicalLimitError"` [403] `HistoricalLimitError` · `"rateLimitError"` [429] `RateLimitError` · `"response422GetxtrendingstocksGetXTrendingStocks"` [422] `Response422GetxtrendingstocksGetXTrendingStocks` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.GetXTrendingStocksRequest` (5):
 
@@ -246,18 +246,18 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `to` | `query` | `To` | no | — |
 | `limit` | `query` | `number` | no | `20` |
 | `offset` | `query` | `number` | no | `0` |
-| `type` | `query` | `Type11` | no | — |
+| `type` | `query` | `TypeGetXTrendingStocks` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `From` | `fromSchema` | `src/models/unions/from.ts` |
 | `To` | `toSchema` | `src/models/unions/to.ts` |
-| `Type11` | `type11Schema` | `src/models/unions/type11.ts` |
+| `TypeGetXTrendingStocks` | `typeGetXTrendingStocksSchema` | `src/models/unions/type-get-xtrending-stocks.ts` |
 | `XTrendingStock` | `xTrendingStockSchema` | `src/models/xtrending-stock.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `HistoricalLimitError` | `historicalLimitErrorSchema` | `src/models/historical-limit-error.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Getxtrendingstocks1` | `response422Getxtrendingstocks1Schema` | `src/models/unions/response422-getxtrendingstocks1.ts` |
+| `Response422GetxtrendingstocksGetXTrendingStocks` | `response422GetxtrendingstocksGetXTrendingStocksSchema` | `src/models/unions/response422-getxtrendingstocks-get-xtrending-stocks.ts` |
 
 ### searchXStocks
 
@@ -268,7 +268,7 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `XSearchResponse`
 - **Error**: `AdanosMarketSentimentApiError` with `kind: "api"`, an instance of `XTwitterStocks.SearchXStocksError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422Searchxstocks1"` [422] `Response422Searchxstocks1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"errorResponse"` [401] `ErrorResponse` · `"rateLimitError"` [429] `RateLimitError` · `"errorResponse2"` [503] `ErrorResponse` · `"errorResponse3"` [504] `ErrorResponse` · `"response422SearchxstocksSearchXStocks"` [422] `Response422SearchxstocksSearchXStocks` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `XTwitterStocks.SearchXStocksRequest` (2):
 
@@ -282,5 +282,5 @@ Accessor: `client.xTwitterStocks` · Source: `src/resources/xtwitter-stocks.ts` 
 | `XSearchResponse` | `xSearchResponseSchema` | `src/models/xsearch-response.ts` |
 | `ErrorResponse` | `errorResponseSchema` | `src/models/error-response.ts` |
 | `RateLimitError` | `rateLimitErrorSchema` | `src/models/rate-limit-error.ts` |
-| `Response422Searchxstocks1` | `response422Searchxstocks1Schema` | `src/models/unions/response422-searchxstocks1.ts` |
+| `Response422SearchxstocksSearchXStocks` | `response422SearchxstocksSearchXStocksSchema` | `src/models/unions/response422-searchxstocks-search-xstocks.ts` |
 

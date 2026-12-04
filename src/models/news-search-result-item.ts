@@ -1,14 +1,17 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  newsSearchSummary1InternalSchema,
-  newsSearchSummary1Schema,
-  type NewsSearchSummary1,
-} from "./news-search-summary1.js";
+  newsSearchSummaryNewsSearchResultItemInternalSchema,
+  newsSearchSummaryNewsSearchResultItemSchema,
+  type NewsSearchSummaryNewsSearchResultItem,
+} from "./news-search-summary-news-search-result-item.js";
 import { countrySchema, type Country } from "./unions/country.js";
 import { exchangeSchema, type Exchange } from "./unions/exchange.js";
 import { sectorSchema, type Sector } from "./unions/sector.js";
-import { type2Schema, type Type2 } from "./unions/type2.js";
+import {
+  typeNewsSearchResultItemSchema,
+  type TypeNewsSearchResultItem,
+} from "./unions/type-news-search-result-item.js";
 
 /** Individual news search result item. */
 export type NewsSearchResultItem = {
@@ -17,7 +20,7 @@ export type NewsSearchResultItem = {
   /** Company name */
   name: string;
   /** Asset type (Stock, ETF, etc.) */
-  type?: Type2;
+  type?: TypeNewsSearchResultItem;
   /** Stock exchange (NYSE, NASDAQ, etc.) */
   exchange?: Exchange;
   /** Industry sector */
@@ -30,7 +33,7 @@ export type NewsSearchResultItem = {
    */
   aliases?: string[];
   /** Last-7-days news summary for this asset */
-  summary: NewsSearchSummary1;
+  summary: NewsSearchSummaryNewsSearchResultItem;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -38,12 +41,12 @@ export type NewsSearchResultItem = {
 const newsSearchResultItemProperties: s.Shape<NewsSearchResultItem> = {
   ticker: s.string(),
   name: s.string(),
-  type: s.optional(s.lazy(() => type2Schema)),
+  type: s.optional(s.lazy(() => typeNewsSearchResultItemSchema)),
   exchange: s.optional(s.lazy(() => exchangeSchema)),
   sector: s.optional(s.lazy(() => sectorSchema)),
   country: s.optional(s.lazy(() => countrySchema)),
   aliases: s.optional(s.array(s.string())),
-  summary: newsSearchSummary1InternalSchema,
+  summary: newsSearchSummaryNewsSearchResultItemInternalSchema,
 };
 
 export const newsSearchResultItemInternalSchema: Schema<NewsSearchResultItem> =
@@ -53,7 +56,7 @@ export const newsSearchResultItemSchema: Schema<NewsSearchResultItem> = s.lazySc
   s.object<NewsSearchResultItem>(
     {
       ...newsSearchResultItemProperties,
-      summary: newsSearchSummary1Schema,
+      summary: newsSearchSummaryNewsSearchResultItemSchema,
     },
     { additionalProperties: s.json() },
   ),

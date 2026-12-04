@@ -1,15 +1,30 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { bearishPct1InternalSchema, bearishPct1Schema, type BearishPct1 } from "./unions/bearish-pct1.js";
-import { bullishPct1InternalSchema, bullishPct1Schema, type BullishPct1 } from "./unions/bullish-pct1.js";
-import { buzzScore4InternalSchema, buzzScore4Schema, type BuzzScore4 } from "./unions/buzz-score4.js";
+import {
+  bearishPctNewsCompareStockItemInternalSchema,
+  bearishPctNewsCompareStockItemSchema,
+  type BearishPctNewsCompareStockItem,
+} from "./unions/bearish-pct-news-compare-stock-item.js";
+import {
+  bullishPctNewsCompareStockItemInternalSchema,
+  bullishPctNewsCompareStockItemSchema,
+  type BullishPctNewsCompareStockItem,
+} from "./unions/bullish-pct-news-compare-stock-item.js";
+import {
+  buzzScoreNewsCompareStockItemInternalSchema,
+  buzzScoreNewsCompareStockItemSchema,
+  type BuzzScoreNewsCompareStockItem,
+} from "./unions/buzz-score-news-compare-stock-item.js";
 import { companyNameSchema, type CompanyName } from "./unions/company-name.js";
 import {
-  sentimentScore4InternalSchema,
-  sentimentScore4Schema,
-  type SentimentScore4,
-} from "./unions/sentiment-score4.js";
-import { trend21Schema, type Trend21 } from "./unions/trend21.js";
+  sentimentScoreNewsCompareStockItemInternalSchema,
+  sentimentScoreNewsCompareStockItemSchema,
+  type SentimentScoreNewsCompareStockItem,
+} from "./unions/sentiment-score-news-compare-stock-item.js";
+import {
+  trendNewsCompareStockItemSchema,
+  type TrendNewsCompareStockItem,
+} from "./unions/trend-news-compare-stock-item.js";
 
 /** Individual stock in news comparison. */
 export type NewsCompareStockItem = {
@@ -18,23 +33,23 @@ export type NewsCompareStockItem = {
   /** Company or fund name from resolved instrument metadata or the Legacy reference */
   companyName?: CompanyName;
   /** Buzz Score (0-100). Asymptotic scaling above 50. */
-  buzzScore: BuzzScore4;
+  buzzScore: BuzzScoreNewsCompareStockItem;
   /**
    * Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions/articles
    * and source breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today). Null when no qualifying news data exists.
    */
-  trend?: Trend21;
+  trend?: TrendNewsCompareStockItem;
   /** Total mentions in period */
   mentions: number;
   /** Number of distinct news sources with mentions in period */
   sourceCount: number;
   /** Average sentiment (-1 to +1, null if no mentions) */
-  sentimentScore?: SentimentScore4;
+  sentimentScore?: SentimentScoreNewsCompareStockItem;
   /** Percentage of bullish mentions */
-  bullishPct?: BullishPct1;
+  bullishPct?: BullishPctNewsCompareStockItem;
   /** Percentage of bearish mentions */
-  bearishPct?: BearishPct1;
+  bearishPct?: BearishPctNewsCompareStockItem;
   /**
    * Daily buzz scores (oldest→newest). Length follows the resolved period, with a minimum of 7
    * values when data exists. Empty when no qualifying data exists.
@@ -47,13 +62,13 @@ export type NewsCompareStockItem = {
 const newsCompareStockItemProperties: s.Shape<NewsCompareStockItem> = {
   ticker: s.string(),
   companyName: s.optional(s.lazy(() => companyNameSchema)),
-  buzzScore: buzzScore4InternalSchema,
-  trend: s.optional(s.lazy(() => trend21Schema)),
+  buzzScore: buzzScoreNewsCompareStockItemInternalSchema,
+  trend: s.optional(s.lazy(() => trendNewsCompareStockItemSchema)),
   mentions: s.int(),
   sourceCount: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore4InternalSchema)),
-  bullishPct: s.optional(s.lazy(() => bullishPct1InternalSchema)),
-  bearishPct: s.optional(s.lazy(() => bearishPct1InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsCompareStockItemInternalSchema)),
+  bullishPct: s.optional(s.lazy(() => bullishPctNewsCompareStockItemInternalSchema)),
+  bearishPct: s.optional(s.lazy(() => bearishPctNewsCompareStockItemInternalSchema)),
   trendHistory: s.optional(s.array(s.float64())),
   _keysMap: {
     companyName: "company_name",
@@ -73,10 +88,10 @@ export const newsCompareStockItemSchema: Schema<NewsCompareStockItem> = s.lazySc
   s.object<NewsCompareStockItem>(
     {
       ...newsCompareStockItemProperties,
-      buzzScore: buzzScore4Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore4Schema)),
-      bullishPct: s.optional(s.lazy(() => bullishPct1Schema)),
-      bearishPct: s.optional(s.lazy(() => bearishPct1Schema)),
+      buzzScore: buzzScoreNewsCompareStockItemSchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsCompareStockItemSchema)),
+      bullishPct: s.optional(s.lazy(() => bullishPctNewsCompareStockItemSchema)),
+      bearishPct: s.optional(s.lazy(() => bearishPctNewsCompareStockItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

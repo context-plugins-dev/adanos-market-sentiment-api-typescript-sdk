@@ -2,10 +2,10 @@ import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { moodSchema, type Mood } from "./mood.js";
 import {
-  polymarketPulseEvidence2InternalSchema,
-  polymarketPulseEvidence2Schema,
-  type PolymarketPulseEvidence2,
-} from "./polymarket-pulse-evidence2.js";
+  polymarketPulseEvidencePolymarketTickerPulseInternalSchema,
+  polymarketPulseEvidencePolymarketTickerPulseSchema,
+  type PolymarketPulseEvidencePolymarketTickerPulse,
+} from "./polymarket-pulse-evidence-polymarket-ticker-pulse.js";
 
 /** Compact interpretation layer for current ticker-level Polymarket data. */
 export type PolymarketTickerPulse = {
@@ -20,7 +20,7 @@ export type PolymarketTickerPulse = {
   /** Stable machine-readable data quality, freshness and tradability warnings */
   warnings?: string[];
   /** Compact non-duplicative quality summary for the pulse inputs */
-  evidence: PolymarketPulseEvidence2;
+  evidence: PolymarketPulseEvidencePolymarketTickerPulse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -31,7 +31,7 @@ const polymarketTickerPulseProperties: s.Shape<PolymarketTickerPulse> = {
   thinData: s.boolean(),
   why: s.array(s.string()),
   warnings: s.optional(s.array(s.string())),
-  evidence: polymarketPulseEvidence2InternalSchema,
+  evidence: polymarketPulseEvidencePolymarketTickerPulseInternalSchema,
   _keysMap: {
     thinData: "thin_data",
   },
@@ -46,7 +46,7 @@ export const polymarketTickerPulseSchema: Schema<PolymarketTickerPulse> = s.lazy
       ...polymarketTickerPulseProperties,
       confidence: s.float64().check(s.gte(0), s.lte(100)),
       why: s.array(s.string()).check(s.minLength(1), s.maxLength(4)),
-      evidence: polymarketPulseEvidence2Schema,
+      evidence: polymarketPulseEvidencePolymarketTickerPulseSchema,
     },
     { additionalProperties: s.json() },
   ),

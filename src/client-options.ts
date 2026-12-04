@@ -1,6 +1,5 @@
 import type { SecretProvider } from "./core/auth/credentials.js";
 import type { CoreClientOptions } from "./core/client-options.js";
-import { ServerEnvironment } from "./servers.js";
 
 export type ClientOptions = SdkClientOptions & CoreClientOptions;
 
@@ -18,34 +17,21 @@ type SdkClientOptions = ServerOptions & {
   readonly apiKeyAuth?: SecretProvider | undefined;
 };
 
-type ServerOptions =
-  | {
-      readonly serverEnvironment?: typeof ServerEnvironment.Production;
-      readonly serverOptions?: {
-        /** Production */
-        default?: {
-          baseUrl?: string;
-          /** @default "www.example.com" */
-          defaultHost?: string;
-        };
-        /** Production */
-        defaultAdanosMarketSentimentApiDocumentationHealthCheckApi?: {
-          baseUrl?: string;
-        };
-      };
-    }
-  | {
-      readonly serverEnvironment: typeof ServerEnvironment.Environment2;
-      readonly serverOptions?: {
-        /** Production */
-        default?: {
-          baseUrl?: string;
-          /** @default "www.example.com" */
-          defaultHost?: string;
-        };
-        /** Production */
-        defaultAdanosMarketSentimentApiDocumentationHealthCheckApi?: {
-          baseUrl?: string;
-        };
-      };
+type ServerOptions = {
+  readonly serverOptions?: {
+    /** Production */
+    default?: {
+      baseUrl?: string;
+      /** @default "www.example.com" */
+      defaultHost?: string;
     };
+    /** Production */
+    defaultAdanosMarketSentimentApiDocumentationHealthCheckApi?: {
+      baseUrl?: string;
+    };
+    /** Production */
+    secondary?: {
+      baseUrl?: string;
+    };
+  };
+};

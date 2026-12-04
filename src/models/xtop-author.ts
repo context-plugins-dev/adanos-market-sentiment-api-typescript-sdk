@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore3InternalSchema, buzzScore3Schema, type BuzzScore3 } from "./unions/buzz-score3.js";
 import {
-  sentimentScore4InternalSchema,
-  sentimentScore4Schema,
-  type SentimentScore4,
-} from "./unions/sentiment-score4.js";
+  buzzScoreXTopAuthorInternalSchema,
+  buzzScoreXTopAuthorSchema,
+  type BuzzScoreXTopAuthor,
+} from "./unions/buzz-score-xtop-author.js";
+import {
+  sentimentScoreXTopAuthorInternalSchema,
+  sentimentScoreXTopAuthorSchema,
+  type SentimentScoreXTopAuthor,
+} from "./unions/sentiment-score-xtop-author.js";
 
 /** X author contributor metrics for a stock detail response. */
 export type XTopAuthor = {
@@ -14,9 +18,9 @@ export type XTopAuthor = {
   /** Tweet mentions by this author in the selected period */
   mentions: number;
   /** Average sentiment score for this author's mentions in the selected period */
-  sentimentScore?: SentimentScore4;
+  sentimentScore?: SentimentScoreXTopAuthor;
   /** Contributor-level buzz score for this author in the selected period */
-  buzzScore?: BuzzScore3;
+  buzzScore?: BuzzScoreXTopAuthor;
   /**
    * Deprecated alias for mentions. Use mentions instead.
    *
@@ -30,8 +34,8 @@ export type XTopAuthor = {
 const xTopAuthorProperties: s.Shape<XTopAuthor> = {
   author: s.string(),
   mentions: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore4InternalSchema)),
-  buzzScore: s.optional(s.lazy(() => buzzScore3InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXTopAuthorInternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScoreXTopAuthorInternalSchema)),
   count: s.int(),
   _keysMap: {
     sentimentScore: "sentiment_score",
@@ -48,8 +52,8 @@ export const xTopAuthorSchema: Schema<XTopAuthor> = s.lazySchema(() =>
     {
       ...xTopAuthorProperties,
       mentions: s.int().check(s.gte(0)),
-      sentimentScore: s.optional(s.lazy(() => sentimentScore4Schema)),
-      buzzScore: s.optional(s.lazy(() => buzzScore3Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXTopAuthorSchema)),
+      buzzScore: s.optional(s.lazy(() => buzzScoreXTopAuthorSchema)),
       count: s.int().check(s.gte(0)),
     },
     { additionalProperties: s.json() },

@@ -2,12 +2,16 @@ import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { bearishPctInternalSchema, bearishPctSchema, type BearishPct } from "./unions/bearish-pct.js";
 import { bullishPctInternalSchema, bullishPctSchema, type BullishPct } from "./unions/bullish-pct.js";
-import { buzzScore1InternalSchema, buzzScore1Schema, type BuzzScore1 } from "./unions/buzz-score1.js";
 import {
-  sentimentScore1InternalSchema,
-  sentimentScore1Schema,
-  type SentimentScore1,
-} from "./unions/sentiment-score1.js";
+  buzzScoreDailyTrendItemInternalSchema,
+  buzzScoreDailyTrendItemSchema,
+  type BuzzScoreDailyTrendItem,
+} from "./unions/buzz-score-daily-trend-item.js";
+import {
+  sentimentScoreDailyTrendItemInternalSchema,
+  sentimentScoreDailyTrendItemSchema,
+  type SentimentScoreDailyTrendItem,
+} from "./unions/sentiment-score-daily-trend-item.js";
 
 /** Daily trend data point. */
 export type DailyTrendItem = {
@@ -16,12 +20,12 @@ export type DailyTrendItem = {
   /** Attributed mention count for this date, including inherited thread-context mentions */
   mentions: number;
   /** Average sentiment score for this date */
-  sentimentScore?: SentimentScore1;
+  sentimentScore?: SentimentScoreDailyTrendItem;
   /**
    * Buzz score for this date (0-100); null until the day is aggregated, while the activity fields
    * are already filled
    */
-  buzzScore?: BuzzScore1;
+  buzzScore?: BuzzScoreDailyTrendItem;
   /**
    * Bullish mention percentage for this date, calculated from positive sentiment-classified
    * mentions
@@ -39,8 +43,8 @@ export type DailyTrendItem = {
 const dailyTrendItemProperties: s.Shape<DailyTrendItem> = {
   date: s.dateOnly(),
   mentions: s.int(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore1InternalSchema)),
-  buzzScore: s.optional(s.lazy(() => buzzScore1InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreDailyTrendItemInternalSchema)),
+  buzzScore: s.optional(s.lazy(() => buzzScoreDailyTrendItemInternalSchema)),
   bullishPct: s.optional(s.lazy(() => bullishPctInternalSchema)),
   bearishPct: s.optional(s.lazy(() => bearishPctInternalSchema)),
   _keysMap: {
@@ -60,8 +64,8 @@ export const dailyTrendItemSchema: Schema<DailyTrendItem> = s.lazySchema(() =>
   s.object<DailyTrendItem>(
     {
       ...dailyTrendItemProperties,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore1Schema)),
-      buzzScore: s.optional(s.lazy(() => buzzScore1Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreDailyTrendItemSchema)),
+      buzzScore: s.optional(s.lazy(() => buzzScoreDailyTrendItemSchema)),
       bullishPct: s.optional(s.lazy(() => bullishPctSchema)),
       bearishPct: s.optional(s.lazy(() => bearishPctSchema)),
     },

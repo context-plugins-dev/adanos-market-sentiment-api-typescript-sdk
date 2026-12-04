@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore3InternalSchema, buzzScore3Schema, type BuzzScore3 } from "./unions/buzz-score3.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  buzzScoreNewsMarketSentimentDriverInternalSchema,
+  buzzScoreNewsMarketSentimentDriverSchema,
+  type BuzzScoreNewsMarketSentimentDriver,
+} from "./unions/buzz-score-news-market-sentiment-driver.js";
+import {
+  sentimentScoreNewsMarketSentimentDriverInternalSchema,
+  sentimentScoreNewsMarketSentimentDriverSchema,
+  type SentimentScoreNewsMarketSentimentDriver,
+} from "./unions/sentiment-score-news-market-sentiment-driver.js";
 
 /** Top asset contributing to the service-level News market sentiment. */
 export type NewsMarketSentimentDriver = {
@@ -14,9 +18,9 @@ export type NewsMarketSentimentDriver = {
   /** News mentions in the selected period */
   mentions: number;
   /** Asset buzz score in the selected period */
-  buzzScore: BuzzScore3;
+  buzzScore: BuzzScoreNewsMarketSentimentDriver;
   /** Average news sentiment score for this asset */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScoreNewsMarketSentimentDriver;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -24,8 +28,8 @@ export type NewsMarketSentimentDriver = {
 const newsMarketSentimentDriverProperties: s.Shape<NewsMarketSentimentDriver> = {
   ticker: s.string(),
   mentions: s.int(),
-  buzzScore: buzzScore3InternalSchema,
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
+  buzzScore: buzzScoreNewsMarketSentimentDriverInternalSchema,
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsMarketSentimentDriverInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",
     sentimentScore: "sentiment_score",
@@ -42,8 +46,8 @@ export const newsMarketSentimentDriverSchema: Schema<NewsMarketSentimentDriver> 
     {
       ...newsMarketSentimentDriverProperties,
       mentions: s.int().check(s.gte(0)),
-      buzzScore: buzzScore3Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
+      buzzScore: buzzScoreNewsMarketSentimentDriverSchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreNewsMarketSentimentDriverSchema)),
     },
     { additionalProperties: s.json() },
   ),

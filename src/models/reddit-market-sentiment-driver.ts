@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore2InternalSchema, buzzScore2Schema, type BuzzScore2 } from "./unions/buzz-score2.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  buzzScoreRedditMarketSentimentDriverInternalSchema,
+  buzzScoreRedditMarketSentimentDriverSchema,
+  type BuzzScoreRedditMarketSentimentDriver,
+} from "./unions/buzz-score-reddit-market-sentiment-driver.js";
+import {
+  sentimentScoreRedditMarketSentimentDriverInternalSchema,
+  sentimentScoreRedditMarketSentimentDriverSchema,
+  type SentimentScoreRedditMarketSentimentDriver,
+} from "./unions/sentiment-score-reddit-market-sentiment-driver.js";
 
 /** Top asset contributing to the service-level Reddit market sentiment. */
 export type RedditMarketSentimentDriver = {
@@ -14,9 +18,9 @@ export type RedditMarketSentimentDriver = {
   /** Attributed mentions in the selected period, including inherited thread-context mentions */
   mentions: number;
   /** Asset buzz score in the selected period */
-  buzzScore: BuzzScore2;
+  buzzScore: BuzzScoreRedditMarketSentimentDriver;
   /** Average sentiment score for this asset in the selected period */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScoreRedditMarketSentimentDriver;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -24,8 +28,8 @@ export type RedditMarketSentimentDriver = {
 const redditMarketSentimentDriverProperties: s.Shape<RedditMarketSentimentDriver> = {
   ticker: s.string(),
   mentions: s.int(),
-  buzzScore: buzzScore2InternalSchema,
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
+  buzzScore: buzzScoreRedditMarketSentimentDriverInternalSchema,
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreRedditMarketSentimentDriverInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",
     sentimentScore: "sentiment_score",
@@ -42,8 +46,8 @@ export const redditMarketSentimentDriverSchema: Schema<RedditMarketSentimentDriv
     {
       ...redditMarketSentimentDriverProperties,
       mentions: s.int().check(s.gte(0)),
-      buzzScore: buzzScore2Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
+      buzzScore: buzzScoreRedditMarketSentimentDriverSchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreRedditMarketSentimentDriverSchema)),
     },
     { additionalProperties: s.json() },
   ),

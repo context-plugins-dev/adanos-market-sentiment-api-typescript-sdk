@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend1Schema, type Trend1 } from "./trend1.js";
+import { trendVariantPaybivSchema, type TrendVariantPaybiv } from "./trend-variant-paybiv.js";
 
 /** Trending sector with aggregated buzz metrics from news. */
 export type NewsTrendingSector = {
@@ -11,7 +11,7 @@ export type NewsTrendingSector = {
    * and source breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend: Trend1;
+  trend: TrendVariantPaybiv;
   /** Total mentions */
   mentions: number;
   /** Number of unique tickers mentioned */
@@ -41,7 +41,7 @@ export type NewsTrendingSector = {
 
 const newsTrendingSectorProperties: s.Shape<NewsTrendingSector> = {
   buzzScore: s.float64(),
-  trend: trend1Schema,
+  trend: trendVariantPaybivSchema,
   mentions: s.int(),
   uniqueTickers: s.int(),
   sourceCount: s.int(),

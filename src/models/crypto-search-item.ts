@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  cryptoSearchSummary2InternalSchema,
-  cryptoSearchSummary2Schema,
-  type CryptoSearchSummary2,
-} from "./crypto-search-summary2.js";
+  cryptoSearchSummaryCryptoSearchItemInternalSchema,
+  cryptoSearchSummaryCryptoSearchItemSchema,
+  type CryptoSearchSummaryCryptoSearchItem,
+} from "./crypto-search-summary-crypto-search-item.js";
 import { marketCapRankSchema, type MarketCapRank } from "./unions/market-cap-rank.js";
 import { marketCapUsdSchema, type MarketCapUsd } from "./unions/market-cap-usd.js";
 
@@ -16,7 +16,7 @@ export type CryptoSearchItem = {
   marketCapUsd?: MarketCapUsd;
   aliases?: string[];
   /** Last-7-days Reddit summary for this asset */
-  summary: CryptoSearchSummary2;
+  summary: CryptoSearchSummaryCryptoSearchItem;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -27,7 +27,7 @@ const cryptoSearchItemProperties: s.Shape<CryptoSearchItem> = {
   marketCapRank: s.optional(s.lazy(() => marketCapRankSchema)),
   marketCapUsd: s.optional(s.lazy(() => marketCapUsdSchema)),
   aliases: s.optional(s.array(s.string())),
-  summary: cryptoSearchSummary2InternalSchema,
+  summary: cryptoSearchSummaryCryptoSearchItemInternalSchema,
   _keysMap: {
     marketCapRank: "market_cap_rank",
     marketCapUsd: "market_cap_usd",
@@ -43,7 +43,7 @@ export const cryptoSearchItemSchema: Schema<CryptoSearchItem> = s.lazySchema(() 
   s.object<CryptoSearchItem>(
     {
       ...cryptoSearchItemProperties,
-      summary: cryptoSearchSummary2Schema,
+      summary: cryptoSearchSummaryCryptoSearchItemSchema,
     },
     { additionalProperties: s.json() },
   ),

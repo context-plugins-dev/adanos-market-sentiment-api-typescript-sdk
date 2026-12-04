@@ -1,7 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { trend1Schema, type Trend1 } from "./trend1.js";
-import { companyName1Schema, type CompanyName1 } from "./unions/company-name1.js";
+import { trendVariantPaybivSchema, type TrendVariantPaybiv } from "./trend-variant-paybiv.js";
+import {
+  companyNameNewsStockSentimentSchema,
+  type CompanyNameNewsStockSentiment,
+} from "./unions/company-name-news-stock-sentiment.js";
 
 /** Trending stock with buzz metrics from news sources. */
 export type NewsTrendingStock = {
@@ -11,7 +14,7 @@ export type NewsTrendingStock = {
    * Company or fund name from resolved instrument metadata or the Legacy reference (null if
    * unavailable)
    */
-  companyName?: CompanyName1;
+  companyName?: CompanyNameNewsStockSentiment;
   /** Buzz Score (0-100). Asymptotic scaling above 50. */
   buzzScore: number;
   /**
@@ -19,7 +22,7 @@ export type NewsTrendingStock = {
    * and source breadth; not price movement. For `from`/`to`, anchors at `to` (or now when `to` is
    * today).
    */
-  trend: Trend1;
+  trend: TrendVariantPaybiv;
   /** Total number of mentions */
   mentions: number;
   /** Number of distinct news sources with mentions */
@@ -41,9 +44,9 @@ export type NewsTrendingStock = {
 
 const newsTrendingStockProperties: s.Shape<NewsTrendingStock> = {
   ticker: s.string(),
-  companyName: s.optional(s.lazy(() => companyName1Schema)),
+  companyName: s.optional(s.lazy(() => companyNameNewsStockSentimentSchema)),
   buzzScore: s.float64(),
-  trend: trend1Schema,
+  trend: trendVariantPaybivSchema,
   mentions: s.int(),
   sourceCount: s.int(),
   sentimentScore: s.float64(),

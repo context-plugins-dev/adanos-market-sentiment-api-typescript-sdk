@@ -9,7 +9,10 @@ import {
   type ReferencePriceTimestamp,
 } from "./unions/reference-price-timestamp.js";
 import { referencePriceSchema, type ReferencePrice } from "./unions/reference-price.js";
-import { sentimentLabel1Schema, type SentimentLabel1 } from "./unions/sentiment-label1.js";
+import {
+  sentimentLabelPolymarketRawMentionItemSchema,
+  type SentimentLabelPolymarketRawMentionItem,
+} from "./unions/sentiment-label-polymarket-raw-mention-item.js";
 import {
   sentimentScoreInternalSchema,
   sentimentScoreSchema,
@@ -61,7 +64,7 @@ export type PolymarketRawMentionItem = {
    * Classification derived from `sentiment_score`: positive=bullish, negative=bearish,
    * neutral=flat; null when `sentiment_score` is null
    */
-  sentimentLabel?: SentimentLabel1;
+  sentimentLabel?: SentimentLabelPolymarketRawMentionItem;
   /**
    * Market end timestamp when available. Unlike summary `top_mentions`, raw rows preserve the full
    * timestamp from the stored snapshot.
@@ -95,7 +98,7 @@ const polymarketRawMentionItemProperties: s.Shape<PolymarketRawMentionItem> = {
   sellTrades: s.int(),
   uniqueTraders: s.int(),
   sentimentScore: s.optional(s.lazy(() => sentimentScoreInternalSchema)),
-  sentimentLabel: s.optional(s.lazy(() => sentimentLabel1Schema)),
+  sentimentLabel: s.optional(s.lazy(() => sentimentLabelPolymarketRawMentionItemSchema)),
   endDate: s.optional(s.lazy(() => endDateSchema)),
   active: s.boolean(),
   marketStatus: marketStatusSchema,

@@ -5,10 +5,10 @@ import {
   type SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi,
 } from "./unions/sentiment-label-adanos-market-sentiment-api-documentation-news-stocks-api.js";
 import {
-  sentimentScore3InternalSchema,
-  sentimentScore3Schema,
-  type SentimentScore3,
-} from "./unions/sentiment-score3.js";
+  sentimentScoreCryptoRawMentionItemInternalSchema,
+  sentimentScoreCryptoRawMentionItemSchema,
+  type SentimentScoreCryptoRawMentionItem,
+} from "./unions/sentiment-score-crypto-raw-mention-item.js";
 import { subredditSchema, type Subreddit } from "./unions/subreddit.js";
 
 /** Top Reddit mention ordered by engagement. */
@@ -16,7 +16,7 @@ export type CryptoTopMention = {
   /** Mention text snippet */
   textSnippet: string;
   /** Sentiment score (-1 to +1) */
-  sentimentScore?: SentimentScore3;
+  sentimentScore?: SentimentScoreCryptoRawMentionItem;
   /** Sentiment label */
   sentimentLabel?: SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi;
   /** Upvote count */
@@ -31,7 +31,7 @@ export type CryptoTopMention = {
 
 const cryptoTopMentionProperties: s.Shape<CryptoTopMention> = {
   textSnippet: s.string(),
-  sentimentScore: s.optional(s.lazy(() => sentimentScore3InternalSchema)),
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoRawMentionItemInternalSchema)),
   sentimentLabel: s.optional(
     s.lazy(() => sentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApiSchema),
   ),
@@ -55,7 +55,7 @@ export const cryptoTopMentionSchema: Schema<CryptoTopMention> = s.lazySchema(() 
   s.object<CryptoTopMention>(
     {
       ...cryptoTopMentionProperties,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore3Schema)),
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreCryptoRawMentionItemSchema)),
     },
     { additionalProperties: s.json() },
   ),

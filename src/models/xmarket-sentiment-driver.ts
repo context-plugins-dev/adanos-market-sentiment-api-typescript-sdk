@@ -1,11 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { buzzScore1InternalSchema, buzzScore1Schema, type BuzzScore1 } from "./unions/buzz-score1.js";
 import {
-  sentimentScore1InternalSchema,
-  sentimentScore1Schema,
-  type SentimentScore1,
-} from "./unions/sentiment-score1.js";
+  buzzScoreXMarketSentimentDriverInternalSchema,
+  buzzScoreXMarketSentimentDriverSchema,
+  type BuzzScoreXMarketSentimentDriver,
+} from "./unions/buzz-score-xmarket-sentiment-driver.js";
+import {
+  sentimentScoreXMarketSentimentDriverInternalSchema,
+  sentimentScoreXMarketSentimentDriverSchema,
+  type SentimentScoreXMarketSentimentDriver,
+} from "./unions/sentiment-score-xmarket-sentiment-driver.js";
 
 /** Top asset contributing to the service-level X market sentiment. */
 export type XMarketSentimentDriver = {
@@ -14,9 +18,9 @@ export type XMarketSentimentDriver = {
   /** Tweet mentions in the selected period */
   mentions: number;
   /** Asset buzz score in the selected period */
-  buzzScore: BuzzScore1;
+  buzzScore: BuzzScoreXMarketSentimentDriver;
   /** Average tweet sentiment score for this asset */
-  sentimentScore?: SentimentScore1;
+  sentimentScore?: SentimentScoreXMarketSentimentDriver;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -24,8 +28,8 @@ export type XMarketSentimentDriver = {
 const xMarketSentimentDriverProperties: s.Shape<XMarketSentimentDriver> = {
   ticker: s.string(),
   mentions: s.int(),
-  buzzScore: buzzScore1InternalSchema,
-  sentimentScore: s.optional(s.lazy(() => sentimentScore1InternalSchema)),
+  buzzScore: buzzScoreXMarketSentimentDriverInternalSchema,
+  sentimentScore: s.optional(s.lazy(() => sentimentScoreXMarketSentimentDriverInternalSchema)),
   _keysMap: {
     buzzScore: "buzz_score",
     sentimentScore: "sentiment_score",
@@ -40,8 +44,8 @@ export const xMarketSentimentDriverSchema: Schema<XMarketSentimentDriver> = s.la
     {
       ...xMarketSentimentDriverProperties,
       mentions: s.int().check(s.gte(0)),
-      buzzScore: buzzScore1Schema,
-      sentimentScore: s.optional(s.lazy(() => sentimentScore1Schema)),
+      buzzScore: buzzScoreXMarketSentimentDriverSchema,
+      sentimentScore: s.optional(s.lazy(() => sentimentScoreXMarketSentimentDriverSchema)),
     },
     { additionalProperties: s.json() },
   ),
